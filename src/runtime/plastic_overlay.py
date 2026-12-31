@@ -38,12 +38,14 @@ class SparsePlasticOverlay:
         edge_specs: Sequence[PlasticEdgeSpec],
         da_neg_sym: str = "P95.W",
         da_gate_sym: str = "P95.S1",
+        da_pos_sym: str = "P92.Fall",
         da_inhib_syms: Sequence[str] = ("P91.Z", "P92.Fall", "P90.S0"),
         inhib_win: int = 45,
         inject_inhib_syms: Sequence[str] = ("P91.Z", "P90.S0"),
         inject_inhib_win: int = 32,
         tau_e: float = 50.0,
         lr: float = 0.20,
+        lr_ltd: float = 0.0,
         w_max: float = 2.4,
         e_gate: float = 1.05,
         e_max: float = 3.0,
@@ -51,12 +53,13 @@ class SparsePlasticOverlay:
     ):
         if len(edge_specs) > self.MAX_EDGES:
             raise ValueError(f"Plastic overlay edge count {len(edge_specs)} exceeds MAX_EDGES={self.MAX_EDGES}")
-        if w_max < 0.0 or lr < 0.0:
-            raise ValueError("Dale-safe E->E overlay requires w_max >= 0 and lr >= 0")
+        if w_max < 0.0 or lr < 0.0 or lr_ltd < 0.0:
+            raise ValueError("Dale-safe E->E overlay requires w_max >= 0, lr >= 0, lr_ltd >= 0")
 
         self.edge_specs = tuple(edge_specs)
         self.da_neg_sym = da_neg_sym
         self.da_gate_sym = da_gate_sym
+        self.da_pos_sym = da_pos_sym
         self.da_inhib_syms = tuple(da_inhib_syms)
         self.inhib_win = int(inhib_win)
         self.inject_inhib_syms = tuple(inject_inhib_syms)
@@ -64,6 +67,7 @@ class SparsePlasticOverlay:
         self.tau_e = float(tau_e)
         self.decay_e = math.exp(-1.0 / max(1.0, self.tau_e))
         self.lr = float(lr)
+        self.lr_ltd = float(lr_ltd)
         self.w_max = float(w_max)
         self.e_gate = float(e_gate)
         self.e_max = float(e_max)
@@ -79,16 +83,19 @@ class SparsePlasticOverlay:
 
         self.da_neg_id: int = -1
         self.da_gate_id: int = -1
+        self.da_pos_id: int = -1
         self.da_inhib_ids: Tuple[int, ...] = ()
         self.inject_inhib_ids: Tuple[int, ...] = ()
         self.last_inhib_t: int = -10**9
         self.last_inject_inhib_t: int = -10**9
+        self.last_surprise_t: int = -10**9
 
         self.w = np.array([max(0.0, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
         self.e = np.zeros(self.n_edges, dtype=np.float64)
         self.prev_pre_fired = np.zeros(self.n_edges, dtype=np.float64)
         self.total_inject_events = 0
         self.total_plastic_updates = 0
+        self.total_ltd_updates = 0
         self.dale_violations = 0
         self.w_history: List[Tuple[int, List[float]]] = []
 
@@ -100,15 +107,18 @@ class SparsePlasticOverlay:
         )
         self.da_neg_id = int(isa.node(self.da_neg_sym))
         self.da_gate_id = int(isa.node(self.da_gate_sym))
+        self.da_pos_id = int(isa.node(self.da_pos_sym)) if self.da_pos_sym else -1
         self.da_inhib_ids = tuple(int(isa.node(s)) for s in self.da_inhib_syms)
         self.inject_inhib_ids = tuple(int(isa.node(s)) for s in self.inject_inhib_syms)
         self.last_inhib_t = -10**9
         self.last_inject_inhib_t = -10**9
+        self.last_surprise_t = -10**9
         self.w = np.array([max(0.0, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
         self.e = np.zeros(self.n_edges, dtype=np.float64)
         self.prev_pre_fired = np.zeros(self.n_edges, dtype=np.float64)
         self.total_inject_events = 0
         self.total_plastic_updates = 0
+        self.total_ltd_updates = 0
         self.dale_violations = 0
         self.w_history = []
 
@@ -155,18 +165,34 @@ class SparsePlasticOverlay:
         if np.any(self.w < 0.0):
             self.dale_violations += int(np.sum(self.w < 0.0))
 
-        # 3. 三因子相位 RPE 更新：P95.W & P95.S1 同拍激活、未被校正反馈抑制、且资格迹超过突发门控 e_gate
-        if not self.plasticity_enabled or self.lr <= 0.0:
+        # 3. 双向三因子相位 RPE 更新：
+        #    (a) PPL1 DA_neg (P95.W & P95.S1) -> LTP 增强
+        #    (b) PAM/DAMB DA_pos (P92.Fall 且近期无 P95.S1 惊讶) -> LTD 稳态遗忘/消退
+        if not self.plasticity_enabled:
             return
-        if (t - self.last_inhib_t) <= self.inhib_win:
-            return
-        if (self.da_neg_id in fired_set) and (self.da_gate_id in fired_set):
-            eff_e = np.maximum(0.0, self.e - self.e_gate)
-            if np.any(eff_e > 0.0):
+        if self.da_gate_id in fired_set:
+            self.last_surprise_t = int(t)
+
+        # (a) LTP
+        if self.lr > 0.0 and (t - self.last_inhib_t) > self.inhib_win:
+            if (self.da_neg_id in fired_set) and (self.da_gate_id in fired_set):
+                eff_e = np.maximum(0.0, self.e - self.e_gate)
+                if np.any(eff_e > 0.0):
+                    w_before = self.w.copy()
+                    self.w = np.clip(self.w + self.lr * eff_e, 0.0, self.w_max)
+                    if not np.allclose(self.w, w_before):
+                        self.total_plastic_updates += 1
+                        self.w_history.append((int(t), [round(float(x), 4) for x in self.w]))
+
+        # (b) DAMB DA_pos LTD：当工单在无惊讶状态下健康解决（P92.Fall 发放且 P95.S1 近期静默），
+        # 对带资格迹的已增强突触施加受控 LTD，实现生物学主动遗忘与在线反转探测
+        if self.lr_ltd > 0.0 and self.da_pos_id >= 0 and (self.da_pos_id in fired_set):
+            if (t - self.last_surprise_t) > 40 and np.any((self.w > 0.0) & (self.e > 0.22)):
                 w_before = self.w.copy()
-                self.w = np.clip(self.w + self.lr * eff_e, 0.0, self.w_max)
+                eff_ltd = np.where(self.e > 0.22, self.e, 0.0)
+                self.w = np.clip(self.w - self.lr_ltd * eff_ltd, 0.0, self.w_max)
                 if not np.allclose(self.w, w_before):
-                    self.total_plastic_updates += 1
+                    self.total_ltd_updates += 1
                     self.w_history.append((int(t), [round(float(x), 4) for x in self.w]))
 
     def l1_norm(self) -> float:
@@ -177,6 +203,7 @@ class SparsePlasticOverlay:
             "n_edges": self.n_edges,
             "plasticity_enabled": self.plasticity_enabled,
             "lr": self.lr,
+            "lr_ltd": self.lr_ltd,
             "tau_e": self.tau_e,
             "w_max": self.w_max,
             "e_gate": self.e_gate,
@@ -185,6 +212,7 @@ class SparsePlasticOverlay:
             "dale_violations": self.dale_violations,
             "total_inject_events": self.total_inject_events,
             "total_plastic_updates": self.total_plastic_updates,
+            "total_ltd_updates": self.total_ltd_updates,
             "final_weights": {
                 f"{e.pre_sym}->{e.post_label}": round(float(wv), 4)
                 for e, wv in zip(self.edge_specs, self.w)
@@ -196,13 +224,14 @@ def build_p92_to_p91_overlay(
     W_csr: Any,
     isa: Any,
     lr: float = 0.20,
+    lr_ltd: float = 0.0,
     tau_e: float = 50.0,
     w_max: float = 2.4,
     e_gate: float = 1.05,
     inhib_win: int = 45,
     plasticity_enabled: bool = True,
 ) -> SparsePlasticOverlay:
-    """构建标准 6 边 P92.F{1,2,3} -> P91.Set{A,B} 稀疏三因子可塑覆盖层。"""
+    """构建标准 6 边 P92.F{1,2,3} -> P91.Set{A,B} 稀疏三因子可塑覆盖层（支持双向 LTP/LTD）。"""
     def _find_set_node(slot_sym: str) -> int:
         slot_nid = isa.node(slot_sym)
         a, b = int(W_csr.indptr[slot_nid]), int(W_csr.indptr[slot_nid + 1])
@@ -225,10 +254,12 @@ def build_p92_to_p91_overlay(
         edge_specs=specs,
         da_neg_sym="P95.W",
         da_gate_sym="P95.S1",
+        da_pos_sym="P92.Fall",
         da_inhib_syms=("P91.Z", "P92.Fall", "P90.S0"),
         inhib_win=inhib_win,
         tau_e=tau_e,
         lr=lr,
+        lr_ltd=lr_ltd,
         w_max=w_max,
         e_gate=e_gate,
         plasticity_enabled=plasticity_enabled,

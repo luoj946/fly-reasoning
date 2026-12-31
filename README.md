@@ -116,6 +116,12 @@ data/               冻结连接组与物理衍生拓扑（大文件不入库）
   - **强制因果消融（`ΔW_mb ≡ 0`）**：`2/2` 证实关闭可塑性后二访免试错加速完全消失（`O3` 退回 `ACT_REPAIR -> ACT_HARD_RESET`, `169–170` ticks）；
   - **零串扰与抗癫痫**：健康/单故障 `4/4` 保持 `LTM=0, ||ΔW_mb||_1=0, idle=0`；满载 `ΔW_mb` 在 `AMP006 + NOISE_HZ=1.2` 下连跑 1,000 拍 `0` 失控放电、Dale 违规 `0`。
   - 复现脚本：`src/build/v05b_schmitt_amp006.py`、`src/build/v05a_plastic_overlay.py`；实测报告：`results/v05b_schmitt_amp006.json`、`results/v05a_plastic_overlay.json`。
+- **v0.6（双向三因子在线反转与 DAMB 主动遗忘闭环）**：在 `SparsePlasticOverlay` 中新增向后兼容的 `DA_pos` 稳态 LTD（`P92.Fall` 在近期无 `P95.S1` 惊讶且突触前资格迹 `e > 0.22` 时触发 `lr_ltd = 2.6` 消退），实现 166k 冻结连接组上的「习得快路径 → 周期性重验 → 环境反转后彻底遗忘 / 未反转则单次重巩固」闭环（仍保持 `weights.npz` 与 `env_bridge.py` 零改动、7 条 LTM/标签软规则全删）：
+  - **R0–R4 核心门禁 19/19 PASS**：4 工单在线反转（`STUB_X_V1 → STUB_X_V2 → REV_NORM_X_1 → REV_NORM_X_2`）在 `Clean 2/2`、`AMP004 6/6`、`AMP006 6/6` 共 **`14/14 (100%)`** 全通过，反转后 `O3/O4` 100% 退回廉价常规修复且 `||ΔW_mb||_1` 彻底归零；
+  - **盲测未见种子 AMP006 反转**：**`8/10 (80.0%)`**（合并 AMP006 **`14/16 = 87.5%`**）；
+  - **R2 强制消融（`lr_ltd = 0.0`）**：`2/2` 证实单向 LTP（v0.5a）在反转后 100% 僵化锁死于 `ACT_HARD_RESET`（`||ΔW_mb||_1 = 4.8`）；
+  - **R3 非反转重巩固 & R4 选择性零退化**：`STUB_A × 4` 中 `O3` 探测失败后立即重巩固、`O4` 恢复 `111` 拍快路径；v0.5a 异构选择性基准 `2/2` 无退化。
+  - 复现脚本：`src/build/v06_bidirectional_reversal.py`；实测报告：`results/v06_bidirectional_reversal.json`。
 
 ---
 
