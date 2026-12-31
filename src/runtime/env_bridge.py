@@ -47,6 +47,7 @@ class WorkOrder:
     init_state: Tuple[Tuple[str, int], ...]
     stubborn: Tuple[str, ...] = ()
     perturbations: Tuple[EnvPerturbation, ...] = ()
+    prerequisites: Tuple[Tuple[str, str], ...] = ()
 
     def state_dict(self) -> Dict[str, int]:
         return {k: int(v) for k, v in self.init_state}
@@ -57,6 +58,7 @@ class WorkOrder:
             "init_state": self.state_dict(),
             "stubborn": list(self.stubborn),
             "perturbations": [p.to_dict() for p in self.perturbations],
+            "prerequisites": [list(p) for p in self.prerequisites],
         }
 
 
@@ -167,8 +169,17 @@ class SubSystemPlantEnv:
 
         if action in ("ACT_REPAIR_A", "ACT_REPAIR_B", "ACT_REPAIR_C"):
             sub = action[-1]
+            unmet = [
+                req for dep, req in self.current_order.prerequisites
+                if dep == sub and self.state.get(req, 1) == 0
+            ]
             if self.state[sub] == 1:
                 outcome["outcome"] = "redundant_already_ok"
+            elif unmet:
+                # 因果前置依赖未满足：物理修复失败（不设 pending_hard_reset，仅通过盲感官返回预测误差）
+                outcome["outcome"] = "repair_failed_prereq"
+                outcome["target"] = sub
+                outcome["unmet_prerequisites"] = unmet
             elif sub in self.stubborn_remaining:
                 # 顽固故障：常规修复失败，需大脑感知惊讶并升级强力重置
                 self.pending_hard_reset = sub
@@ -188,11 +199,20 @@ class SubSystemPlantEnv:
                         target = k
                         break
             if target is not None:
-                self.state[target] = 1
-                self.stubborn_remaining.discard(target)
-                self.pending_hard_reset = None
-                outcome["outcome"] = "hard_reset_ok"
-                outcome["target"] = target
+                unmet = [
+                    req for dep, req in self.current_order.prerequisites
+                    if dep == target and self.state.get(req, 1) == 0
+                ]
+                if unmet:
+                    outcome["outcome"] = "hard_reset_failed_prereq"
+                    outcome["target"] = target
+                    outcome["unmet_prerequisites"] = unmet
+                else:
+                    self.state[target] = 1
+                    self.stubborn_remaining.discard(target)
+                    self.pending_hard_reset = None
+                    outcome["outcome"] = "hard_reset_ok"
+                    outcome["target"] = target
             else:
                 outcome["outcome"] = "hard_reset_noop"
 
@@ -452,7 +472,9 @@ class PlantEnvBridge:
                     dyn_sched,
                     reason="repair_feedback",
                 )
-            elif code == "repair_failed_stubborn":
+                # 修复成功后清除 P95 预期槽（若有残留的因果前置失败惊讶），恢复正常单故障通路
+                add_write(dyn_sched, t + self.sensor_delay, "V4", [self._isa.node("P95.Sel1_R")], steps)
+            elif code in ("repair_failed_stubborn", "repair_failed_prereq"):
                 self._encode_surprise_mismatch(t, outcome["target"], dyn_sched)
             elif code == "hard_reset_ok":
                 self._encode_single_sub(

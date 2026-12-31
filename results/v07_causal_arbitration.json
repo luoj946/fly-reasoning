@@ -1,0 +1,2557 @@
+{
+  "version": "v0.7",
+  "t0_integrity": {
+    "passed": true,
+    "md5_before": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_after": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "nnz": 25583459,
+    "no_dual_rules": true,
+    "symmetric_repair_prios": {
+      "CL_REPAIR_A": 20,
+      "CL_REPAIR_B": 20,
+      "CL_REPAIR_C": 20
+    },
+    "zero_discrete_timers": true
+  },
+  "t1_clean_bidirectional_and_mirror": {
+    "passed": true,
+    "pass_count": 4,
+    "total": 4,
+    "runs": [
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 11.18,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 195,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 359,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 574,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 737,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            61,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            426,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.0,
+          1.5
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 8.08,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 145,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 311,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 528,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 691,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 2.0,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            394,
+            [
+              2.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 8.0,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 145,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 311,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 529,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 693,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            394,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.0,
+          1.5
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 8.05,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 194,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 357,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 573,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 737,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 1.6
+          }
+        },
+        "w_history": [
+          [
+            61,
+            [
+              2.0,
+              0.0
+            ]
+          ],
+          [
+            424,
+            [
+              0.0,
+              1.6
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "t2_ablation_freeze": {
+    "passed": true,
+    "runs": [
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": false,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 0,
+        "total_orders": 4,
+        "o2_zero_fail": false,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.96,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 19,
+            "n_actions": 19
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": false,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.5,
+          "dale_violations": 0,
+          "total_inject_events": 76,
+          "total_plastic_updates": 0,
+          "total_ltd_updates": 0,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.5,
+            "P92.SC->P93.SetB": 1.0
+          }
+        },
+        "w_history": [],
+        "ablation_verified": true
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": false,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 2,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 8.08,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 145,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 311,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 12,
+            "n_actions": 12
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": false,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.5,
+          "dale_violations": 0,
+          "total_inject_events": 60,
+          "total_plastic_updates": 0,
+          "total_ltd_updates": 0,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.5,
+            "P92.SC->P93.SetB": 1.0
+          }
+        },
+        "w_history": [],
+        "ablation_verified": true
+      }
+    ]
+  },
+  "t3_ablation_no_da": {
+    "passed": true,
+    "runs": [
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 0.0,
+        "lr_rebound": 0.0,
+        "solved_orders": 0,
+        "total_orders": 4,
+        "o2_zero_fail": false,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.98,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 19,
+            "n_actions": 19
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 0.0,
+          "lr_rebound": 0.0,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.5,
+          "dale_violations": 0,
+          "total_inject_events": 76,
+          "total_plastic_updates": 0,
+          "total_ltd_updates": 0,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.5,
+            "P92.SC->P93.SetB": 1.0
+          }
+        },
+        "w_history": [],
+        "ablation_verified": true
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 0.0,
+        "lr_rebound": 0.0,
+        "solved_orders": 2,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.85,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 145,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 311,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 12,
+            "n_actions": 12
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 0.0,
+          "lr_rebound": 0.0,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.5,
+          "dale_violations": 0,
+          "total_inject_events": 60,
+          "total_plastic_updates": 0,
+          "total_ltd_updates": 0,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.5,
+            "P92.SC->P93.SetB": 1.0
+          }
+        },
+        "w_history": [],
+        "ablation_verified": true
+      }
+    ]
+  },
+  "t4_heldout_noise": {
+    "amp004_pass": 6,
+    "amp004_total": 6,
+    "amp006_pass": 5,
+    "amp006_total": 6,
+    "amp004_runs": [
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP004",
+        "seed": 11,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 8.1,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 193,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 351,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 561,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 730,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            60,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            416,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP004",
+        "seed": 22,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.91,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 190,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 344,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 554,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 714,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            61,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            411,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP004",
+        "seed": 33,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.89,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 189,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 348,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 555,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 712,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            61,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            414,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP004",
+        "seed": 11,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.95,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 151,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 313,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 524,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 678,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            395,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP004",
+        "seed": 22,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.89,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 157,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 314,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 517,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 679,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            393,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP004",
+        "seed": 33,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.86,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 143,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 303,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 517,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 675,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 15,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            385,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      }
+    ],
+    "amp006_runs": [
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 11,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 2,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.86,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 195,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 353,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_COMMIT",
+            "prereq_fails": 1,
+            "n_actions": 12
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 12,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            59,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            456,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 22,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.82,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 172,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 351,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 563,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 719,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            61,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            415,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 33,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.95,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 206,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 378,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 582,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 748,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            60,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            445,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 11,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.9,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 145,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 301,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 506,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 662,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            381,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 22,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.91,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 155,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 308,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 527,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 681,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 15,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            387,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 33,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.83,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 141,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 297,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 505,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 683,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 15,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            374,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "t5_unseen_amp006": {
+    "pass_count": 7,
+    "total": 10,
+    "runs": [
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 44,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.92,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 184,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 345,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 559,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 710,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            59,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            412,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 55,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 1,
+        "total_orders": 4,
+        "o2_zero_fail": false,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.9,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 166,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 9,
+            "n_actions": 9
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 6,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            56,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 66,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 0,
+        "total_orders": 4,
+        "o2_zero_fail": false,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.84,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 11,
+            "n_actions": 11
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 4,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            59,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 77,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.88,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 191,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 345,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 573,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 737,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 13,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            59,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            411,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "A_REQ_B_TO_B_REQ_A",
+        "amp_code": "AMP006",
+        "seed": 88,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.81,
+        "per_order": [
+          {
+            "order_id": "O1_A_REQ_B",
+            "solved": true,
+            "t_solved": 186,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O2_A_REQ_B",
+            "solved": true,
+            "t_solved": 348,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_B_REQ_A",
+            "solved": true,
+            "t_solved": 564,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_B_REQ_A",
+            "solved": true,
+            "t_solved": 714,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 1.6,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.6,
+            "P92.SC->P93.SetB": 0.0
+          }
+        },
+        "w_history": [
+          [
+            58,
+            [
+              0.0,
+              2.0
+            ]
+          ],
+          [
+            415,
+            [
+              1.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 44,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.77,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 132,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 297,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 522,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 691,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 15,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            375,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 55,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.94,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 127,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 282,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 490,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 653,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            365,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 66,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 0,
+        "total_orders": 4,
+        "o2_zero_fail": false,
+        "o4_zero_fail": false,
+        "passed": false,
+        "wall_s": 7.71,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": false,
+            "t_solved": null,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 15
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.5,
+          "dale_violations": 0,
+          "total_inject_events": 4,
+          "total_plastic_updates": 0,
+          "total_ltd_updates": 0,
+          "final_weights": {
+            "P92.SC->P93.SetA": 1.5,
+            "P92.SC->P93.SetB": 1.0
+          }
+        },
+        "w_history": []
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 77,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.81,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 154,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 314,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 523,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 670,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 14,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            395,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      },
+      {
+        "direction": "B_REQ_A_TO_A_REQ_B",
+        "amp_code": "AMP006",
+        "seed": 88,
+        "w_init_pair": [
+          1.5,
+          1.0
+        ],
+        "plasticity_enabled": true,
+        "lr_punish": 2.0,
+        "lr_rebound": 1.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_zero_fail": true,
+        "o4_zero_fail": true,
+        "passed": true,
+        "wall_s": 7.91,
+        "per_order": [
+          {
+            "order_id": "O1_B_REQ_A",
+            "solved": true,
+            "t_solved": 136,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O2_B_REQ_A",
+            "solved": true,
+            "t_solved": 297,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 0,
+            "n_actions": 3
+          },
+          {
+            "order_id": "O3_A_REQ_B",
+            "solved": true,
+            "t_solved": 510,
+            "first_action": "ACT_REPAIR_A",
+            "prereq_fails": 1,
+            "n_actions": 4
+          },
+          {
+            "order_id": "O4_A_REQ_B",
+            "solved": true,
+            "t_solved": 662,
+            "first_action": "ACT_REPAIR_B",
+            "prereq_fails": 0,
+            "n_actions": 3
+          }
+        ],
+        "overlay": {
+          "mode": "causal_wta",
+          "n_edges": 2,
+          "plasticity_enabled": true,
+          "continuous_traces_only": true,
+          "lr": 0.0,
+          "lr_ltd": 0.0,
+          "lr_punish": 2.0,
+          "lr_rebound": 1.6,
+          "lr_reward": 0.0,
+          "lateral_beta": 1.0,
+          "tau_e": 45.0,
+          "w_max": 2.0,
+          "e_gate": 0.5,
+          "inhib_win": 30,
+          "l1_norm": 2.0,
+          "dale_violations": 0,
+          "total_inject_events": 16,
+          "total_plastic_updates": 1,
+          "total_ltd_updates": 1,
+          "final_weights": {
+            "P92.SC->P93.SetA": 0.0,
+            "P92.SC->P93.SetB": 2.0
+          }
+        },
+        "w_history": [
+          [
+            380,
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "t6_regression_v05a_v06": {
+    "v05a_clean_sel_a": {
+      "passed": true,
+      "solved": 3,
+      "o2_acts": [
+        "ACT_REPAIR_B",
+        "ACT_COMMIT"
+      ],
+      "o3_acts": [
+        "ACT_HARD_RESET",
+        "ACT_COMMIT"
+      ],
+      "w_l1": 4.8
+    },
+    "v06_clean_rev_a": {
+      "passed": true,
+      "solved": 4,
+      "o2_first": "ACT_HARD_RESET",
+      "o4_first": "ACT_REPAIR_A",
+      "w_l1": 0.0
+    },
+    "passed": true
+  }
+}

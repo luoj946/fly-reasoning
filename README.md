@@ -122,6 +122,15 @@ data/               冻结连接组与物理衍生拓扑（大文件不入库）
   - **R2 强制消融（`lr_ltd = 0.0`）**：`2/2` 证实单向 LTP（v0.5a）在反转后 100% 僵化锁死于 `ACT_HARD_RESET`（`||ΔW_mb||_1 = 4.8`）；
   - **R3 非反转重巩固 & R4 选择性零退化**：`STUB_A × 4` 中 `O3` 探测失败后立即重巩固、`O4` 恢复 `111` 拍快路径；v0.5a 异构选择性基准 `2/2` 无退化。
   - 复现脚本：`src/build/v06_bidirectional_reversal.py`；实测报告：`results/v06_bidirectional_reversal.json`。
+- **v0.7（连续神经化学迹纯化 + 双故障因果前置发现与在线极性反转）**：
+  - **红队纯化**：彻底移除 `SparsePlasticOverlay` 中全部离散整数时间戳计时器（`last_inhib_t` / `last_inject_inhib_t` / `last_surprise_t`），全部反馈抑制、交接期门控、惊讶记忆与相位适应均由连续指数衰减神经化学迹（`x(t) = λ x(t-1)`）驱动；经 **T6 回归验证**，v0.5a（选择性 LTM）与 v0.6（双向反转）均 `100%` 零退化。
+  - **因果前置发现与在线极性反转**：在 `SubSystemPlantEnv` 新增最小非作弊物理法则 `prerequisites`（修复依赖子系统前必须先修前置子系统，违例时仅通过原盲感官端口返回 `P95` 预测误差，不泄漏前置身份）；在 `programs/causal_arbitration_v07.flydsl` 中**删除全部静态双故障规则 `CL_DUAL_*`**，并将单故障 `CL_REPAIR_A/B/C` 优先级完全对称置为 `prio=20`。双故障 `(A=0, B=0, C=1)` 下 `P92.F1/F2/F3` 物理静默，仅由 **2 条严格 Dale-safe E→E 可塑突触**（`P92.SC [受 P92.SA|P92.SB 局域分流抑制] -> P93.SetA / P93.SetB`）配合完全竞争侧抑制（`lateral_beta = 1.0`）、动作门控 Hebbian 资格迹与相位适应 PPL1 厌恶 LTD / 拮抗反弹 LTP，完成无先验因果顺序发现与在线极性翻转（`weights.npz` 仍 100% 只读不变）：
+    - **T0 完整性与纯化门禁**：`PASS`（MD5 不变、Dale 违规 `0`、`0` 静态双故障规则、单故障优先级对称 `prio=20`、`0` 离散整数时钟）；
+    - **T1 Clean 双向因果发现与通道置换/初始权重镜像不变性**：**`4/4 (100%)`**（`A←B → B←A` 与 `B←A → A←B` 双向 × 镜像初值 `(1.5,1.0)/(1.0,1.5)` 均 4/4 工单解决，且 `O2`/`O4` 固化后 `0` 次前置失败）；
+    - **T2 & T3 强制因果消融**：冻结可塑性（`plasticity_enabled=False`）与切断多巴胺惩罚/拮抗信号（`lr_punish=0, lr_rebound=0`）均 **`2/2` 证实无法通过不兼容极性或反转**（卡死 `0/4` 或 `2/4`）；
+    - **T4 Held-out 噪声稳健性（`S11/22/33` 双向）**：`AMP004` **`6/6 (100.0%)`**，`AMP006` **`5/6 (83.3%)`**；
+    - **T5 盲测未见种子 `AMP006`（`S44/55/66/77/88` 双向，零调参）**：**`7/10 (70.0%)`**（合并 `AMP006` **`12/16 = 75.0%`**，残余失败集中于强噪声下冻结 `P92.SC` 易失锁存器熄灭）。
+  - 复现脚本：`src/build/v07_causal_arbitration.py`；程序：`programs/causal_arbitration_v07.flydsl`；实测报告：`results/v07_causal_arbitration.json`。
 
 ---
 

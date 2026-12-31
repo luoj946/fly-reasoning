@@ -1,0 +1,231 @@
+{
+  "schema": "fly-reasoning.workflow/v1",
+  "name": "CAUSAL_ARBITRATION_V07",
+  "version": "1.0",
+  "description": "v0.7 零静态双故障优先级规则：单故障反射完全对称 (prio=20)，双故障因果顺序发现与在线极性反转完全由稀疏三因子可塑覆盖层承担",
+  "steps": 1000,
+  "idle_modules": [],
+  "watch_symbols": [],
+  "metadata": {},
+  "stimuli": [],
+  "rules": [
+    {
+      "name": "CL_COMMIT",
+      "all_of": [
+        {
+          "sym": "P92.Fall",
+          "min_spikes": 2,
+          "window": 35
+        }
+      ],
+      "forbid_any": [
+        {
+          "sym": "P90.S0",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        }
+      ],
+      "after_rules": [],
+      "actions": [
+        {
+          "kind": "write",
+          "targets": [
+            "P90.Sel0_S"
+          ],
+          "delay": 1,
+          "val_key": "V1"
+        }
+      ],
+      "priority": 100,
+      "mutex_group": "ACTUATOR",
+      "mutex_cooldown": 20,
+      "max_fires": 12,
+      "cooldown": 35,
+      "min_t": 15
+    },
+    {
+      "name": "CL_REPAIR_A",
+      "all_of": [
+        {
+          "sym": "P92.F1",
+          "min_spikes": 2,
+          "window": 35
+        }
+      ],
+      "forbid_any": [
+        {
+          "sym": "P92.Fall",
+          "min_spikes": 1,
+          "window": 30
+        },
+        {
+          "sym": "P92.SA",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        },
+        {
+          "sym": "P93.SA",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        },
+        {
+          "sym": "P90.S0",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1,
+          "refrac_cd": 20
+        }
+      ],
+      "after_rules": [],
+      "actions": [
+        {
+          "kind": "write",
+          "targets": [
+            "P93.SelA_S"
+          ],
+          "delay": 1,
+          "val_key": "V1"
+        }
+      ],
+      "priority": 20,
+      "mutex_group": "ACTUATOR",
+      "mutex_cooldown": 20,
+      "max_fires": 10,
+      "cooldown": 50,
+      "min_t": 15
+    },
+    {
+      "name": "CL_REPAIR_B",
+      "all_of": [
+        {
+          "sym": "P92.F2",
+          "min_spikes": 2,
+          "window": 35
+        }
+      ],
+      "forbid_any": [
+        {
+          "sym": "P92.Fall",
+          "min_spikes": 1,
+          "window": 30
+        },
+        {
+          "sym": "P92.SB",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        },
+        {
+          "sym": "P93.SB",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        },
+        {
+          "sym": "P90.S0",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1,
+          "refrac_cd": 20
+        }
+      ],
+      "after_rules": [],
+      "actions": [
+        {
+          "kind": "write",
+          "targets": [
+            "P93.SelB_S"
+          ],
+          "delay": 1,
+          "val_key": "V1"
+        }
+      ],
+      "priority": 20,
+      "mutex_group": "ACTUATOR",
+      "mutex_cooldown": 20,
+      "max_fires": 10,
+      "cooldown": 50,
+      "min_t": 15
+    },
+    {
+      "name": "CL_REPAIR_C",
+      "all_of": [
+        {
+          "sym": "P92.F3",
+          "min_spikes": 2,
+          "window": 35
+        }
+      ],
+      "forbid_any": [
+        {
+          "sym": "P92.Fall",
+          "min_spikes": 1,
+          "window": 30
+        },
+        {
+          "sym": "P92.SC",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        },
+        {
+          "sym": "P93.SC",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1
+        },
+        {
+          "sym": "P90.S0",
+          "min_spikes": 3,
+          "window": 12,
+          "hyst_off": 1,
+          "refrac_cd": 20
+        }
+      ],
+      "after_rules": [],
+      "actions": [
+        {
+          "kind": "write",
+          "targets": [
+            "P93.SelC_S"
+          ],
+          "delay": 1,
+          "val_key": "V1"
+        }
+      ],
+      "priority": 20,
+      "mutex_group": "ACTUATOR",
+      "mutex_cooldown": 20,
+      "max_fires": 10,
+      "cooldown": 50,
+      "min_t": 15
+    }
+  ],
+  "watchdogs": [
+    {
+      "name": "WD_COMMIT",
+      "watch_rule": "CL_COMMIT",
+      "timeout": 34,
+      "expect_sym": "P90.S0",
+      "mode": "event",
+      "expect_min_spikes": 2,
+      "expect_window": 34,
+      "forbid_any": [],
+      "actions": [
+        {
+          "kind": "write",
+          "targets": [
+            "P90.Sel0_S"
+          ],
+          "delay": 1,
+          "val_key": "V1"
+        }
+      ],
+      "max_retries": 2,
+      "cooldown": 35
+    }
+  ]
+}

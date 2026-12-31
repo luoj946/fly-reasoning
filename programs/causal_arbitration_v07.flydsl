@@ -1,0 +1,37 @@
+# v0.7: 零静态双故障优先级规则（Causal Arbitration on Read-Only h2）
+# - 彻底删除全部静态双故障规则（CL_DUAL_AB_FIX_A / CL_DUAL_AC_FIX_A / CL_DUAL_BC_FIX_B）
+# - 单故障规则 CL_REPAIR_A/B/C 优先级完全对等（prio=20），零硬编码顺序偏置
+# - 双故障 (A=0, B=0, C=1) 下 P92.F1/F2/F3 全静默，动作仲裁完全交由 2 条 Dale-safe E->E
+#   可塑突触（P92.SC -> P93.SetA / P93.SetB）通过动作门控三因子可塑性在线学习与反转！
+
+program CAUSAL_ARBITRATION_V07 v1.0 steps=1000 {
+  description "v0.7 零静态双故障优先级规则：单故障反射完全对称 (prio=20)，双故障因果顺序发现与在线极性反转完全由稀疏三因子可塑覆盖层承担"
+
+  rule CL_COMMIT prio=100 mutex=ACTUATOR(20) max=12 cd=35 min_t=15 {
+    when P92.Fall >= 2/35
+    forbid P90.S0 >= 3/12[off=1]
+    do write V1 -> P90.Sel0_S +1
+  }
+
+  rule CL_REPAIR_A prio=20 mutex=ACTUATOR(20) max=10 cd=50 min_t=15 {
+    when P92.F1 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SA >= 3/12[off=1] | P93.SA >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelA_S +1
+  }
+
+  rule CL_REPAIR_B prio=20 mutex=ACTUATOR(20) max=10 cd=50 min_t=15 {
+    when P92.F2 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SB >= 3/12[off=1] | P93.SB >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelB_S +1
+  }
+
+  rule CL_REPAIR_C prio=20 mutex=ACTUATOR(20) max=10 cd=50 min_t=15 {
+    when P92.F3 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SC >= 3/12[off=1] | P93.SC >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelC_S +1
+  }
+
+  watchdog WD_COMMIT on CL_COMMIT timeout=34 expect P90.S0 >= 2/34 mode=event max=2 cd=35 {
+    do write V1 -> P90.Sel0_S +1
+  }
+}
