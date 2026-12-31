@@ -101,7 +101,7 @@ def train_es(
 
     brain = EvoMicroBrain(device=device, plastic_enabled=plastic_enabled, vte_enabled=vte_enabled)
     env = HighVolatilityTMazeEnv(
-        batch_size=pop_size, cue_pool=cue_train, max_steps=100,
+        batch_size=pop_size, cue_pool=cue_train, max_trials=40,
         min_swap_trials=5, max_swap_trials=8, device=device,
     )
 
@@ -182,7 +182,9 @@ def train_es(
 
 
 if __name__ == "__main__":
-    print("=== Training 4-in-1 evo-mind v0.3 Champion (plastic=True, vte=True) ===", flush=True)
-    train_es("evo_mind_full", plastic_enabled=True, vte_enabled=True, generations=25, pop_size=512, lr=0.06, sigma_init=0.10, seed=42)
+    print("=== Training 4-in-1 evo-mind v0.4 Champion (plastic=True, vte=True, fixed 40 trials) ===", flush=True)
+    train_es("evo_mind_full", plastic_enabled=True, vte_enabled=True, generations=30, pop_size=512, lr=0.06, sigma_init=0.10, seed=42)
+    print("=== Training Frozen Negative Control (plastic=False, fixed 40 trials) ===", flush=True)
+    train_es("frozen_control", plastic_enabled=False, vte_enabled=True, generations=15, pop_size=512, lr=0.06, sigma_init=0.10, seed=42)
     from evo_mind.evaluate import run_full_audit
     run_full_audit()

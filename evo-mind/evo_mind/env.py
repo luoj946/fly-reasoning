@@ -55,6 +55,7 @@ class HighVolatilityTMazeEnv:
         batch_size: int,
         cue_pool: torch.Tensor,
         max_steps: int = 320,
+        max_trials: int | None = 40,
         conflict_prob: float = 0.30,
         min_swap_trials: int = 7,
         max_swap_trials: int = 13,
@@ -65,7 +66,8 @@ class HighVolatilityTMazeEnv:
         self.cue_pool = cue_pool.to(device)
         self.K = cue_pool.shape[0]
         self.cue_dim = cue_pool.shape[1]
-        self.max_steps = max_steps
+        self.max_trials = max_trials
+        self.max_steps = (max_trials * 5 + 10) if max_trials is not None else max_steps
         self.conflict_prob = conflict_prob
         self.min_swap_trials = min_swap_trials
         self.max_swap_trials = max_swap_trials
@@ -254,7 +256,8 @@ class HighVolatilityTMazeEnv:
         Returns: obs, reward, done, info_dict
         """
         self.step_count += 1
-        active = self.alive.clone() if getattr(self, "hard_death", False) else torch.ones_like(self.alive)
+        unfinished = (self.trial_idx < self.max_trials) if self.max_trials is not None else torch.ones_like(self.alive)
+        active = (self.alive.clone() if getattr(self, "hard_death", False) else torch.ones_like(self.alive)) & unfinished
         is_choice = (self.phase == 0) & active
         is_outcome = (self.phase == 1) & active
 
@@ -331,7 +334,8 @@ class HighVolatilityTMazeEnv:
                 self.next_swap_trial = torch.where(do_swap, new_interval, self.next_swap_trial)
             self._sample_new_trials(trial_finished)
 
-        done = (self.step_count >= self.max_steps) or (getattr(self, "hard_death", False) and (not self.alive.any()))
+        all_trials_done = bool((self.trial_idx >= self.max_trials).all().item()) if self.max_trials is not None else False
+        done = all_trials_done or (self.step_count >= self.max_steps) or (getattr(self, "hard_death", False) and (not self.alive.any()))
         info = {
             "act_commit": act_commit,
             "act_pause": act_pause,

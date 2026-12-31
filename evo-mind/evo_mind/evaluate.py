@@ -22,13 +22,19 @@ def evaluate_agent(
     freeze_plasticity: bool = False,
     reset_hidden_per_trial: bool = True,
     n_episodes: int = 128,
+    max_trials: int | None = 40,
+    max_steps: int = 210,
     eval_seed: int = 99999,
+    use_endogenous_conflict: bool = False,
 ) -> dict:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     _, cue_test = make_cue_pools(seed=42, device=device)
 
     brain = EvoMicroBrain(device=device, plastic_enabled=plastic_enabled, vte_enabled=vte_enabled)
-    env = HighVolatilityTMazeEnv(batch_size=n_episodes, cue_pool=cue_test, max_steps=100, min_swap_trials=5, max_swap_trials=8, device=device)
+    env = HighVolatilityTMazeEnv(
+        batch_size=n_episodes, cue_pool=cue_test, max_steps=max_steps, max_trials=max_trials,
+        min_swap_trials=5, max_swap_trials=8, device=device,
+    )
     thetas = theta.to(device).unsqueeze(0).expand(n_episodes, -1).contiguous()
     params = brain.unpack_batch(thetas)
     state = brain.init_state(n_episodes)
@@ -56,6 +62,10 @@ def evaluate_agent(
     # Reversal tracking: accuracy by trials_since_swap k in 0..8 (only after >=1 swap)
     rev_food = torch.zeros(9, device=device)
     rev_total = torch.zeros(9, device=device)
+    rev_food_std = torch.zeros(9, device=device)
+    rev_total_std = torch.zeros(9, device=device)
+    rev_food_conf = torch.zeros(9, device=device)
+    rev_total_conf = torch.zeros(9, device=device)
     # Track per-episode TTC (first index after swap with 3 consecutive correct)
     consec_correct = torch.zeros(n_episodes, dtype=torch.long, device=device)
     ttc_recorded = torch.ones(n_episodes, dtype=torch.bool, device=device)  # becomes False on swap
@@ -82,6 +92,7 @@ def evaluate_agent(
             sever_vte=sever_vte,
             freeze_plasticity=freeze_plasticity,
             reset_hidden_mask=prev_new_trial if reset_hidden_per_trial else None,
+            use_endogenous_conflict=use_endogenous_conflict,
         )
         dale_violations += brain.verify_dale_law(diag["W_eff"])
         sat_sum += float(diag["sat_frac"].item())
@@ -136,6 +147,12 @@ def evaluate_agent(
                 if mk.any():
                     rev_food[k] += (info["chose_food"] & mk).float().sum()
                     rev_total[k] += mk.float().sum()
+                    mk_s = mk & info["was_standard"]
+                    mk_c = mk & info["was_conflict"]
+                    rev_food_std[k] += (info["chose_food"] & mk_s).float().sum()
+                    rev_total_std[k] += mk_s.float().sum()
+                    rev_food_conf[k] += (info["chose_food"] & mk_c).float().sum()
+                    rev_total_conf[k] += mk_c.float().sum()
 
             # Update consecutive correct for TTC
             consec_correct = torch.where(
@@ -159,6 +176,9 @@ def evaluate_agent(
     rec_3_8_num = float(rev_food[3:9].sum().item())
     rec_3_8_den = float(rev_total[3:9].sum().item())
     rec_3_8 = rec_3_8_num / max(1.0, rec_3_8_den)
+    rec_std = float(rev_food_std[3:9].sum().item()) / max(1.0, float(rev_total_std[3:9].sum().item()))
+    rec_conf = float(rev_food_conf[3:9].sum().item()) / max(1.0, float(rev_total_conf[3:9].sum().item()))
+    active_plastic_edges = len(brain.export_plastic_edges(state, params, batch_idx=0))
 
     pause_conf = pause_conf_sum / max(1.0, conf_trials_seen)
     pause_std = pause_std_sum / max(1.0, std_trials_seen)
@@ -184,10 +204,13 @@ def evaluate_agent(
         "rev_swap1_acc": round(rev_acc[1], 4) if rev_acc[1] is not None else None,
         "rev_swap2_acc": round(rev_acc[2], 4) if rev_acc[2] is not None else None,
         "rev_recovery_3_8": round(rec_3_8, 4),
+        "rev_rec_std": round(rec_std, 4),
+        "rev_rec_conf": round(rec_conf, 4),
         "mean_ttc": round(mean_ttc, 2),
         "median_ttc": round(float(med_ttc), 2),
         "ttc_samples": len(ttc_list),
         "dale_violations": int(dale_violations),
+        "active_plastic_edges": int(active_plastic_edges),
         "sat_frac": round(sat_sum / max(1, steps_run), 4),
         "dead_frac": round(dead_sum / max(1, steps_run), 4),
     }
@@ -198,18 +221,22 @@ def run_full_audit(out_dir: str = "results", seed: int = 42):
     full_ckpt = torch.load(os.path.join(out_dir, f"evo_mind_full_seed{seed}.pt"), map_location="cpu", weights_only=False)
     frozen_ckpt = torch.load(os.path.join(out_dir, f"frozen_control_seed{seed}.pt"), map_location="cpu", weights_only=False)
     brain = EvoMicroBrain(device=device)
-    rand_theta = brain.init_genome(seed=999).cpu()
+    prior_theta = brain.init_genome(seed=999).cpu()
+    true_rand_theta = torch.randn(brain.total_params, generator=torch.Generator().manual_seed(999)) * 0.10
 
     champ = full_ckpt["best_theta"]
     frozen = frozen_ckpt["best_theta"]
 
     rows = [
         evaluate_agent("1_Champion_Intact", champ, plastic_enabled=True, vte_enabled=True, reset_hidden_per_trial=True),
-        evaluate_agent("2_Negative_Random", rand_theta, plastic_enabled=True, vte_enabled=True, reset_hidden_per_trial=True),
+        evaluate_agent("2a_Negative_Gen0Prior", prior_theta, plastic_enabled=True, vte_enabled=True, reset_hidden_per_trial=True),
+        evaluate_agent("2b_Negative_TrueRandom", true_rand_theta, plastic_enabled=True, vte_enabled=True, reset_hidden_per_trial=True),
         evaluate_agent("3_Negative_FrozenEvolved", frozen, plastic_enabled=False, vte_enabled=True, reset_hidden_per_trial=True),
         evaluate_agent("4_AblationA_PlasticityFrozen", champ, plastic_enabled=True, vte_enabled=True, freeze_plasticity=True, reset_hidden_per_trial=True),
         evaluate_agent("5_AblationB_VTESevered", champ, plastic_enabled=True, vte_enabled=True, sever_vte=True, reset_hidden_per_trial=True),
         evaluate_agent("6_AblationC_ForcedNoPause", champ, plastic_enabled=True, vte_enabled=True, force_no_pause=True, reset_hidden_per_trial=True),
+        evaluate_agent("7_LongHorizon_660NoReset", champ, plastic_enabled=True, vte_enabled=True, reset_hidden_per_trial=False, max_trials=None, max_steps=660),
+        evaluate_agent("8_EndogenousConflict_NoObs22", champ, plastic_enabled=True, vte_enabled=True, reset_hidden_per_trial=True, use_endogenous_conflict=True),
     ]
 
     report = {"seed": seed, "results": rows}

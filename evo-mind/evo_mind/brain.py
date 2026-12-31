@@ -51,6 +51,20 @@ class EvoMicroBrain:
     SL_ITRN = slice(56, 60)
     SL_IGPI = slice(60, 64)
 
+    # Declarative symbolic port table aligned with FlyWire PrimitiveISA conventions
+    PORT_MAP = {
+        "SENS_L_ONOFF": SL_PL,
+        "SENS_R_ONOFF": SL_PR,
+        "CTX_STATE": SL_CTX,
+        "RISK_STN": SL_RISK,
+        "ACT_PREMOTOR": SL_ACT,
+        "THAL_HUB": SL_THUB,
+        "FWD_MODEL": SL_FM,
+        "INH_LOCAL": SL_ILOC,
+        "INH_TRN": SL_ITRN,
+        "GATE_GPI": SL_IGPI,
+    }
+
     def __init__(
         self,
         device: str = "cuda",
@@ -144,8 +158,10 @@ class EvoMicroBrain:
         cols = self.conn_idx[:, 1].cpu()
         is_ctx_fm = (rows >= 48) & (rows < 52) & (cols >= 32) & (cols < 36)
         is_fm_gpi = (rows >= 60) & (rows < 64) & (cols >= 48) & (cols < 52)
+        is_fm_act_lr = ((rows == 40) & (cols == 48)) | ((rows == 41) & (cols == 49))
         rec[is_ctx_fm] += 2.2
         rec[is_fm_gpi] += 2.2
+        rec[is_fm_act_lr] += 1.6
         theta[off:off + self.n_rec] = rec
         off += self.n_rec
 
@@ -168,7 +184,11 @@ class EvoMicroBrain:
         theta[off:off + self.n_out] = w_out.reshape(-1)
         off += self.n_out
 
-        theta[off:off + self.n_bias] = torch.randn(self.n_bias, generator=g) * 0.04
+        bias_init = torch.randn(self.n_bias, generator=g) * 0.04
+        # Resting hyperpolarization threshold on FM & GPi so brake fires only under suprathreshold conflict drive
+        bias_init[self.SL_FM] -= 0.50
+        bias_init[self.SL_IGPI] -= 0.35
+        theta[off:off + self.n_bias] = bias_init
         off += self.n_bias
 
         # Plasticity hyperparams: fast 1-2 trial reversal defaults
@@ -176,7 +196,7 @@ class EvoMicroBrain:
         off += self.n_plast_hp
 
         # VTE hyperparams: [gpi_gain, vte_fb, pause_bias, u0_tonic]
-        theta[off:off + self.n_vte_hp] = torch.tensor([0.6, 0.8, -0.35, -1.5])
+        theta[off:off + self.n_vte_hp] = torch.tensor([0.6, 0.8, -0.20, -1.5])
         return theta.to(self.device)
 
     def unpack_batch(self, thetas: torch.Tensor):
@@ -237,12 +257,31 @@ class EvoMicroBrain:
             "x": torch.zeros(batch_size, self.N, device=self.device),
             "r": torch.zeros(batch_size, self.N, device=self.device),
             "a_org": torch.full((batch_size, 1), 0.1, device=self.device),
+            # Cellular spike-frequency adaptation (SFA) on FM_L/FM_R (48, 49) for VTE sweeps
+            "a_fm": torch.zeros(batch_size, 2, device=self.device),
             # Bilateral Mushroom-Body ON/OFF plastic valence: [B, 2, 16] >= 0
             "P_mb": torch.full((batch_size, 2, 16), 0.02, device=self.device),
             "v_hat": torch.zeros(batch_size, device=self.device),
             "last_left_cue": torch.zeros(batch_size, 16, device=self.device),
             "last_right_cue": torch.zeros(batch_size, 16, device=self.device),
         }
+
+    def export_plastic_edges(self, state: dict, params: dict, batch_idx: int = 0, thresh: float = 0.01) -> list[dict]:
+        """Export active Dale-safe E->E plastic synapses as a sparse edge table (v0.5 FlyWire overlay schema)."""
+        P_eff = (params["alpha"][batch_idx] * state["P_mb"][batch_idx]).detach().cpu()  # [2, 16]
+        edges = []
+        mapping = [
+            (0, "SENS_L_ONOFF", "ACT_L"),
+            (1, "SENS_L_ONOFF", "ACT_R"),
+            (0, "SENS_R_ONOFF", "ACT_R"),
+            (1, "SENS_R_ONOFF", "ACT_L"),
+        ]
+        for ch, pre_grp, post_sym in mapping:
+            for idx in range(16):
+                w = float(P_eff[ch, idx].item())
+                if w >= thresh:
+                    edges.append({"pre": f"{pre_grp}[{idx}]", "post": post_sym, "weight": round(w, 4), "sign": 1})
+        return edges
 
     @staticmethod
     def encode_on_off(cue_8: torch.Tensor) -> torch.Tensor:
@@ -260,18 +299,24 @@ class EvoMicroBrain:
         sever_vte: bool = False,
         freeze_plasticity: bool = False,
         reset_hidden_mask: torch.Tensor | None = None,
+        use_endogenous_conflict: bool = False,
     ):
         B = obs.shape[0]
         if reset_hidden_mask is not None and reset_hidden_mask.any():
             m = (~reset_hidden_mask).float().unsqueeze(-1)
             state["x"] = state["x"] * m
             state["r"] = state["r"] * m
+            state["a_fm"] = state["a_fm"] * m
 
         # 1. Three-factor neuromodulated Mushroom-Body plasticity update on OUTCOME step!
         if self.plastic_enabled and (not freeze_plasticity) and is_outcome_mask is not None and is_outcome_mask.any() and mod_reward is not None:
             chose_l = obs[:, 26:27]
             chose_r = obs[:, 27:28]
-            chosen_cue = chose_l * state["last_left_cue"] + chose_r * state["last_right_cue"]  # [B, 16] >= 0
+            chosen_cue = chose_l * state["last_left_cue"] + chose_r * state["last_right_cue"]     # [B, 16] >= 0
+            unchosen_cue = chose_r * state["last_left_cue"] + chose_l * state["last_right_cue"]   # [B, 16] >= 0
+            # Bilateral lateral-inhibition differential cue: cancels 50/50 mixed-cue noise & updates both arms
+            e_diff = chosen_cue - unchosen_cue
+            e_norm = e_diff / e_diff.norm(dim=-1, keepdim=True).clamp(min=0.5)
             r_norm = mod_reward / 24.0
             rpe = r_norm - state["v_hat"]
             mod = torch.tanh(params["g_ext"] * rpe).clamp(-2.0, 2.0)  # [B]
@@ -280,7 +325,7 @@ class EvoMicroBrain:
             )
             # Appetitive (0) grows on +mod & shrinks on -mod; Aversive (1) grows on -mod & shrinks on +mod
             mod_pair = torch.stack([mod, -mod], dim=-1).unsqueeze(-1)  # [B, 2, 1]
-            e_pair = chosen_cue.unsqueeze(1).expand(-1, 2, -1)         # [B, 2, 16]
+            e_pair = e_norm.unsqueeze(1).expand(-1, 2, -1)             # [B, 2, 16]
             dP = params["eta"] * (
                 mod_pair * e_pair
                 - params["lam_oja"] * (state["P_mb"] ** 2) * state["P_mb"]
@@ -321,7 +366,16 @@ class EvoMicroBrain:
         ext = torch.zeros(B, self.N, device=self.device)
         ext[:, self.SL_PL] = left_onoff
         ext[:, self.SL_PR] = right_onoff
-        ext[:, self.SL_CTX] = torch.bmm(params["W_in_ctx"], obs[:, 16:32].unsqueeze(-1)).squeeze(-1)
+        ctx_obs = obs[:, 16:32]
+        if use_endogenous_conflict:
+            # Zero out env obs[22] crutch and replace with purely endogenous perceptual conflict (L/R cosine + valence symmetry)
+            ctx_obs = ctx_obs.clone()
+            L_raw, R_raw = obs[:, 0:8], obs[:, 8:16]
+            cos_lr = (L_raw * R_raw).sum(dim=-1) / (L_raw.norm(dim=-1) * R_raw.norm(dim=-1) + 1e-4)
+            # When L & R cues overlap (cos_lr > 0.15) or noise inflates norm, endogenous conflict rises
+            c_endo = ((cos_lr + 0.15) * 1.4).clamp(0.0, 1.2) * is_choice.float()
+            ctx_obs[:, 6] = c_endo
+        ext[:, self.SL_CTX] = torch.bmm(params["W_in_ctx"], ctx_obs.unsqueeze(-1)).squeeze(-1)
         ext[:, self.SL_THUB] += params["u0_tonic"]
 
         # Seed sensory & context receptors immediately so plastic valence + FM + GPi propagate cleanly
@@ -330,6 +384,14 @@ class EvoMicroBrain:
         state["r"][:, self.SL_CTX] = torch.tanh(F.relu(ext[:, self.SL_CTX]))
 
         # 4. Recurrent dynamics + ORGaNICs divisive normalization on Thalamic Hub
+        # Cellular spike-frequency adaptation (SFA) on FM_L/FM_R (48, 49) drives L<->R VTE alternation under ambiguity
+        fm_sfa = torch.zeros(B, self.N, device=self.device)
+        if not (sever_vte or (not self.vte_enabled)):
+            fm_sfa[:, 48:50] = -1.45 * state["a_fm"]
+            # Fast mutual competition between FM_L (48) and FM_R (49) during deliberation
+            fm_sfa[:, 48] = fm_sfa[:, 48] - 0.95 * state["r"][:, 49]
+            fm_sfa[:, 49] = fm_sfa[:, 49] - 0.95 * state["r"][:, 48]
+
         rec_in = torch.bmm(W_eff, state["r"].unsqueeze(-1)).squeeze(-1)
         th_energy = (state["r"][:, self.SL_THUB] ** 2).sum(dim=-1, keepdim=True)
         a_org = state["a_org"] + 0.15 * (-state["a_org"] + 0.1 + 0.25 * th_energy * state["a_org"])
@@ -339,7 +401,7 @@ class EvoMicroBrain:
         act_lr1 = rec_in[:, 40:42]
         rec_in[:, 40:42] = act_lr1 / (0.25 + act_lr1.abs().sum(dim=-1, keepdim=True))
 
-        state["x"] = state["x"] + self.alpha_m * (-state["x"] + ext + rec_in + params["bias"])
+        state["x"] = state["x"] + self.alpha_m * (-state["x"] + ext + rec_in + fm_sfa + params["bias"])
         state["r"] = torch.tanh(F.relu(state["x"]))
 
         # Re-clamp sensory & context receptors during fast settling so FM -> I_gpi brake gets crisp drive
@@ -351,8 +413,15 @@ class EvoMicroBrain:
         rec_in2[:, self.SL_THUB] = rec_in2[:, self.SL_THUB] * (1.0 - a_tilde)
         act_lr2 = rec_in2[:, 40:42]
         rec_in2[:, 40:42] = act_lr2 / (0.25 + act_lr2.abs().sum(dim=-1, keepdim=True))
-        state["x"] = state["x"] + self.alpha_m * (-state["x"] + ext + rec_in2 + params["bias"])
+        state["x"] = state["x"] + self.alpha_m * (-state["x"] + ext + rec_in2 + fm_sfa + params["bias"])
         state["r"] = torch.tanh(F.relu(state["x"]))
+
+        # Update FM cellular adaptation trace across consecutive CHOICE/pause steps
+        state["a_fm"] = torch.where(
+            is_choice.unsqueeze(-1),
+            0.35 * state["a_fm"] + 0.65 * state["r"][:, 48:50],
+            torch.zeros_like(state["a_fm"]),
+        )
 
         # 5. Action readout from M_act (4) + I_gpi (4) -> 4 discrete actions
         readout_in = torch.cat([state["r"][:, self.SL_ACT], state["r"][:, self.SL_IGPI] * params["gpi_gain"]], dim=-1)

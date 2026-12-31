@@ -78,6 +78,21 @@ docs/
   ARCHITECTURE.md   项目宪法（目标、核心命题 C1–C5、三层判据、红线 R1–R10）
   MINIMAL_L2.md     最小 12 单元局部抑制回路规格书
   CHANGELOG.md      完整演进记录（v0.1 – v0.115.0，唯一变更通道）
+evo-mind/           第二代物理隔离探针（v0.4.1：64 神经元 Dale 律三因子可塑 + VTE 微脑）
+```
+
+---
+
+## 六、第二代演进探针：`evo-mind`（v0.4.1，物理隔离）
+
+为突破 v1.0 中 Python `WorkflowRouter` 代劳与冻结权重不可在线改写的边界，仓库内独立维护了 GPU 并行演化的 64 神经元微脑探针 `evo-mind/`（不触碰 `data/` 下任何冻结权重）：
+
+- **四合一机制**：严格 Dale 律（`52 E / 12 I`, `dale_violations = 0`）+ 蘑菇体 ON/OFF 双臂差分三因子可塑性 + 丘脑全局工作空间 / TRN k-WTA / ORGaNICs 归一化 + 前向模型（FM）SFA 竞争与 GPi 刹车。
+- **未见线索 `K_test=16` 三门实测（128 回合，固定 40 试次，试次间硬清零 `h=0`）**：
+  - `1_Champion_Intact`：`gain = +346.27`, `surv = 100%`, `std / conf = 82.7% / 81.7%`, `rev_recovery_3_8 = 100.0%`, `TTC = 1.2`, `Pause(C/S) = 2.56 / 0.00`, `dale_v = 0`；
+  - 冻结可塑性（`P_mb=0`）崩塌至 `-186.45`（`surv = 3%`），切断 VTE 前向环路崩塌至 `+111.05`（`conf_acc = 48.3%`），纯无先验随机脑为 `-174.42`；
+  - 660 步连续不清零压力测试维持 `surv = 91%`、`rev_3_8 = 90.1%`；零样本去掉 `obs[22]` 仅靠内生感知冲突仍保持 `3.0×` 选择性停顿（`2.01 / 0.67`, `conf_acc = 68.9%`）。
+- 完整审计表与复现命令见 [`evo-mind/README.md`](evo-mind/README.md)。
   TECH_NOTES.md     关键踩坑与排错记录
   BASELINE.md       P0 基线数据
 src/
