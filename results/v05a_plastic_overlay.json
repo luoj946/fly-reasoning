@@ -1,0 +1,863 @@
+{
+  "version": "v0.5a",
+  "topology_dir": "data/fly-data-diagloop-h2",
+  "w_frozen_l1": 175256.12,
+  "integrity_before": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "tests": {
+    "T1_clean": {
+      "passed": 2,
+      "total": 2,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "Clean",
+          "seed": 11,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 193,
+          "dur2_norm": 113,
+          "dur3_revisit": 111,
+          "speedup_pct": 42.5,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 10,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 11.352
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "Clean",
+          "seed": 11,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 193,
+          "dur2_norm": 124,
+          "dur3_revisit": 112,
+          "speedup_pct": 42.0,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 10,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 7.681
+        }
+      ]
+    },
+    "T2_amp004": {
+      "passed": 6,
+      "total": 6,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S11",
+          "seed": 11,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 180,
+          "dur2_norm": 112,
+          "dur3_revisit": 102,
+          "speedup_pct": 43.3,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 11,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.96
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S22",
+          "seed": 22,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 128,
+          "dur3_revisit": 110,
+          "speedup_pct": 43.6,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 8,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.225
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S33",
+          "seed": 33,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 217,
+          "dur2_norm": 111,
+          "dur3_revisit": 109,
+          "speedup_pct": 49.8,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 8,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.18
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S11",
+          "seed": 11,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 180,
+          "dur2_norm": 120,
+          "dur3_revisit": 124,
+          "speedup_pct": 31.1,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 8,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.205
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S22",
+          "seed": 22,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 191,
+          "dur2_norm": 123,
+          "dur3_revisit": 109,
+          "speedup_pct": 42.9,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 10,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.263
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S33",
+          "seed": 33,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 188,
+          "dur2_norm": 122,
+          "dur3_revisit": 122,
+          "speedup_pct": 35.1,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 9,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.288
+        }
+      ]
+    },
+    "T3_amp006": {
+      "passed": 6,
+      "total": 6,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S11",
+          "seed": 11,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 178,
+          "dur2_norm": 107,
+          "dur3_revisit": 103,
+          "speedup_pct": 42.1,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 11,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.295
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S22",
+          "seed": 22,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 188,
+          "dur2_norm": 126,
+          "dur3_revisit": 105,
+          "speedup_pct": 44.1,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 8,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.279
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S33",
+          "seed": 33,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 217,
+          "dur2_norm": 111,
+          "dur3_revisit": 106,
+          "speedup_pct": 51.2,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 9,
+            "final_weights": {
+              "P92.F1->P91.SetA": 2.4,
+              "P92.F1->P91.SetB": 2.4,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.247
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S11",
+          "seed": 11,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 178,
+          "dur2_norm": 119,
+          "dur3_revisit": 103,
+          "speedup_pct": 42.1,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 9,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.298
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S22",
+          "seed": 22,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 188,
+          "dur2_norm": 106,
+          "dur3_revisit": 104,
+          "speedup_pct": 44.7,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 10,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.161
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S33",
+          "seed": 33,
+          "plasticity_enabled": true,
+          "ok": true,
+          "dur1": 220,
+          "dur2_norm": 102,
+          "dur3_revisit": 109,
+          "speedup_pct": 50.5,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": true,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 4.8,
+            "dale_violations": 0,
+            "total_inject_events": 4,
+            "total_plastic_updates": 9,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 2.4,
+              "P92.F2->P91.SetB": 2.4,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.254
+        }
+      ]
+    },
+    "T4_ablation_zero_plasticity": {
+      "passed": 2,
+      "total": 2,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "Clean_Ablation",
+          "seed": 11,
+          "plasticity_enabled": false,
+          "ok": true,
+          "dur1": 200,
+          "dur2_norm": 113,
+          "dur3_revisit": 169,
+          "speedup_pct": 15.5,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": false,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 0.0,
+            "dale_violations": 0,
+            "total_inject_events": 0,
+            "total_plastic_updates": 0,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.221
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "Clean_Ablation",
+          "seed": 11,
+          "plasticity_enabled": false,
+          "ok": true,
+          "dur1": 200,
+          "dur2_norm": 124,
+          "dur3_revisit": 170,
+          "speedup_pct": 15.0,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "overlay": {
+            "n_edges": 6,
+            "plasticity_enabled": false,
+            "lr": 0.2,
+            "tau_e": 50.0,
+            "w_max": 2.4,
+            "e_gate": 1.05,
+            "inhib_win": 45,
+            "l1_norm": 0.0,
+            "dale_violations": 0,
+            "total_inject_events": 0,
+            "total_plastic_updates": 0,
+            "final_weights": {
+              "P92.F1->P91.SetA": 0.0,
+              "P92.F1->P91.SetB": 0.0,
+              "P92.F2->P91.SetA": 0.0,
+              "P92.F2->P91.SetB": 0.0,
+              "P92.F3->P91.SetA": 0.0,
+              "P92.F3->P91.SetB": 0.0
+            }
+          },
+          "idle": 0,
+          "dt": 5.298
+        }
+      ]
+    },
+    "T5_zero_crosstalk": {
+      "passed": 4,
+      "total": 4,
+      "runs": [
+        {
+          "case": "HEALTHY_Clean",
+          "ok": true,
+          "t_solved": 70,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 0,
+          "w_l1": 0.0,
+          "idle": 0
+        },
+        {
+          "case": "HEALTHY_AMP004",
+          "ok": true,
+          "t_solved": 79,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 0,
+          "w_l1": 0.0,
+          "idle": 0
+        },
+        {
+          "case": "FAULT_A_Clean",
+          "ok": true,
+          "t_solved": 127,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 0,
+          "w_l1": 0.0,
+          "idle": 0
+        },
+        {
+          "case": "FAULT_A_AMP004",
+          "ok": true,
+          "t_solved": 133,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 0,
+          "w_l1": 0.0,
+          "idle": 0
+        }
+      ]
+    },
+    "T6_seizure_1000ticks": {
+      "ok": true,
+      "steps": 1000,
+      "total_spikes": 0,
+      "mean_spikes_per_tick": 0.0,
+      "w_l1_max": 14.4,
+      "w_l1_ratio_pct": 0.00822,
+      "dale_violations": 0
+    }
+  },
+  "integrity_after": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "elapsed_s": 123.56
+}

@@ -78,7 +78,17 @@ docs/
   ARCHITECTURE.md   项目宪法（目标、核心命题 C1–C5、三层判据、红线 R1–R10）
   MINIMAL_L2.md     最小 12 单元局部抑制回路规格书
   CHANGELOG.md      完整演进记录（v0.1 – v0.115.0，唯一变更通道）
+  TECH_NOTES.md     关键踩坑与排错记录
+  BASELINE.md       P0 基线数据
+src/
+  runtime/          核心运行时（PrimitiveISA、WorkflowRouter、施密特迟滞、SparsePlasticOverlay、DSL 编译器、环境桥接）
+  tools/            统一 CLI（fly_cli.py）与离线轨迹审计器（trace_auditor.py）
+  brain/ & eval/    果蝇脑适配层与评测器
+  build/            【阶段归档】P3–P116 历史实验脚本 + v0.5a/v0.5b 嫁接验收脚本
+programs/           声明式工作流程序（.json / .flydsl，含 v0.5a/v0.5b）
+results/            验收报告与离线 HTML 审计页（p116_trace_audit.html、v05a/v05b 报告）
 evo-mind/           第二代物理隔离探针（v0.4.1：64 神经元 Dale 律三因子可塑 + VTE 微脑）
+data/               冻结连接组与物理衍生拓扑（大文件不入库）
 ```
 
 ---
@@ -93,21 +103,23 @@ evo-mind/           第二代物理隔离探针（v0.4.1：64 神经元 Dale 律
   - 冻结可塑性（`P_mb=0`）崩塌至 `-186.45`（`surv = 3%`），切断 VTE 前向环路崩塌至 `+111.05`（`conf_acc = 48.3%`），纯无先验随机脑为 `-174.42`；
   - 660 步连续不清零压力测试维持 `surv = 91%`、`rev_3_8 = 90.1%`；零样本去掉 `obs[22]` 仅靠内生感知冲突仍保持 `3.0×` 选择性停顿（`2.01 / 0.67`, `conf_acc = 68.9%`）。
 - 完整审计表与复现命令见 [`evo-mind/README.md`](evo-mind/README.md)。
-  TECH_NOTES.md     关键踩坑与排错记录
-  BASELINE.md       P0 基线数据
-src/
-  runtime/          核心运行时（PrimitiveISA、WorkflowRouter、DSL 编译器、环境桥接）
-  tools/            统一 CLI（fly_cli.py）与离线轨迹审计器（trace_auditor.py）
-  brain/ & eval/    果蝇脑适配层与评测器
-  build/            【阶段归档】P3–P116 共 120 个历史实验脚本，封存不删、不再背负演进
-programs/           15 份声明式工作流程序（.json / .flydsl）
-results/            验收报告与离线 HTML 审计页（p116_trace_audit.html 等）
-data/               冻结连接组与物理衍生拓扑（大文件不入库）
-```
 
 ---
 
-## 六、若未来重启本项目的合法入口
+## 七、v0.5 FlyWire 嫁接工程（0 改边只读基线 `h2`）
+
+在不修改 `data/fly-data-diagloop-h2/weights.npz`（MD5 `d129b3ed4a3dc4be15bbf8b9888616da` 锁定不变）且 `src/runtime/env_bridge.py` 零改动的前提下，完成了两项独立机制升级（严格 R9 单变量隔离）：
+
+- **v0.5b（`WIN=12` 施密特双阈值迟滞抗噪桥接）**：在 `Cond` / `WorkflowRouter` / `dsl_compiler.py` 中新增向后兼容的双阈值迟滞与不应期保持语法（`[off=1,cd=20]`），消除 `AMP006` 660 拍噪声下跨工单交接期残留脉冲引发的 `O2` 误升级（`0/16` 误触发 vs v1.0 `5/16`）。`Clean 2/2`、`AMP004 6/6`（平均延迟仅 `+1.54` ticks），`AMP006` 通过率由 v1.0 **`5/16`（`2/6` held-out + `3/10` unseen）** 翻倍至 **`10/16`（`4/6` held-out + `6/10` unseen）**；残余 6 例失败全部源于冻结连接组内易失性标签锁存器 `P94.SX`/`P96.SP` 在强噪声下物理熄灭。
+- **v0.5a（`SparsePlasticOverlay` / `ΔW_mb` 稀疏三因子可塑突触覆盖层）**：通过 `BrainRuntime.run(..., plastic_overlay=...)` 在步进前以去重聚合的 `fb.stimulate` 挂载 6 条严格 Dale-safe（`w ∈ [0, 2.4]`）E→E 可塑边（`P92.F{1,2,3} -> P91.Set{A,B}`），含突触前健康锁存器分流抑制与相位 RPE 反馈抑制；**删除全部 7 条标签与选择性 LTM 软规则**（`CL_CONSOLIDATE_LTM`、`CL_TAG_STUB_A/B/C`、`CL_LTM_FAST_A/B/C`），将跨工单选择性记忆下沉为非易失性突触权重（`||ΔW_mb||_1 = 4.80`，满载 `14.40` 仅占 `||W_frozen||_1` 的 `0.0082%`）：
+  - **T0–T6 全套 21/21 PASS**：`Clean 2/2`、`AMP004 6/6`、`AMP006 held-out 6/6`（二访延迟 `103–109` ticks，较首访提速 `42.1%–51.2%`），**盲测未见种子 `AMP006` `7/10`（合并 `13/16 = 81.25%`）**；
+  - **强制因果消融（`ΔW_mb ≡ 0`）**：`2/2` 证实关闭可塑性后二访免试错加速完全消失（`O3` 退回 `ACT_REPAIR -> ACT_HARD_RESET`, `169–170` ticks）；
+  - **零串扰与抗癫痫**：健康/单故障 `4/4` 保持 `LTM=0, ||ΔW_mb||_1=0, idle=0`；满载 `ΔW_mb` 在 `AMP006 + NOISE_HZ=1.2` 下连跑 1,000 拍 `0` 失控放电、Dale 违规 `0`。
+  - 复现脚本：`src/build/v05b_schmitt_amp006.py`、`src/build/v05a_plastic_overlay.py`；实测报告：`results/v05b_schmitt_amp006.json`、`results/v05a_plastic_overlay.json`。
+
+---
+
+## 八、若未来重启本项目的合法入口
 
 本阶段已达成预期目标并封版。如日后有兴致重启探索“让脉冲网络真正自我思考”，建议直接从以下两条高含金量方向切入，**不再向 Python 软路由叠加规则**：
 

@@ -1,0 +1,1386 @@
+{
+  "version": "v0.5b",
+  "baseline_integrity_before": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "dsl_roundtrip_ok": true,
+  "groups": {
+    "v1_0_clean_amp004": {
+      "passed": 8,
+      "total": 8,
+      "clean": 2,
+      "amp004": 6,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "Clean",
+          "seed": 11,
+          "ok": true,
+          "dur1": 200,
+          "dur2_norm": 113,
+          "dur3_revisit": 140,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 12.279
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S11",
+          "seed": 11,
+          "ok": true,
+          "dur1": 186,
+          "dur2_norm": 107,
+          "dur3_revisit": 95,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 554,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.166
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S22",
+          "seed": 22,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 128,
+          "dur3_revisit": 148,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 7.993
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S33",
+          "seed": 33,
+          "ok": true,
+          "dur1": 194,
+          "dur2_norm": 108,
+          "dur3_revisit": 130,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 536,
+          "tag_cnt": 552,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.096
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "Clean",
+          "seed": 11,
+          "ok": true,
+          "dur1": 200,
+          "dur2_norm": 124,
+          "dur3_revisit": 141,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 7.978
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S11",
+          "seed": 11,
+          "ok": true,
+          "dur1": 193,
+          "dur2_norm": 104,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 535,
+          "tag_cnt": 551,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 7.979
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S22",
+          "seed": 22,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 121,
+          "dur3_revisit": 144,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.588
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S33",
+          "seed": 33,
+          "ok": true,
+          "dur1": 196,
+          "dur2_norm": 104,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 7.923
+        }
+      ]
+    },
+    "v05b_clean_amp004": {
+      "passed": 8,
+      "total": 8,
+      "clean": 2,
+      "amp004": 6,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "Clean",
+          "seed": 11,
+          "ok": true,
+          "dur1": 200,
+          "dur2_norm": 113,
+          "dur3_revisit": 140,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 7.934
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S11",
+          "seed": 11,
+          "ok": true,
+          "dur1": 186,
+          "dur2_norm": 107,
+          "dur3_revisit": 132,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 554,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 7.952
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S22",
+          "seed": 22,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 128,
+          "dur3_revisit": 148,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.29
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP004_S33",
+          "seed": 33,
+          "ok": true,
+          "dur1": 194,
+          "dur2_norm": 108,
+          "dur3_revisit": 130,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 536,
+          "tag_cnt": 552,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 11.974
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "Clean",
+          "seed": 11,
+          "ok": true,
+          "dur1": 200,
+          "dur2_norm": 124,
+          "dur3_revisit": 141,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.627
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S11",
+          "seed": 11,
+          "ok": true,
+          "dur1": 193,
+          "dur2_norm": 104,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 535,
+          "tag_cnt": 551,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.566
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S22",
+          "seed": 22,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 121,
+          "dur3_revisit": 144,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 12.255
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP004_S33",
+          "seed": 33,
+          "ok": true,
+          "dur1": 196,
+          "dur2_norm": 104,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.563
+        }
+      ]
+    },
+    "v1_0_amp006_s3": {
+      "passed": 2,
+      "total": 6,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S11",
+          "seed": 11,
+          "ok": false,
+          "dur1": 177,
+          "dur2_norm": 108,
+          "dur3_revisit": 280,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 543,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 9.261
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S22",
+          "seed": 22,
+          "ok": false,
+          "dur1": 195,
+          "dur2_norm": 73,
+          "dur3_revisit": 130,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.07
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S33",
+          "seed": 33,
+          "ok": false,
+          "dur1": 191,
+          "dur2_norm": 106,
+          "dur3_revisit": 159,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 537,
+          "tag_cnt": 200,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.336
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S11",
+          "seed": 11,
+          "ok": true,
+          "dur1": 185,
+          "dur2_norm": 114,
+          "dur3_revisit": 129,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 537,
+          "tag_cnt": 553,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.247
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S22",
+          "seed": 22,
+          "ok": false,
+          "dur1": 195,
+          "dur2_norm": 72,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.37
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S33",
+          "seed": 33,
+          "ok": true,
+          "dur1": 193,
+          "dur2_norm": 83,
+          "dur3_revisit": 136,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.254
+        }
+      ]
+    },
+    "v05b_amp006_s3": {
+      "passed": 4,
+      "total": 6,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S11",
+          "seed": 11,
+          "ok": false,
+          "dur1": 177,
+          "dur2_norm": 108,
+          "dur3_revisit": 280,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 543,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.268
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S22",
+          "seed": 22,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 128,
+          "dur3_revisit": 165,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 8.144
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S33",
+          "seed": 33,
+          "ok": false,
+          "dur1": 191,
+          "dur2_norm": 106,
+          "dur3_revisit": 159,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 537,
+          "tag_cnt": 200,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 12.572
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S11",
+          "seed": 11,
+          "ok": true,
+          "dur1": 185,
+          "dur2_norm": 114,
+          "dur3_revisit": 129,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 537,
+          "tag_cnt": 553,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.99
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S22",
+          "seed": 22,
+          "ok": true,
+          "dur1": 195,
+          "dur2_norm": 119,
+          "dur3_revisit": 143,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 18.117
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S33",
+          "seed": 33,
+          "ok": true,
+          "dur1": 193,
+          "dur2_norm": 83,
+          "dur3_revisit": 136,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 531,
+          "tag_cnt": 547,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 17.365
+        }
+      ]
+    },
+    "v1_0_amp006_unseen": {
+      "passed": 3,
+      "total": 10,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S44",
+          "seed": 44,
+          "ok": false,
+          "dur1": 194,
+          "dur2_norm": 126,
+          "dur3_revisit": 146,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 536,
+          "tag_cnt": 155,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 15.077
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S55",
+          "seed": 55,
+          "ok": false,
+          "dur1": 228,
+          "dur2_norm": 99,
+          "dur3_revisit": 155,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 533,
+          "tag_cnt": 214,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 12.597
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S66",
+          "seed": 66,
+          "ok": false,
+          "dur1": 185,
+          "dur2_norm": 107,
+          "dur3_revisit": 166,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 214,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 12.82
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S77",
+          "seed": 77,
+          "ok": true,
+          "dur1": 191,
+          "dur2_norm": 110,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 532,
+          "tag_cnt": 548,
+          "off_tag_cnt": 20,
+          "idle": 0,
+          "dt": 12.715
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S88",
+          "seed": 88,
+          "ok": false,
+          "dur1": 318,
+          "dur2_norm": 102,
+          "dur3_revisit": 138,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 413,
+          "tag_cnt": 428,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 32.551
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S44",
+          "seed": 44,
+          "ok": false,
+          "dur1": 185,
+          "dur2_norm": 102,
+          "dur3_revisit": 132,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 543,
+          "tag_cnt": 559,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 31.534
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S55",
+          "seed": 55,
+          "ok": false,
+          "dur1": 183,
+          "dur2_norm": 101,
+          "dur3_revisit": 132,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 554,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 39.809
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S66",
+          "seed": 66,
+          "ok": true,
+          "dur1": 191,
+          "dur2_norm": 105,
+          "dur3_revisit": 149,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 536,
+          "tag_cnt": 552,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 47.288
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S77",
+          "seed": 77,
+          "ok": false,
+          "dur1": 191,
+          "dur2_norm": 106,
+          "dur3_revisit": 163,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 532,
+          "tag_cnt": 369,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 44.472
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S88",
+          "seed": 88,
+          "ok": true,
+          "dur1": 194,
+          "dur2_norm": 104,
+          "dur3_revisit": 134,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 533,
+          "tag_cnt": 553,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 38.726
+        }
+      ]
+    },
+    "v05b_amp006_unseen": {
+      "passed": 6,
+      "total": 10,
+      "runs": [
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S44",
+          "seed": 44,
+          "ok": false,
+          "dur1": 194,
+          "dur2_norm": 126,
+          "dur3_revisit": 146,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 536,
+          "tag_cnt": 155,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 36.634
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S55",
+          "seed": 55,
+          "ok": false,
+          "dur1": 228,
+          "dur2_norm": 99,
+          "dur3_revisit": 155,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 533,
+          "tag_cnt": 214,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 14.928
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S66",
+          "seed": 66,
+          "ok": false,
+          "dur1": 185,
+          "dur2_norm": 107,
+          "dur3_revisit": 166,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 214,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.632
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S77",
+          "seed": 77,
+          "ok": true,
+          "dur1": 191,
+          "dur2_norm": 110,
+          "dur3_revisit": 131,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 532,
+          "tag_cnt": 548,
+          "off_tag_cnt": 20,
+          "idle": 0,
+          "dt": 13.475
+        },
+        {
+          "case": "SEL_A_NORM_B_A",
+          "noise": "AMP006_S88",
+          "seed": 88,
+          "ok": true,
+          "dur1": 318,
+          "dur2_norm": 120,
+          "dur3_revisit": 153,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 413,
+          "tag_cnt": 428,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.245
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S44",
+          "seed": 44,
+          "ok": true,
+          "dur1": 185,
+          "dur2_norm": 102,
+          "dur3_revisit": 134,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 543,
+          "tag_cnt": 559,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.708
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S55",
+          "seed": 55,
+          "ok": true,
+          "dur1": 183,
+          "dur2_norm": 117,
+          "dur3_revisit": 128,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 538,
+          "tag_cnt": 554,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.512
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S66",
+          "seed": 66,
+          "ok": true,
+          "dur1": 191,
+          "dur2_norm": 105,
+          "dur3_revisit": 149,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 536,
+          "tag_cnt": 552,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.555
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S77",
+          "seed": 77,
+          "ok": false,
+          "dur1": 191,
+          "dur2_norm": 106,
+          "dur3_revisit": 163,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 532,
+          "tag_cnt": 369,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.522
+        },
+        {
+          "case": "SEL_B_NORM_C_B",
+          "noise": "AMP006_S88",
+          "seed": 88,
+          "ok": true,
+          "dur1": 194,
+          "dur2_norm": 104,
+          "dur3_revisit": 134,
+          "acts1": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "acts3": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_cnt": 533,
+          "tag_cnt": 553,
+          "off_tag_cnt": 0,
+          "idle": 0,
+          "dt": 13.472
+        }
+      ]
+    }
+  },
+  "latency_delta_clean_amp004": {
+    "avg_ticks": 1.54,
+    "max_ticks": 37
+  },
+  "baseline_integrity_after": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "elapsed_s": 735.09
+}

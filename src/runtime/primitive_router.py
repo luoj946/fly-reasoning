@@ -472,24 +472,34 @@ class PrimitiveISA:
 # ────────────────────────────────────────────────────────── 声明式程序数据模型
 @dataclass(frozen=True)
 class Cond:
-    """原语放电条件：在最近 window 拍内至少放电 min_spikes 次。"""
+    """原语放电条件：在最近 window 拍内至少放电 min_spikes 次；可选施密特双阈值迟滞与不应期保持。"""
     sym: str
     min_spikes: int = 2
     window: int = 20
+    hyst_off: Optional[int] = None
+    refrac_cd: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        out: Dict[str, Any] = {
             "sym": self.sym,
             "min_spikes": int(self.min_spikes),
             "window": int(self.window),
         }
+        if self.hyst_off is not None:
+            out["hyst_off"] = int(self.hyst_off)
+        if int(self.refrac_cd) > 0:
+            out["refrac_cd"] = int(self.refrac_cd)
+        return out
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "Cond":
+        hyst_raw = d.get("hyst_off", None)
         return cls(
             sym=str(d["sym"]),
             min_spikes=int(d.get("min_spikes", 2)),
             window=int(d.get("window", 20)),
+            hyst_off=int(hyst_raw) if hyst_raw is not None else None,
+            refrac_cd=int(d.get("refrac_cd", 0)),
         )
 
 
@@ -781,6 +791,14 @@ def validate_program(
             err("INVALID_PARAM", f"{path}.min_spikes", f"min_spikes={c.min_spikes} 必须 >= 1")
         if c.window < 1:
             err("INVALID_PARAM", f"{path}.window", f"window={c.window} 必须 >= 1")
+        if c.hyst_off is not None and (c.hyst_off < 0 or c.hyst_off > c.min_spikes):
+            err(
+                "INVALID_PARAM",
+                f"{path}.hyst_off",
+                f"hyst_off={c.hyst_off} 必须满足 0 <= hyst_off <= min_spikes ({c.min_spikes})",
+            )
+        if c.refrac_cd < 0:
+            err("INVALID_PARAM", f"{path}.refrac_cd", f"refrac_cd={c.refrac_cd} 不能为负")
 
     def check_action(a: Action, path: str):
         if a.kind not in ("write", "pulse"):
@@ -932,19 +950,33 @@ class WorkflowRouter:
         self.rules = sorted(list(rules), key=lambda r: -r.priority)
         self.watchdogs = list(watchdogs)
         self.watch_ids = set()
+        self.schmitt_keys: List[Tuple[int, int, int, int, int]] = []
+        seen_sk = set()
+        def _reg_cond(c: Cond) -> None:
+            nid = isa.node(c.sym)
+            self.watch_ids.add(nid)
+            if c.hyst_off is not None or c.refrac_cd > 0:
+                hoff = c.hyst_off if c.hyst_off is not None else c.min_spikes
+                sk = (nid, int(c.min_spikes), int(c.window), int(hoff), int(c.refrac_cd))
+                if sk not in seen_sk:
+                    seen_sk.add(sk)
+                    self.schmitt_keys.append(sk)
+
         for r in self.rules:
             for c in r.all_of:
-                self.watch_ids.add(isa.node(c.sym))
+                _reg_cond(c)
             for c in r.forbid_any:
-                self.watch_ids.add(isa.node(c.sym))
+                _reg_cond(c)
         for wd in self.watchdogs:
             self.watch_ids.add(isa.node(wd.expect_sym))
             for c in wd.forbid_any:
-                self.watch_ids.add(isa.node(c.sym))
+                _reg_cond(c)
         self.reset()
 
     def reset(self) -> None:
         self.spike_hist: Dict[int, List[int]] = defaultdict(list)
+        self.schmitt_active: Dict[Tuple[int, int, int, int, int], bool] = {sk: False for sk in self.schmitt_keys}
+        self.schmitt_hold_until: Dict[Tuple[int, int, int, int, int], int] = {sk: -10**9 for sk in self.schmitt_keys}
         self.fire_counts: Dict[str, int] = {r.name: 0 for r in self.rules}
         self.last_fire_t: Dict[str, int] = {r.name: -10**9 for r in self.rules}
         self.first_fire_t: Dict[str, Optional[int]] = {r.name: None for r in self.rules}
@@ -998,9 +1030,31 @@ class WorkflowRouter:
                 if 0 <= t0 < steps:
                     dyn_sched.setdefault(t0, set()).update(t_ids)
 
+    def _update_schmitt(self, t: int) -> None:
+        for sk in self.schmitt_keys:
+            nid, min_sp, win, hoff, rcd = sk
+            cnt = self._cnt_recent(nid, t, win)
+            if not self.schmitt_active[sk]:
+                if cnt >= min_sp:
+                    self.schmitt_active[sk] = True
+                    self.schmitt_hold_until[sk] = -10**9
+            else:
+                if cnt < hoff:
+                    self.schmitt_active[sk] = False
+                    if rcd > 0:
+                        self.schmitt_hold_until[sk] = t + rcd
+
+    def _eval_cond(self, c: Cond, t: int) -> bool:
+        nid = self.isa.node(c.sym)
+        if c.hyst_off is None and c.refrac_cd == 0:
+            return self._cnt_recent(nid, t, c.window) >= c.min_spikes
+        hoff = c.hyst_off if c.hyst_off is not None else c.min_spikes
+        sk = (nid, int(c.min_spikes), int(c.window), int(hoff), int(c.refrac_cd))
+        return self.schmitt_active[sk] or (c.refrac_cd > 0 and t <= self.schmitt_hold_until[sk])
+
     def _forbid_hit(self, forbids: Sequence[Cond], t: int) -> bool:
         for fc in forbids:
-            if self._cnt_recent(self.isa.node(fc.sym), t, fc.window) >= fc.min_spikes:
+            if self._eval_cond(fc, t):
                 return True
         return False
 
@@ -1009,6 +1063,9 @@ class WorkflowRouter:
             ni = int(n)
             if ni in self.watch_ids:
                 self.spike_hist[ni].append(t)
+
+        if self.schmitt_keys:
+            self._update_schmitt(t)
 
         # 1. 复合规则按优先级降序求值
         for r in self.rules:
@@ -1020,10 +1077,7 @@ class WorkflowRouter:
                 continue
             if any(self.fire_counts.get(dep, 0) == 0 for dep in r.after_rules):
                 continue
-            if not all(
-                self._cnt_recent(self.isa.node(c.sym), t, c.window) >= c.min_spikes
-                for c in r.all_of
-            ):
+            if not all(self._eval_cond(c, t) for c in r.all_of):
                 continue
             if self._forbid_hit(r.forbid_any, t):
                 continue
@@ -1268,6 +1322,7 @@ class BrainRuntime:
         validate: bool = True,
         fault_injector: Optional[Any] = None,
         env_bridge: Optional[Any] = None,
+        plastic_overlay: Optional[Any] = None,
     ) -> ExecutionTrace:
         if isinstance(program, str):
             program = load_program(program)
@@ -1294,6 +1349,8 @@ class BrainRuntime:
         dyn_sched: Dict[int, set] = {}
         if env_bridge is not None:
             env_bridge.reset(self.isa, program.steps, dyn_sched)
+        if plastic_overlay is not None:
+            plastic_overlay.reset(self.isa)
 
         times: Dict[int, List[int]] = defaultdict(list)
         total = 0
@@ -1314,6 +1371,8 @@ class BrainRuntime:
             if stim_ids:
                 for idx in sorted(stim_ids):
                     self.fb.stimulate(np.array([idx], dtype=np.int64), DRIVE)
+            if plastic_overlay is not None:
+                plastic_overlay.inject_before_step(t, self.fb, float(GAIN))
             fired = np.asarray(self.fb.step()).ravel()
             total += int(fired.size)
             for n in fired:
@@ -1326,6 +1385,8 @@ class BrainRuntime:
                 router.on_step(t, fired, dyn_sched, program.steps)
             if env_bridge is not None:
                 env_bridge.on_step(t, fired, dyn_sched, program.steps)
+            if plastic_overlay is not None:
+                plastic_overlay.on_step(t, fired)
 
         fault_ev = fault_injector.finalize_events() if fault_injector is not None else []
         env_ev = env_bridge.finalize_events() if env_bridge is not None else []

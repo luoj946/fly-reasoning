@@ -1,0 +1,50 @@
+# v0.5a: 只读冻结基线 h2 上的稀疏三因子可塑突触覆盖层（SparsePlasticOverlay / ΔW_mb）
+# - 保持 data/fly-data-diagloop-h2/weights.npz 100% 只读（0 改边，MD5 不变）
+# - 删除全部 7 条标签与选择性 LTM 软规则：
+#   CL_CONSOLIDATE_LTM, CL_TAG_STUB_A/B/C, CL_LTM_FAST_A/B/C
+# - 首访顽固故障仍经 CL_ESCALATE_HARD_RESET 升级，同时三因子 ΔW_mb 在 P95.W & P95.S1 惊讶信号下
+#   按突触前资格迹选择性增强对应通道 P92.F{1,2,3} -> P91.Set{A,B}；
+#   后续普通故障零误触发，二访顽固故障凭 ΔW_mb 突触权重在首拍 P92.F* 即直驱 P91.Z 跳过试错！
+
+program PLASTIC_OVERLAY_V05A v1.0 steps=660 {
+  description "v0.5a 只读 h2 基线 + 稀疏三因子可塑覆盖层 ΔW_mb：删除全部 7 条标签/LTM 软规则，由 6 条 Dale-safe E->E 可塑突触承担跨工单选择性长期记忆"
+
+  rule CL_COMMIT prio=100 mutex=ACTUATOR(20) max=10 cd=35 min_t=15 {
+    when P92.Fall >= 2/35
+    forbid P90.S0 >= 3/12[off=1]
+    do write V1 -> P90.Sel0_S +1
+  }
+
+  rule CL_ESCALATE_HARD_RESET prio=60 mutex=ACTUATOR(20) max=4 cd=55 min_t=20 {
+    when P95.W >= 3/12[off=1] & P95.S1 >= 2/12[off=1]
+    forbid P92.Fall >= 1/30 | P91.Z >= 1/36 | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P91.SelA_S, P91.SelB_S +1
+  }
+
+  rule CL_REPAIR_A prio=24 mutex=ACTUATOR(20) max=8 cd=55 min_t=15 {
+    when P92.F1 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SA >= 3/12[off=1] | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30 | P93.SA >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelA_S +1
+  }
+
+  rule CL_REPAIR_B prio=22 mutex=ACTUATOR(20) max=8 cd=55 min_t=15 {
+    when P92.F2 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SB >= 3/12[off=1] | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30 | P93.SB >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelB_S +1
+  }
+
+  rule CL_REPAIR_C prio=20 mutex=ACTUATOR(20) max=8 cd=55 min_t=15 {
+    when P92.F3 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SC >= 3/12[off=1] | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30 | P93.SC >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelC_S +1
+  }
+
+  watchdog WD_REPAIR_A on CL_REPAIR_A timeout=34 expect P93.SA >= 2/34 mode=event max=2 cd=35 {
+    forbid P92.Fall >= 1/30 | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30
+    do write V1 -> P93.SelA_S +1
+  }
+
+  watchdog WD_COMMIT on CL_COMMIT timeout=34 expect P90.S0 >= 2/34 mode=event max=1 cd=35 {
+    do write V1 -> P90.Sel0_S +1
+  }
+}

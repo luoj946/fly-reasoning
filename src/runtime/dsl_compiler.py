@@ -60,7 +60,15 @@ class DSLCompileError(ValueError):
 
 # ────────────────────────────────────────────────────────── 格式化（反编译：Program -> DSL）
 def _fmt_cond(c: Cond) -> str:
-    return f"{c.sym} >= {int(c.min_spikes)}/{int(c.window)}"
+    base = f"{c.sym} >= {int(c.min_spikes)}/{int(c.window)}"
+    opts: List[str] = []
+    if c.hyst_off is not None:
+        opts.append(f"off={int(c.hyst_off)}")
+    if int(c.refrac_cd) > 0:
+        opts.append(f"cd={int(c.refrac_cd)}")
+    if opts:
+        return f"{base}[{','.join(opts)}]"
+    return base
 
 
 def _fmt_action(a: Action) -> str:
@@ -141,7 +149,7 @@ def decompile_program(program: WorkflowProgram) -> str:
 _RE_PROG_HDR = re.compile(
     r"^program\s+([A-Za-z0-9_.-]+)\s+v([A-Za-z0-9_.-]+)\s+steps=(\d+)\s*\{$"
 )
-_RE_COND = re.compile(r"^([A-Za-z0-9_.-]+)\s*>=\s*(\d+)\s*/\s*(\d+)$")
+_RE_COND = re.compile(r"^([A-Za-z0-9_.-]+)\s*>=\s*(\d+)\s*/\s*(\d+)(?:\s*\[([^\]]+)\])?$")
 _RE_STIM_WRITE = re.compile(
     r"^stim\s+write\s+@t=(-?\d+)\s+(V\d+)\s*->\s*(.+)$"
 )
@@ -203,8 +211,33 @@ def _parse_conds(expr: str, sep: str, line_no: int) -> List[Cond]:
     for p in parts:
         m = _RE_COND.match(p)
         if not m:
-            raise DSLCompileError(line_no, f"无效条件语法: '{p}'（应为 SYM >= min/window）")
-        out.append(Cond(sym=m.group(1), min_spikes=int(m.group(2)), window=int(m.group(3))))
+            raise DSLCompileError(line_no, f"无效条件语法: '{p}'（应为 SYM >= min/window 或带 [off=...,cd=...]）")
+        hyst_off: Optional[int] = None
+        refrac_cd = 0
+        if m.group(4):
+            for kv in m.group(4).split(","):
+                kv = kv.strip()
+                if not kv:
+                    continue
+                if "=" not in kv:
+                    raise DSLCompileError(line_no, f"无效迟滞参数: '{kv}'")
+                k, v = kv.split("=", 1)
+                k, v = k.strip(), v.strip()
+                if k == "off":
+                    hyst_off = int(v)
+                elif k == "cd":
+                    refrac_cd = int(v)
+                else:
+                    raise DSLCompileError(line_no, f"未知条件迟滞属性: '{k}'")
+        out.append(
+            Cond(
+                sym=m.group(1),
+                min_spikes=int(m.group(2)),
+                window=int(m.group(3)),
+                hyst_off=hyst_off,
+                refrac_cd=refrac_cd,
+            )
+        )
     return out
 
 
