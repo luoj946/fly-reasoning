@@ -1,0 +1,80 @@
+{
+  "schema": "fly-reasoning.workflow/v1",
+  "name": "RETRY_PROG2B",
+  "version": "1.0",
+  "description": "条件分支闭环自诊断修复（缺 SB）+ P94.A2 keepalive 看门狗自愈",
+  "steps": 260,
+  "idle_modules": [],
+  "watch_symbols": [],
+  "metadata": {
+    "category": "core4",
+    "missing_slot": "SB"
+  },
+  "stimuli": [
+    {"kind": "write", "t0": 19, "val_key": "V1", "targets": ["P93.SelA_S", "P93.SelC_S", "P94.SelY_S"]}
+  ],
+  "rules": [
+    {
+      "name": "R_F1_fix_SA",
+      "all_of": [{"sym": "P93.F1", "min_spikes": 2, "window": 25}],
+      "forbid_any": [{"sym": "P93.Fall", "min_spikes": 1, "window": 40}],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P93.SelA_S"], "val_key": "V4", "delay": 2}
+      ],
+      "priority": 10,
+      "mutex_group": "diag_fix",
+      "mutex_cooldown": 40,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    },
+    {
+      "name": "R_F2_fix_SB",
+      "all_of": [{"sym": "P93.F2", "min_spikes": 2, "window": 25}],
+      "forbid_any": [{"sym": "P93.Fall", "min_spikes": 1, "window": 40}],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P93.SelB_S"], "val_key": "V4", "delay": 2}
+      ],
+      "priority": 10,
+      "mutex_group": "diag_fix",
+      "mutex_cooldown": 40,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    }
+  ],
+  "watchdogs": [
+    {
+      "name": "WD_A2_keepalive_SA",
+      "watch_rule": "R_F1_fix_SA",
+      "timeout": 65,
+      "expect_sym": "P94.A2",
+      "mode": "keepalive",
+      "expect_min_spikes": 1,
+      "expect_window": 45,
+      "forbid_any": [],
+      "actions": [
+        {"kind": "write", "targets": ["P94.SelY_S", "P94.SelE2_S"], "val_key": "V1", "delay": 1}
+      ],
+      "max_retries": 2,
+      "cooldown": 50
+    },
+    {
+      "name": "WD_A2_keepalive_SB",
+      "watch_rule": "R_F2_fix_SB",
+      "timeout": 65,
+      "expect_sym": "P94.A2",
+      "mode": "keepalive",
+      "expect_min_spikes": 1,
+      "expect_window": 45,
+      "forbid_any": [],
+      "actions": [
+        {"kind": "write", "targets": ["P94.SelY_S", "P94.SelE2_S"], "val_key": "V1", "delay": 1}
+      ],
+      "max_retries": 2,
+      "cooldown": 50
+    }
+  ]
+}

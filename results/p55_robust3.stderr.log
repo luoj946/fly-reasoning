@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p55_robust3.py", line 1263, in <module>
+    main()
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p55_robust3.py", line 754, in main
+    _main()
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p55_robust3.py", line 967, in _main
+    hist, writes = train(f"{gname}训练", namp, nhz)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p55_robust3.py", line 413, in train
+    vr = write_edge(A, R, wA, EXPECT_NNZ)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p55_robust3.py", line 160, in write_edge
+    W = read_W(DROB3)
+        ^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p55_robust3.py", line 120, in read_W
+    W = sparse.load_npz(fh).tocsr()
+        ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\scipy\sparse\_matrix_io.py", line 161, in load_npz
+    return cls((loaded['data'], loaded['indices'], loaded['indptr']),
+                                ~~~~~~^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\numpy\lib\_format_impl.py", line 871, in read_array
+    data = _read_bytes(fp, read_size, "array data")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\numpy\lib\_format_impl.py", line 1015, in _read_bytes
+    r = fp.read(size - len(data))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\zipfile\__init__.py", line 1008, in read
+    data = self._read1(n)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\luojie\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\zipfile\__init__.py", line 1078, in _read1
+    data = self._read2(n)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\luojie\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\zipfile\__init__.py", line 1111, in _read2
+    raise EOFError
+EOFError

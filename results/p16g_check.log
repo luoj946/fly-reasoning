@@ -1,0 +1,37 @@
+========================================================================================
+P16g：sparse.load_npz 读到的到底是什么
+========================================================================================
+
+[原版] C:\Users\luojie\projects\fly-reasoning\data\fly-data\weights.npz
+    大小 205.3 MB
+    zip 成员: ['indices.npy', 'indptr.npy', 'format.npy', 'shape.npy', 'data.npy']
+      indices.npy      102.33 MB  compress=0
+      indptr.npy         0.67 MB  compress=0
+      format.npy         0.00 MB  compress=0
+      shape.npy          0.00 MB  compress=0
+      data.npy         102.33 MB  compress=0
+    load_npz OK: shape=(166700, 166700) nnz=25582938 dtype=float32
+    W.data[17876126] = -0.135593   ← 期望 patched 为 1000.0
+    在 #105716 的出边里定位到 #26056: index=17876126  权重=-0.135593
+
+[改版] C:\Users\luojie\projects\fly-reasoning\data\fly-data-patched\weights.npz
+    大小 205.3 MB
+    zip 成员: ['indices.npy', 'indptr.npy', 'data.npy', 'shape.npy', 'format.npy']
+      indices.npy      102.33 MB  compress=0
+      indptr.npy         0.67 MB  compress=0
+      data.npy         102.33 MB  compress=0
+      shape.npy          0.00 MB  compress=0
+      format.npy         0.00 MB  compress=0
+    load_npz OK: shape=(166700, 166700) nnz=25582938 dtype=float32
+    W.data[17876126] = 1000.000000   ← 期望 patched 为 1000.0
+    在 #105716 的出边里定位到 #26056: index=17876126  权重=1000.000000
+
+========================================================================================
+[结论]
+    原版 W.data[17876126] = -0.135593
+    改版 W.data[17876126] = 1000.000000
+    nnz 对比: 25,582,938 vs 25,582,938
+
+    → 文件里确实是 1000，sparse.load_npz 读得到
+      ⇒ 问题在 FlyBrain 内部（可能用了别的字段或缓存）
+========================================================================================

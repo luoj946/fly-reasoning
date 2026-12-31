@@ -1,0 +1,36 @@
+{
+  "schema": "fly-reasoning.workflow/v1",
+  "name": "PROG4A_CONSERVATIVE",
+  "version": "1.0",
+  "description": "同输入异规则热切换（保守策略：锁存 P90.S0）",
+  "steps": 200,
+  "idle_modules": [],
+  "watch_symbols": [],
+  "metadata": {
+    "category": "policy_switch",
+    "policy": "A_CONSERVATIVE"
+  },
+  "stimuli": [
+    {"kind": "write", "t0": 19, "val_key": "V1", "targets": ["P95.Sel1_S", "P95.Sel2_S"]},
+    {"kind": "pulse", "t0": 35, "targets": ["P95.ZD"]},
+    {"kind": "write", "t0": 36, "val_key": "V4", "targets": ["P95.Sel2_R"]}
+  ],
+  "rules": [
+    {
+      "name": "PolicyA_log_P90",
+      "all_of": [{"sym": "P95.W", "min_spikes": 3, "window": 15}],
+      "forbid_any": [],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P90.Sel0_S"], "val_key": "V1", "delay": 2}
+      ],
+      "priority": 10,
+      "mutex_group": null,
+      "mutex_cooldown": 30,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    }
+  ],
+  "watchdogs": []
+}

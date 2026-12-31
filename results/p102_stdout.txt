@@ -1,0 +1,30 @@
+========================================================================================================
+P102（7c）：全脑 AND 门抗噪加固（W_AND 0.103→0.079, W_MIX 0.56→0.45）与十连+双闭环回归体检
+源: C:\Users\luojie\projects\fly-reasoning\data\fly-data-ltmgate
+目标: C:\Users\luojie\projects\fly-reasoning\data\fly-data-hardened
+========================================================================================================
+[1/4] 精准抗噪重标定完成（0 新增节点、0 新增边，不触碰原生脑边）:
+      更新 W_AND(0.103→0.079)=228 条（单发余量 0.0572→0.0970，+69.6%）
+      更新 W_MIX(0.56→0.45)=2 条（脉冲余量 0.0597→0.0927，+55.3%）
+      nnz=25,583,424  size=205,335,453B  md5=38142e0416e768ae77b6f9031f152f8a
+[2/4] 对照基线（加固前 data/fly-data-ltmgate @ amp=0.06, noise_hz=1.2）:
+        加载 ltmgate(before) 用时 0.7s  n=166700  nnz=25,583,424
+      BEFORE_AMP006 | CLIFF_BROKEN (预期) | 4.04s | mid(SC1=0,ZD=40) SC2=80 A2=7 FAIL=80 idle6=296
+[3/4] 加固后底噪扫档（data/fly-data-hardened，noise_hz=1.2）:
+        加载 hardened(after) 用时 1.2s  n=166700  nnz=25,583,424
+  - RESCUE_AMP000      | PASS       | 4.29s | mid(SC1=40,ZD=0) LTM= 80 SE2= 80 SC2= 80 A2= 4 FAIL=  0 | idle6=0
+  - RESCUE_AMP002      | PASS       | 2.29s | mid(SC1=40,ZD=0) LTM= 80 SE2= 80 SC2= 80 A2= 4 FAIL=  0 | idle6=0
+  - RESCUE_AMP004      | PASS       | 2.32s | mid(SC1=40,ZD=0) LTM= 80 SE2= 80 SC2= 80 A2= 4 FAIL=  0 | idle6=0
+  - RESCUE_AMP006_S11  | PASS       | 2.34s | mid(SC1=40,ZD=0) LTM= 80 SE2= 80 SC2= 80 A2= 4 FAIL=  0 | idle6=0
+  - RESCUE_AMP006_S22  | PASS       | 2.27s | mid(SC1=40,ZD=0) LTM= 80 SE2= 80 SC2= 80 A2= 5 FAIL=  0 | idle6=0
+  - RESCUE_AMP008_S11  | EDGE_BREAK | 2.24s | mid(SC1=0,ZD=0) LTM= 80 SE2= 80 SC2=  0 A2= 0 FAIL= 80 | idle6=293
+  - P100_BT2_AMP006    | PASS       | 2.28s | SC3= 80/80 A3= 5 FAIL=  0 | idle7=0
+[4/4] 加固后无噪回归体检（amp=0.00）:
+  - BLANK              | PASS       | total=0
+  - P90_LATCH_REG      | PASS       | S0_mid=70/70 S0_late=0 | idle8=0
+  - P101_NO_REV_FAIL   | PASS       | LTM=  0 FAIL= 80/80 | idle6=0
+========================================================================================================
+冻结权重校验: md5_1=38142e0416e768ae77b6f9031f152f8a  md5_2=38142e0416e768ae77b6f9031f152f8a  PASS
+总耗时: 32.6s
+P102（7c）总验收: ALL PASS ✓
+========================================================================================================

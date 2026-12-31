@@ -1,0 +1,16 @@
+==========================================================================================
+P15-probe：连接组权重矩阵的读写可行性
+==========================================================================================
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p15_probe.py", line 134, in <module>
+    main()
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p15_probe.py", line 37, in main
+    indices, indptr, data = d["indices"], d["indptr"], d["data"]
+                            ~^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\numpy\lib\_format_impl.py", line 862, in read_array
+    array = numpy.ndarray(count, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 97.6 MiB for an array with shape (25582938,) and data type int32

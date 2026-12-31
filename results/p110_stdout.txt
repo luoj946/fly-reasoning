@@ -1,0 +1,36 @@
+==================================================================================================================
+P110（8a / v0.109.0）：零改边可编程规则路由层（Neural Primitive Router）
+只读冻结基线: C:\Users\luojie\projects\fly-reasoning\data\fly-data-diagloop-h2
+==================================================================================================================
+[1/3] 只读校验 PASS: n=166,700  nnz=25,583,459  md5=d129b3ed4a3dc4be15bbf8b9888616da
+      PrimitiveISA 符号端口总数: 109（覆盖 P90..P99 共 9 套原语 + 4 APL INH）
+      加载 FlyBrain 用时 1.76s
+------------------------------------------------------------------------------------------------------------------
+[2/3] Clean 基线验收（amp=0.00，seed=11，共 7 runs）:
+  - 1_BLANK                  | PASS   | 4.82s | total=0
+  - 2_PROG1_ISOL4_CHAIN      | PASS   | 1.86s | W95=58 Z91=85 Fall92=129 S0=161(40/40) loop5_idle=0 rules=[(60, 'R1_P95W_to_P91'), (103, 'R2_P91Z_to_P92'), (146, 'R3_P92Fall_to_P90')]
+  - 3_PROG2A_DIAG_FIX_SA     | PASS   | 1.72s | Fall93=84 SE2_94=85 A2_94=5 rules=[(59, 'R_F1_fix_SA')]
+  - 4_PROG2B_DIAG_FIX_SB     | PASS   | 1.73s | Fall93=84 SE2_94=85 A2_94=5 rules=[(59, 'R_F2_fix_SB')]
+  - 5_PROG3_CROSS_HEAL       | PASS   | 2.75s | W95=58 D3=[87, 175, 222] Fall93=94 P1=178 LTM=225 A2_94=8/0 A2_97=6 d3_post=0 rules=[(60, 'R1_P95W_arm_STM_and_R2'), (180, 'R2_P1_trigger_R3'), (227, 'R3_LTM_verify_R4')]
+  - 6_PROG4A_POLICY_CONS     | PASS   | 1.40s | S0=126/80 Z91=0/0 rules=[(60, 'PolicyA_log_P90')]
+  - 7_PROG4B_POLICY_AGGR     | PASS   | 1.41s | S0=0/0 Z91=7/5 rules=[(60, 'PolicyB_act_P91')]
+------------------------------------------------------------------------------------------------------------------
+[3/3] 跨 5 seed 噪声鲁棒性压测（noise_hz=1.2，seeds=[11,22,33,44,55]）:
+  >> 噪声档位 AMP004 (amp=0.04):
+     - AMP004_PROG1    | PASS 5/5
+     - AMP004_PROG2A   | PASS 5/5
+     - AMP004_PROG2B   | PASS 5/5
+     - AMP004_PROG3    | PASS 5/5
+  >> 噪声档位 AMP006 (amp=0.06):
+     - AMP006_PROG1    | PASS 5/5
+     - AMP006_PROG2A   | PASS 5/5
+     - AMP006_PROG2B   | PASS 4/5  fails=[(11, [(59, 'R_F2_fix_SB')])]
+       * S11 detail: {'Fall93': 80, 'SE2_94': 81, 'A2_94_late': 0, 'rules': [(59, 'R_F2_fix_SB')], 'fc': {'R_F1_fix_SA': 0, 'R_F2_fix_SB': 1}}
+     - AMP006_PROG3    | PASS 4/5  fails=[(22, [(56, 'R1_P95W_arm_STM_and_R2'), (175, 'R2_P1_trigger_R3')])]
+       * S22 detail: {'W95': 54, 'D3': [82, 170], 'Fall93': 89, 'P1': 173, 'LTM': None, 'A2_94': '0/-1', 'A2_97': 0, 'd3_post': -1, 'rules': [(56, 'R1_P95W_arm_STM_and_R2'), (175, 'R2_P1_trigger_R3')]}
+==================================================================================================================
+只读权重校验: nnz=25,583,459  md5_1=d129b3ed4a3dc4be15bbf8b9888616da  md5_2=d129b3ed4a3dc4be15bbf8b9888616da  PASS
+Clean 基线: 7/7 PASS  |  AMP004: 20/20  |  AMP006: 18/20
+总耗时: 102.4s
+P110（8a）总验收: ALL PASS ✓
+==================================================================================================================

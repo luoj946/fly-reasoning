@@ -1,0 +1,40 @@
+============================================================================================================
+P103（7d）：三阶反向反馈自愈闭环 —— 1 边 D3_97→REV99(+60) 闭合 P96→P97→P99→P97
+源: C:\Users\luojie\projects\fly-reasoning\data\fly-data-hardened
+目标: C:\Users\luojie\projects\fly-reasoning\data\fly-data-feedback
+============================================================================================================
+[1] 写入反向桥 3: D3_97(63288) → REV99(140362) (+60.0)
+    nnz = 25,583,425 (Δ=+1), size=205.3 MB, md5_1=80097c41764d45fc94f3d3c2212831ef
+    三阶闭合环路: SUR96(51306)→ZD97(67342) → ... → D3_97(63288)→REV99(140362) → ... → LTM99(110298)→SE2_97(88353)
+        加载 data/fly-data-feedback 用时 0.8s  n=166700  nnz=25,583,425
+------------------------------------------------------------------------------------------------------------
+[2] 八道验收题（STEPS=380，末窗 [300, 380) 共 80 拍，外部绝不直接刺激 ZD97 与 SE2）
+------------------------------------------------------------------------------------------------------------
+  [PASS] 1_DOUBLE_FAIL_SELF_HEAL  (amp=0.00, seed=11, 5.1s)
+         D3=[83, 128]  REV=[84, 129]  STM_last=195  P1=86  LTM=131  SE2=132
+         late[300,380): STM=0 LTM=80 SE2=80 SC2=80 SC3=0 A2=4 A3=0 D3_r3=0 | idle6=0 total=4051
+  [PASS] 2_SINGLE_FAIL_NO_LTM     (amp=0.00, seed=11, 2.7s)
+         D3=[83, 266]  REV=[84, 267]  STM_last=150  P1=86  LTM=None  SE2=None
+         late[300,380): STM=0 LTM=0 SE2=0 SC2=0 SC3=0 A2=0 A3=0 D3_r3=1 | idle6=0 total=3515
+  [PASS] 3_LATE_FAIL_NO_STM       (amp=0.00, seed=11, 2.8s)
+         D3=[167, 211, 266]  REV=[168, 212, 267]  STM_last=77  P1=None  LTM=None  SE2=None
+         late[300,380): STM=0 LTM=0 SE2=0 SC2=0 SC3=0 A2=0 A3=0 D3_r3=1 | idle6=0 total=3027
+  [PASS] 4_PRE_REV_PLUS_ONE_FAIL  (amp=0.00, seed=11, 2.7s)
+         D3=[83]  REV=[75, 84]  STM_last=154  P1=77  LTM=86  SE2=87
+         late[300,380): STM=0 LTM=80 SE2=80 SC2=80 SC3=0 A2=4 A3=0 D3_r3=0 | idle6=0 total=3939
+  [PASS] 5_NO_FAIL_NO_REV         (amp=0.00, seed=11, 2.6s)
+         D3=[]  REV=[]  STM_last=108  P1=None  LTM=None  SE2=None
+         late[300,380): STM=0 LTM=0 SE2=0 SC2=0 SC3=80 A2=0 A3=4 D3_r3=0 | idle6=0 total=3389
+  [PASS] 6_NOISY_SELF_HEAL_S11    (amp=0.06, seed=11, 2.7s)
+         D3=[83, 125]  REV=[84, 126]  STM_last=185  P1=86  LTM=128  SE2=129
+         late[300,380): STM=0 LTM=80 SE2=80 SC2=80 SC3=0 A2=5 A3=0 D3_r3=0 | idle6=0 total=4032
+  [PASS] 7_NOISY_SELF_HEAL_S22    (amp=0.06, seed=22, 2.7s)
+         D3=[79, 123]  REV=[80, 124]  STM_last=186  P1=82  LTM=126  SE2=127
+         late[300,380): STM=0 LTM=80 SE2=80 SC2=80 SC3=0 A2=5 A3=0 D3_r3=0 | idle6=0 total=4066
+  [PASS] 8_BLANK                  (amp=0.00, seed=11, 2.7s)
+         D3=[]  REV=[]  STM_last=None  P1=None  LTM=None  SE2=None
+         late[300,380): STM=0 LTM=0 SE2=0 SC2=0 SC3=0 A2=0 A3=0 D3_r3=0 | idle6=0 total=0
+============================================================================================================
+冻结校验: md5_1=80097c41764d45fc94f3d3c2212831ef  md5_2=80097c41764d45fc94f3d3c2212831ef  一致=True
+总耗时: 26.8s  |  总体结论: ALL PASS
+============================================================================================================

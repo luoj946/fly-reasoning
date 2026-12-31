@@ -1,0 +1,93 @@
+====================================================================================================================
+P113（8d / v0.112.0）：多任务并发调度、动态故障注入与吞吐上限基准（0 改边）
+====================================================================================================================
+[Runtime] baseline=C:\Users\luojie\projects\fly-reasoning\data\fly-data-diagloop-h2 | n=166,700 | nnz=25,583,459 | md5=d129b3ed4a3dc4be15bbf8b9888616da | ports=109 | load=1.00s
+[Program] Saved & validated C:\Users\luojie\projects\fly-reasoning\programs\concurrent_3lane.json (ok=True, warnings=0)
+--------------------------------------------------------------------------------------------------------------------
+[Suite 1] 3-Lane 异步并发隔离基准（Clean 1 + AMP004 5 + AMP006 5 = 11 runs）
+--------------------------------------------------------------------------------------------------------------------
+  [Clean  s=11] PASS dt=3.45s idle=0 | A:W=54->Z=81->S0=113(late=60) | B:F1=60->Fall=102(late=5) | C:F1=90->Fall=132->SE2=133(A2_late=5) | wd=0
+  [AMP004 s=11] PASS dt=2.06s idle=0 | A:W=47->Z=69->S0=98(late=60) | B:F1=60->Fall=99(late=4) | C:F1=92->Fall=130->SE2=131(A2_late=5) | wd=3
+  [AMP004 s=22] PASS dt=1.81s idle=0 | A:W=51->Z=77->S0=109(late=60) | B:F1=56->Fall=92(late=4) | C:F1=90->Fall=132->SE2=133(A2_late=4) | wd=3
+  [AMP004 s=33] PASS dt=1.84s idle=0 | A:W=54->Z=81->S0=113(late=60) | B:F1=60->Fall=99(late=4) | C:F1=90->Fall=132->SE2=133(A2_late=4) | wd=3
+  [AMP004 s=44] PASS dt=1.82s idle=0 | A:W=54->Z=81->S0=109(late=60) | B:F1=60->Fall=99(late=4) | C:F1=89->Fall=131->SE2=132(A2_late=4) | wd=3
+  [AMP004 s=55] PASS dt=1.87s idle=0 | A:W=54->Z=79->S0=111(late=60) | B:F1=60->Fall=98(late=3) | C:F1=90->Fall=132->SE2=133(A2_late=5) | wd=5
+  [AMP006 s=11] PASS dt=1.84s idle=0 | A:W=46->Z=68->S0=98(late=60) | B:F1=60->Fall=97(late=4) | C:F1=93->Fall=104->SE2=105(A2_late=5) | wd=3
+  [AMP006 s=22] PASS dt=1.86s idle=1 | A:W=51->Z=76->S0=108(late=60) | B:F1=56->Fall=92(late=4) | C:F1=90->Fall=132->SE2=133(A2_late=4) | wd=3
+  [AMP006 s=33] PASS dt=1.93s idle=0 | A:W=54->Z=81->S0=113(late=60) | B:F1=60->Fall=97(late=5) | C:F1=89->Fall=127->SE2=128(A2_late=5) | wd=2
+  [AMP006 s=44] PASS dt=1.84s idle=0 | A:W=53->Z=81->S0=109(late=60) | B:F1=60->Fall=97(late=4) | C:F1=90->Fall=132->SE2=133(A2_late=5) | wd=4
+  [AMP006 s=55] PASS dt=2.05s idle=0 | A:W=54->Z=77->S0=108(late=60) | B:F1=60->Fall=97(late=3) | C:F1=90->Fall=132->SE2=133(A2_late=5) | wd=4
+--------------------------------------------------------------------------------------------------------------------
+[Suite 2] 动态故障注入与多看门狗协同自愈基准（F1/F2/F3 定向故障 + F4 随机复合故障）
+--------------------------------------------------------------------------------------------------------------------
+  [F1_LaneA_ChannelDrop    | Clean  s=11] PASS wd=1 faults=[('DROP_LA_P91', 12)]
+  [F1_LaneA_ChannelDrop    | AMP004 s=11] PASS wd=4 faults=[('DROP_LA_P91', 12)]
+  [F1_LaneA_ChannelDrop    | AMP004 s=22] PASS wd=4 faults=[('DROP_LA_P91', 12)]
+  [F1_LaneA_ChannelDrop    | AMP004 s=33] PASS wd=4 faults=[('DROP_LA_P91', 12)]
+  [F1_LaneA_ChannelDrop    | AMP006 s=11] PASS wd=4 faults=[('DROP_LA_P91', 12)]
+  [F1_LaneA_ChannelDrop    | AMP006 s=22] PASS wd=4 faults=[('DROP_LA_P91', 12)]
+  [F1_LaneA_ChannelDrop    | AMP006 s=33] PASS wd=3 faults=[('DROP_LA_P91', 12)]
+  [F2_DualLane_SlotErase   | Clean  s=11] PASS wd=2 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F2_DualLane_SlotErase   | AMP004 s=11] PASS wd=5 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F2_DualLane_SlotErase   | AMP004 s=22] PASS wd=5 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F2_DualLane_SlotErase   | AMP004 s=33] PASS wd=3 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F2_DualLane_SlotErase   | AMP006 s=11] PASS wd=4 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F2_DualLane_SlotErase   | AMP006 s=22] PASS wd=5 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F2_DualLane_SlotErase   | AMP006 s=33] PASS wd=5 faults=[('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12)]
+  [F3_TripleStorm_Spurious | Clean  s=11] PASS wd=3 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F3_TripleStorm_Spurious | AMP004 s=11] PASS wd=6 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F3_TripleStorm_Spurious | AMP004 s=22] PASS wd=6 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F3_TripleStorm_Spurious | AMP004 s=33] PASS wd=3 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F3_TripleStorm_Spurious | AMP006 s=11] PASS wd=6 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F3_TripleStorm_Spurious | AMP006 s=22] PASS wd=6 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F3_TripleStorm_Spurious | AMP006 s=33] PASS wd=6 faults=[('DROP_LA_P91', 12), ('ERASE_LB_SA', 12), ('ERASE_LC_SY', 12), ('SPUR_P99_REV', 1)]
+  [F4_Random2 | Clean  fs=101 bs=11] PASS wd=1 faults=['DROP_LA_P91@t52', 'SPUR_P99_REV@t155']
+  [F4_Random2 | Clean  fs=202 bs=22] PASS wd=2 faults=['ERASE_LA_S0@t190', 'ERASE_LB_SA@t161']
+  [F4_Random2 | Clean  fs=303 bs=33] PASS wd=1 faults=['ERASE_LA_S0@t186', 'SPUR_P99_REV@t101']
+  [F4_Random2 | Clean  fs=404 bs=44] PASS wd=2 faults=['DROP_LA_P91@t46', 'ERASE_LA_S0@t211']
+  [F4_Random2 | Clean  fs=505 bs=55] PASS wd=2 faults=['ERASE_LB_SA@t150', 'ERASE_LC_SY@t147']
+  [F4_Random2 | AMP004 fs=101 bs=11] PASS wd=4 faults=['DROP_LA_P91@t52', 'SPUR_P99_REV@t155']
+  [F4_Random2 | AMP004 fs=202 bs=22] PASS wd=5 faults=['ERASE_LA_S0@t190', 'ERASE_LB_SA@t161']
+  [F4_Random2 | AMP004 fs=303 bs=33] PASS wd=4 faults=['ERASE_LA_S0@t186', 'SPUR_P99_REV@t101']
+  [F4_Random2 | AMP004 fs=404 bs=44] PASS wd=5 faults=['DROP_LA_P91@t46', 'ERASE_LA_S0@t211']
+  [F4_Random2 | AMP004 fs=505 bs=55] PASS wd=5 faults=['ERASE_LB_SA@t150', 'ERASE_LC_SY@t147']
+  [F4_Random2 | AMP006 fs=101 bs=11] PASS wd=4 faults=['DROP_LA_P91@t52', 'SPUR_P99_REV@t155']
+  [F4_Random2 | AMP006 fs=202 bs=22] PASS wd=5 faults=['ERASE_LA_S0@t190', 'ERASE_LB_SA@t161']
+  [F4_Random2 | AMP006 fs=303 bs=33] PASS wd=3 faults=['ERASE_LA_S0@t186', 'SPUR_P99_REV@t101']
+  [F4_Random2 | AMP006 fs=404 bs=44] PASS wd=6 faults=['DROP_LA_P91@t46', 'ERASE_LA_S0@t211']
+  [F4_Random2 | AMP006 fs=505 bs=55] PASS wd=6 faults=['ERASE_LB_SA@t150', 'ERASE_LC_SY@t147']
+--------------------------------------------------------------------------------------------------------------------
+[Suite 3] 共享总线互斥争用 + 高优通道丢包恢复（Clean 1 + AMP004 3 + AMP006 3 = 7 runs）
+--------------------------------------------------------------------------------------------------------------------
+  [MUTEX_FAULT | Clean  s=11] PASS S0_late=60 Z91=0 blocked=294 wd=1
+  [MUTEX_FAULT | AMP004 s=11] PASS S0_late=60 Z91=0 blocked=158 wd=1
+  [MUTEX_FAULT | AMP004 s=22] PASS S0_late=60 Z91=0 blocked=236 wd=1
+  [MUTEX_FAULT | AMP004 s=33] PASS S0_late=60 Z91=0 blocked=230 wd=1
+  [MUTEX_FAULT | AMP006 s=11] PASS S0_late=60 Z91=0 blocked=168 wd=1
+  [MUTEX_FAULT | AMP006 s=22] PASS S0_late=60 Z91=0 blocked=205 wd=1
+  [MUTEX_FAULT | AMP006 s=33] PASS S0_late=60 Z91=0 blocked=235 wd=1
+--------------------------------------------------------------------------------------------------------------------
+[Suite 4] 双通道多波次复用与吞吐上限扫描（P91+P92 × 5 waves, T_period ∈ {100, 60, 40, 30, 24, 20}）
+--------------------------------------------------------------------------------------------------------------------
+  [MW Clean  T=100] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=19.42/1k lat_p50=24 lat_max=24 idle=0 dt=2.93s
+  [MW Clean  T= 60] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=31.75/1k lat_p50=24 lat_max=24 idle=0 dt=1.91s
+  [MW Clean  T= 40] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=46.51/1k lat_p50=23 lat_max=24 idle=0 dt=1.40s
+  [MW Clean  T= 30] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=60.61/1k lat_p50=20 lat_max=24 idle=0 dt=1.31s
+  [MW Clean  T= 24] done= 4/10 (P91=0/5 P92=4/5) rate= 40.0% thr=29.63/1k lat_p50=20 lat_max=21 idle=0 dt=1.31s
+  [MW Clean  T= 20] done= 1/10 (P91=0/5 P92=1/5) rate= 10.0% thr= 8.70/1k lat_p50=5 lat_max=5 idle=0 dt=1.32s
+  [MW AMP004 T=100] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=19.42/1k lat_p50=23 lat_max=24 idle=0 dt=2.77s
+  [MW AMP004 T= 60] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=31.75/1k lat_p50=22 lat_max=25 idle=0 dt=2.98s
+  [MW AMP004 T= 40] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=46.51/1k lat_p50=21 lat_max=23 idle=0 dt=1.50s
+  [MW AMP004 T= 30] done= 8/10 (P91=5/5 P92=3/5) rate= 80.0% thr=48.48/1k lat_p50=22 lat_max=22 idle=0 dt=1.36s
+  [MW AMP004 T= 24] done= 7/10 (P91=3/5 P92=4/5) rate= 70.0% thr=51.85/1k lat_p50=22 lat_max=23 idle=0 dt=1.29s
+  [MW AMP004 T= 20] done= 0/10 (P91=0/5 P92=0/5) rate=  0.0% thr= 0.00/1k lat_p50=None lat_max=None idle=0 dt=1.24s
+  [MW AMP006 T=100] done= 9/10 (P91=4/5 P92=5/5) rate= 90.0% thr=17.48/1k lat_p50=20 lat_max=24 idle=522 dt=2.66s
+  [MW AMP006 T= 60] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=31.75/1k lat_p50=22 lat_max=25 idle=839 dt=1.73s
+  [MW AMP006 T= 40] done=10/10 (P91=5/5 P92=5/5) rate=100.0% thr=46.51/1k lat_p50=21 lat_max=24 idle=540 dt=1.24s
+  [MW AMP006 T= 30] done= 8/10 (P91=5/5 P92=3/5) rate= 80.0% thr=48.48/1k lat_p50=21 lat_max=22 idle=357 dt=1.25s
+  [MW AMP006 T= 24] done= 8/10 (P91=3/5 P92=5/5) rate= 80.0% thr=59.26/1k lat_p50=20 lat_max=23 idle=345 dt=1.36s
+  [MW AMP006 T= 20] done= 1/10 (P91=0/5 P92=1/5) rate= 10.0% thr= 8.70/1k lat_p50=19 lat_max=19 idle=495 dt=1.29s
+====================================================================================================================
+P113 总汇：验收断言 54/54 PASS | 吞吐扫描 18 runs | 基线完整性=OK (md5=d129b3ed4a3dc4be15bbf8b9888616da) | 总耗时=140.6s
+审计报告已导出：C:\Users\luojie\projects\fly-reasoning\results\p113_concurrent_bench.json
+====================================================================================================================

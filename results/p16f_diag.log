@@ -1,0 +1,31 @@
+========================================================================================
+P16f：诊断加载路径
+========================================================================================
+
+[1] 边的位置与改值
+    data 下标   = 17876126
+    当前值      = -2.711864   ← 上一轮 ×20 的结果
+    改为        = 1000.0   （极端兴奋）
+
+[2] 重新打包
+    C:\Users\luojie\projects\fly-reasoning\data\fly-data-patched\weights.npz
+    大小 205.3 MB   mtime 08:38:53
+
+[3] 加载原版
+    flybrain.__file__ = C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\flybrain\__init__.py
+    flybrain.DATA     = C:\Users\luojie\projects\fly-reasoning\data\fly-data
+
+[4] 加载改版（边权 1000.0）
+    flybrain.__file__ = C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\flybrain\__init__.py
+    flybrain.DATA     = C:\Users\luojie\projects\fly-reasoning\data\fly-data-patched
+
+========================================================================================
+[5] 对比
+                     源放电      目标放电      全脑放电
+    原版               150        21       251
+    改版               150        21       251
+
+    → 完全一致，连 +1000 的边都没留下痕迹
+      ⇒ **FlyBrain 没有读取改后的文件**
+        查 flybrain.DATA 是否指向 patched 目录、是否有别处的缓存
+========================================================================================

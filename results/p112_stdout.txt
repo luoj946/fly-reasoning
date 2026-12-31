@@ -1,0 +1,63 @@
+====================================================================================================================
+P112（8c / v0.111.0）：独立运行时封装与声明式程序引擎全量验收（0 改边）
+只读冻结基线: C:\Users\luojie\projects\fly-reasoning\data\fly-data-diagloop-h2
+====================================================================================================================
+[1/5] 独立运行时加载 PASS: n=166,700  nnz=25,583,459  md5=d129b3ed4a3dc4be15bbf8b9888616da  load_dt=1.50s
+      PrimitiveISA 符号端口: 109（9 套原语 + 4 APL INH）  分布={'P90': 3, 'P91': 7, 'P92': 13, 'P93': 13, 'P94': 17, 'P95': 9, 'P96': 11, 'P97': 25, 'P99': 11}
+--------------------------------------------------------------------------------------------------------------------
+[2/5] 静态端口/依赖校验器单元测试 + JSON 无损往返测试
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] NEG_UNKNOWN_SYMBOL         expect=['UNKNOWN_SYMBOL'] actual=['UNKNOWN_SYMBOL']
+  [PASS] NEG_BAD_ACTION_AND_VAL     expect=['INVALID_ACTION_KIND', 'INVALID_VAL_KEY'] actual=['INVALID_ACTION_KIND', 'INVALID_VAL_KEY']
+  [PASS] NEG_DUPLICATE_RULE         expect=['DUPLICATE_RULE'] actual=['DUPLICATE_RULE']
+  [PASS] NEG_MISSING_AFTER_RULE     expect=['MISSING_AFTER_RULE'] actual=['MISSING_AFTER_RULE']
+  [PASS] NEG_DEPENDENCY_CYCLE       expect=['DEPENDENCY_CYCLE'] actual=['DEPENDENCY_CYCLE']
+  [PASS] NEG_BAD_WATCHDOG           expect=['MISSING_WATCH_RULE', 'INVALID_WD_MODE'] actual=['INVALID_WD_MODE', 'MISSING_WATCH_RULE']
+  [PASS] NEG_STIM_RANGE_AND_MOD     expect=['STIM_OUT_OF_RANGE', 'UNKNOWN_MODULE'] actual=['STIM_OUT_OF_RANGE', 'UNKNOWN_MODULE']
+  [PASS] WARN_NON_SELECTOR_WRITE    ok=True warnings=['NON_SELECTOR_WRITE']
+  [PASS] JSON all9_workflow.json               name=ALL9_WORKFLOW          rules=6 wd=2 roundtrip=True
+  [PASS] JSON and_gate_neg.json                name=AND_GATE_NEG           rules=1 wd=0 roundtrip=True
+  [PASS] JSON and_gate_pos.json                name=AND_GATE_POS           rules=1 wd=0 roundtrip=True
+  [PASS] JSON blank_baseline.json              name=BLANK_BASELINE         rules=0 wd=0 roundtrip=True
+  [PASS] JSON priority_arbit.json              name=PRIORITY_ARBIT         rules=2 wd=0 roundtrip=True
+  [PASS] JSON prog1_soft_wire.json             name=PROG1_SOFT_WIRE        rules=3 wd=0 roundtrip=True
+  [PASS] JSON prog2a_diag_fix_sa.json          name=RETRY_PROG2A           rules=2 wd=2 roundtrip=True
+  [PASS] JSON prog2b_diag_fix_sb.json          name=RETRY_PROG2B           rules=2 wd=2 roundtrip=True
+  [PASS] JSON prog3_self_heal_chain.json       name=RETRY_PROG3            rules=3 wd=1 roundtrip=True
+  [PASS] JSON prog4a_policy_conservative.json  name=PROG4A_CONSERVATIVE    rules=1 wd=0 roundtrip=True
+  [PASS] JSON prog4b_policy_aggressive.json    name=PROG4B_AGGRESSIVE      rules=1 wd=0 roundtrip=True
+--------------------------------------------------------------------------------------------------------------------
+[3/5] Clean 全量声明式回归（amp=0.00, seed=11，全部直接由 JSON 加载执行，11 runs）
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] 1_BLANK                  dt=4.03s  {'total': 0, 'dt': 4.03}
+  [PASS] 2_PROG1_SOFT_WIRE        dt=1.11s  {'W95': 58, 'Z91': 85, 'F92': 129, 'S0': 161, 'S0_late': 40, 'idle': 0, 'rules': [(60, 'R1_P95W_to_P91'), (103, 'R2_P91Z_to_P92'), (146, 'R3_P92Fall_to_P90')]}
+  [PASS] 3_RETRY_PROG2A           dt=1.13s  {'Fall93': 84, 'SE2_94': 85, 'A2_94_late': 4, 'retries': [], 'rules': [(59, 'R_F1_fix_SA')]}
+  [PASS] 4_RETRY_PROG2B           dt=1.13s  {'Fall93': 84, 'SE2_94': 85, 'A2_94_late': 4, 'retries': [], 'rules': [(59, 'R_F2_fix_SB')]}
+  [PASS] 5_RETRY_PROG3            dt=1.93s  {'W95': 58, 'D3': [87, 175, 222], 'Fall93': 94, 'P1': 178, 'LTM': 225, 'A2_94': '8/0', 'A2_97': 9, 'd3_post': 0, 'retries': [], 'rules': [(60, 'R1_P95W_arm_STM_and_R2'), (180, 'R2_P1_trigger_R3'), (227, 'R3_LTM_verify_R4')]}
+  [PASS] 6A_PROG4A_CONSERVATIVE   dt=0.87s  {'S0': '126/80', 'Z91': '0/0', 'rules': [(60, 'PolicyA_log_P90')]}
+  [PASS] 6B_PROG4B_AGGRESSIVE     dt=0.91s  {'S0': '0/0', 'Z91': '7/5', 'rules': [(60, 'PolicyB_act_P91')]}
+  [PASS] 7_PRIORITY_ARBIT         dt=0.94s  {'S0_late': 80, 'Z91': 0, 'blocked_mutex': 140, 'rules': [(60, 'R_HIGH_winner_P90')]}
+  [PASS] 8A_AND_GATE_NEG          dt=1.05s  {'fired': 0, 'S0': '0/0', 'rules': []}
+  [PASS] 8B_AND_GATE_POS          dt=1.00s  {'fired': 1, 'S0': '124/60', 'rules': [(81, 'R_AND_P95W_and_P91Z_to_P90')]}
+  [PASS] 9_ALL9_WORKFLOW          dt=2.65s  {'W95': 58, 'Z91': 85, 'F92': 84, 'F93': 179, 'P1': 261, 'LTM': 308, 'S0': 425, 'S0_late': 40, 'A2_94': '8/0', 'A2_97': 12, 'd3_post': 0, 'retries': [], 'blocked': 520}
+--------------------------------------------------------------------------------------------------------------------
+[4/5] 跨 5 seed 抗噪声明式回归（amp=0.04 & amp=0.06, noise_hz=1.2, seeds=[11,22,33,44,55], 50 runs）
+--------------------------------------------------------------------------------------------------------------------
+  >> 噪声档位 AMP004 (noise_amp=0.04, noise_hz=1.2)
+     [PASS] PROG1            5/5
+     [PASS] RETRY_PROG2A     5/5
+     [PASS] RETRY_PROG2B     5/5
+     [PASS] RETRY_PROG3      5/5
+     [PASS] ALL9_WORKFLOW    5/5  retries=S11:[(108, 'WD_P92_retry')]; S55:[(108, 'WD_P92_retry')]
+  >> 噪声档位 AMP006 (noise_amp=0.06, noise_hz=1.2)
+     [PASS] PROG1            5/5
+     [PASS] RETRY_PROG2A     5/5
+     [PASS] RETRY_PROG2B     5/5  retries=S11:[(124, 'WD_A2_keepalive_SB')]
+     [PASS] RETRY_PROG3      5/5  retries=S22:[(231, 'WD_R3_retry_LTM')]
+     [PASS] ALL9_WORKFLOW    5/5  retries=S22:[(106, 'WD_P92_retry')]; S55:[(108, 'WD_P92_retry')]
+--------------------------------------------------------------------------------------------------------------------
+[5/5] 结构化轨迹审计报告已落盘: C:\Users\luojie\projects\fly-reasoning\results\p112_audit_report.json（含 8 条代表性全轨迹）
+      只读后置校验 PASS: md5=d129b3ed4a3dc4be15bbf8b9888616da（0 改边锁定）
+====================================================================================================================
+P112（8c / v0.111.0）总验收汇总: Static=PASS  Clean=11/11  AMP004=25/25  AMP006=25/25  SimTotal=61/61  Elapsed=105.2s  -> ALL PASS ✓
+====================================================================================================================

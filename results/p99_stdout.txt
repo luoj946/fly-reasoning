@@ -1,0 +1,82 @@
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+P99  冻结权重下的「记忆衰减与巩固」：三级内生遗忘钟 + 复习刷新 + 二次复习巩固至永久 LTM
+时间 2026-12-06 22:33:59
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+[0] 建 data/fly-data-consolidate（从 fly-data-hesitate3 复制，含 P90–P97 共 391 边）
+    W 166,700×166,700  nnz=25,583,388  期望 25,583,388  ✓
+    旧 P90–P97 八套 fabric 反推 214 节点 ✓：P90=13 P91=17 P92=28 P93=28 P94=37 P95=23 P96=23 P97=45
+    选出 16 个 T2a 池节点 ✓：STM=#66262 REV=#140362 T1=#132374 T2=#69522 T3=#59670 G_P1=#128112 P1=#134394 G_LTM=#68313 LTM=#110298
+
+[C] 写入 34 条边；nnz=25,583,422 (✓)  md5_1=53a2951be759a33c8b0e3a006b7bdeb3
+    零边校验：W0 链↔池无原生边=True  W1 链→池=4(应4)  池→链=0(应0)
+        加载 consolidate 用时 0.7s  n=166700  nnz=25,583,422  decay=0.818731  tonic=0.1400
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+[E] 运行五组测试（STEPS=320，末窗 t≥220 共 100 拍；冻结权重零可塑性）
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+  [BLANK] 空白基线（零刺激）  (4.95s, total=0, resid=0, old8=0)
+
+  [NO_REV] 无复习遗忘（STM=ON，不复习）  (2.29s, total=132, resid=0, old8=0)
+    STM   cnt= 46  first=  27  erase=  73  late=  0  ts=27-36…
+    REV   cnt=  0  first=None  erase=None  late=  0  ts=—
+    T1    cnt= 31  first=  42  erase=  73  late=  0  ts=42-51…
+    T2    cnt= 16  first=  57  erase=  73  late=  0  ts=57-66…
+    T3    cnt=  1  first=  72  erase=  73  late=  0  ts=72
+    G_P1  cnt=  0  first=None  erase=None  late=  0  ts=—
+    P1    cnt=  0  first=None  erase=None  late=  0  ts=—
+    G_LTM cnt=  0  first=None  erase=None  late=  0  ts=—
+    LTM   cnt=  0  first=None  erase=None  late=  0  ts=—
+
+  [REV1] 单次复习延长（t=60 复习 1 次）  (2.26s, total=277, resid=0, old8=0)
+    STM   cnt=100  first=  27  erase= 127  late=  0  ts=27-36…
+    REV   cnt=  1  first=  60  erase=  61  late=  0  ts=60
+    T1    cnt= 51  first=  42  erase=  61  late=  0  ts=42-51…
+    T2    cnt= 20  first=  57  erase=  61  late=  0  ts=57-60,111-116…
+    T3    cnt=  1  first= 126  erase= 127  late=  0  ts=126
+    G_P1  cnt=  1  first=  61  erase=  62  late=  0  ts=61
+    P1    cnt= 65  first=  62  erase= 127  late=  0  ts=62-71…
+    G_LTM cnt=  0  first=None  erase=None  late=  0  ts=—
+    LTM   cnt=  0  first=None  erase=None  late=  0  ts=—
+
+  [REV2_CONSOL] 二次复习巩固（t=60,110 → LTM）  (2.26s, total=604, resid=0, old8=0)
+    STM   cnt=150  first=  27  erase= 177  late=  0  ts=27-36…
+    REV   cnt=  2  first=  60  erase=  61  late=  0  ts=60,110
+    T1    cnt= 67  first=  42  erase=  61  late=  0  ts=42-51…
+    T2    cnt= 20  first=  57  erase=  61  late=  0  ts=57-60,161-166…
+    T3    cnt=  1  first= 176  erase= 177  late=  0  ts=176
+    G_P1  cnt=  2  first=  61  erase=  62  late=  0  ts=61,111
+    P1    cnt=115  first=  62  erase= 177  late=  0  ts=62-71…
+    G_LTM cnt=  1  first= 111  erase= 112  late=  0  ts=111
+    LTM   cnt=208  first= 112  erase=None  late=100  ts=112-121…
+
+  [LATE_REV] 过期复习无效（t=95,120）  (2.26s, total=134, resid=0, old8=0)
+    STM   cnt= 46  first=  27  erase=  73  late=  0  ts=27-36…
+    REV   cnt=  2  first=  95  erase=  96  late=  0  ts=95,120
+    T1    cnt= 31  first=  42  erase=  73  late=  0  ts=42-51…
+    T2    cnt= 16  first=  57  erase=  73  late=  0  ts=57-66…
+    T3    cnt=  1  first=  72  erase=  73  late=  0  ts=72
+    G_P1  cnt=  0  first=None  erase=None  late=  0  ts=—
+    P1    cnt=  0  first=None  erase=None  late=  0  ts=—
+    G_LTM cnt=  0  first=None  erase=None  late=  0  ts=—
+    LTM   cnt=  0  first=None  erase=None  late=  0  ts=—
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+[F] 记忆保持曲线量化与全判据验收
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+  记忆保持曲线：NO_REV=46 拍 → REV1=100 拍 (+54) → REV2_CONSOL(STM=150 拍交接至永久 LTM=100/100)
+  [PASS] 基线与新增边 nnz=25,583,422
+  [PASS] 零原生边与链↔池边界 (4/0)
+  [PASS] 冻结权重 md5 一致
+  [PASS] 空白全脑 0
+  [PASS] 五组链外残余全 0
+  [PASS] 旧 P90–P97 八套(214节点)全程惰性 0
+  [PASS] NO_REV 无复习自动遗忘
+  [PASS] REV1 单次复习刷新并显著延长保持
+  [PASS] REV2_CONSOL 二次复习巩固跃迁至永久 LTM
+  [PASS] LATE_REV 过期复习无效（临界巩固窗口）
+
+  md5_1 = 53a2951be759a33c8b0e3a006b7bdeb3
+  md5_2 = 53a2951be759a33c8b0e3a006b7bdeb3
+
+  >>> P99 总验收：ALL PASS ✓（九套冻结电路共存） <<<
+════════════════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,29 @@
+========================================================================================
+P16：改写连接组权重 → 行为是否跟着变
+========================================================================================
+
+[0] 准备可写副本
+    复制 C:\Users\luojie\projects\fly-reasoning\data\fly-data → C:\Users\luojie\projects\fly-reasoning\data\fly-data-patched（205 MB，请稍候）
+    复制完成
+
+[1] 解压 CSR 数组到裸 .npy
+    indices    → indices.npy         102.3 MB
+    indptr     → indptr.npy            0.7 MB
+    data       → data.npy            102.3 MB
+
+[2] memmap 打开（不占 commit）
+    indptr  (166701,)   data  (25582938,) (r+ 可写)
+    选中源神经元 #105716：出度 41
+      出边目标（前 8）: [ 257  293 1379 1455 1534 1934 2009 2640]
+      原始权重（前 8）: [-0.04519774 -0.00564972 -0.01129944 -0.01129944 -0.00564972 -0.02259887
+  0.01129944 -0.01129944]
+    改造对象：#105716 → #26056  原权重 -0.135593
+
+[3] 改写：-0.135593 → -2.711864  (×20.0)
+    回读校验：✓ 已写入
+
+[4] 重新打包 weights.npz（含 shape/format）
+    已写回 C:\Users\luojie\projects\fly-reasoning\data\fly-data-patched\weights.npz  (205.3 MB)
+
+[5] 用改版数据加载 FlyBrain
+    ✗ 加载失败: Unable to allocate 97.6 MiB for an array with shape (25582938,) and data type int32

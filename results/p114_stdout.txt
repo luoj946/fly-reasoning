@@ -1,0 +1,94 @@
+====================================================================================================================
+P114（8e / v0.113.0）：冻结大脑端到端认知任务闭环基准（0 改边）
+====================================================================================================================
+[INIT] 基线加载完成 (1.02s) | n=166,700 nnz=25,583,459 md5=d129b3ed4a3dc4be15bbf8b9888616da | ISA ports=109
+[PROG] 已保存声明式闭环程序 -> programs\closed_loop_diag_agent.json
+[STATIC] programs/*.json 全量静态校验: 13/13 PASS
+--------------------------------------------------------------------------------------------------------------------
+Suite 1: 单工单全故障谱闭环（Healthy / Fault A / Fault B / Fault C × Clean + AMP004×3 + AMP006×3）
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] S1_HEALTHY  | Clean      | solved=True t_sol=  70 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=2.73s
+  [PASS] S1_HEALTHY  | AMP004_S11 | solved=True t_sol=  79 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=1.02s
+  [PASS] S1_HEALTHY  | AMP004_S22 | solved=True t_sol=  70 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=1.03s
+  [PASS] S1_HEALTHY  | AMP004_S33 | solved=True t_sol=  69 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=1.03s
+  [PASS] S1_HEALTHY  | AMP006_S11 | solved=True t_sol=  79 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=0.98s
+  [PASS] S1_HEALTHY  | AMP006_S22 | solved=True t_sol=  70 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=0.99s
+  [PASS] S1_HEALTHY  | AMP006_S33 | solved=True t_sol=  69 idle=  0 P99.LTM=0 acts=['ACT_COMMIT'] dt=0.99s
+  [PASS] S1_FAULT_A  | Clean      | solved=True t_sol= 127 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=0.99s
+  [PASS] S1_FAULT_A  | AMP004_S11 | solved=True t_sol= 149 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=0.98s
+  [PASS] S1_FAULT_A  | AMP004_S22 | solved=True t_sol= 125 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.00s
+  [PASS] S1_FAULT_A  | AMP004_S33 | solved=True t_sol= 120 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=0.98s
+  [PASS] S1_FAULT_A  | AMP006_S11 | solved=True t_sol= 126 idle=  1 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.02s
+  [PASS] S1_FAULT_A  | AMP006_S22 | solved=True t_sol= 125 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.03s
+  [PASS] S1_FAULT_A  | AMP006_S33 | solved=True t_sol= 118 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.01s
+  [PASS] S1_FAULT_B  | Clean      | solved=True t_sol= 127 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_COMMIT'] dt=0.98s
+  [PASS] S1_FAULT_B  | AMP004_S11 | solved=True t_sol= 168 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.00s
+  [PASS] S1_FAULT_B  | AMP004_S22 | solved=True t_sol= 127 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_COMMIT'] dt=0.99s
+  [PASS] S1_FAULT_B  | AMP004_S33 | solved=True t_sol= 122 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.01s
+  [PASS] S1_FAULT_B  | AMP006_S11 | solved=True t_sol= 132 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.07s
+  [PASS] S1_FAULT_B  | AMP006_S22 | solved=True t_sol= 127 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.16s
+  [PASS] S1_FAULT_B  | AMP006_S33 | solved=True t_sol= 122 idle=  1 P99.LTM=0 acts=['ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.15s
+  [PASS] S1_FAULT_C  | Clean      | solved=True t_sol= 138 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_COMMIT'] dt=1.21s
+  [PASS] S1_FAULT_C  | AMP004_S11 | solved=True t_sol= 143 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_COMMIT'] dt=1.11s
+  [PASS] S1_FAULT_C  | AMP004_S22 | solved=True t_sol= 139 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.05s
+  [PASS] S1_FAULT_C  | AMP004_S33 | solved=True t_sol= 118 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_COMMIT'] dt=1.03s
+  [PASS] S1_FAULT_C  | AMP006_S11 | solved=True t_sol= 143 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_COMMIT'] dt=1.17s
+  [PASS] S1_FAULT_C  | AMP006_S22 | solved=True t_sol= 139 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.06s
+  [PASS] S1_FAULT_C  | AMP006_S33 | solved=True t_sol= 118 idle=  0 P99.LTM=0 acts=['ACT_REPAIR_C', 'ACT_COMMIT'] dt=1.04s
+  => Suite 1 汇总: 28/28 PASS
+--------------------------------------------------------------------------------------------------------------------
+Suite 2: 顽固故障二阶惊讶升级闭环（REPAIR 失败 -> P95.SUR/W 惊讶 -> P91.Z HARD_RESET -> COMMIT）
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] S2_STUBBORN_A  | Clean      | solved=True t_sol= 200 P95.W=182 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.29s
+  [PASS] S2_STUBBORN_A  | AMP004_S11 | solved=True t_sol= 186 P95.W=189 P91.Z=  4 idle=  0 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.29s
+  [PASS] S2_STUBBORN_A  | AMP004_S22 | solved=True t_sol= 195 P95.W=182 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.35s
+  [PASS] S2_STUBBORN_A  | AMP004_S33 | solved=True t_sol= 194 P95.W=187 P91.Z=  3 idle=  0 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.29s
+  [PASS] S2_STUBBORN_A  | AMP006_S11 | solved=True t_sol= 177 P95.W=189 P91.Z=  2 idle=  1 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.29s
+  [PASS] S2_STUBBORN_A  | AMP006_S22 | solved=True t_sol= 195 P95.W=182 P91.Z=  6 idle= 91 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.33s
+  [PASS] S2_STUBBORN_A  | AMP006_S33 | solved=True t_sol= 191 P95.W=188 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.28s
+  [PASS] S2_STUBBORN_B  | Clean      | solved=True t_sol= 200 P95.W=182 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.26s
+  [PASS] S2_STUBBORN_B  | AMP004_S11 | solved=True t_sol= 193 P95.W=186 P91.Z=  4 idle=  0 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.29s
+  [PASS] S2_STUBBORN_B  | AMP004_S22 | solved=True t_sol= 195 P95.W=182 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.30s
+  [PASS] S2_STUBBORN_B  | AMP004_S33 | solved=True t_sol= 196 P95.W=182 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.28s
+  [PASS] S2_STUBBORN_B  | AMP006_S11 | solved=True t_sol= 185 P95.W=188 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.31s
+  [PASS] S2_STUBBORN_B  | AMP006_S22 | solved=True t_sol= 195 P95.W=182 P91.Z=  6 idle= 91 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.33s
+  [PASS] S2_STUBBORN_B  | AMP006_S33 | solved=True t_sol= 193 P95.W=182 P91.Z=  2 idle=  0 acts=['ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] dt=1.26s
+  => Suite 2 汇总: 14/14 PASS
+--------------------------------------------------------------------------------------------------------------------
+Suite 3: 动态复合压力闭环（3a 运行中突发二次故障 A->B | 3b 内部通道丢包 + 看门狗自愈闭环）
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] S3a_PERT_A2B   | Clean      | solved=True t_sol= 198 pert=1 idle=  0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.54s
+  [PASS] S3a_PERT_A2B   | AMP004_S11 | solved=True t_sol= 190 pert=1 idle=  0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.60s
+  [PASS] S3a_PERT_A2B   | AMP004_S22 | solved=True t_sol= 181 pert=1 idle=  0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.58s
+  [PASS] S3a_PERT_A2B   | AMP004_S33 | solved=True t_sol= 189 pert=1 idle=  0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.55s
+  [PASS] S3a_PERT_A2B   | AMP006_S11 | solved=True t_sol= 188 pert=1 idle=  2 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_COMMIT'] dt=1.60s
+  [PASS] S3a_PERT_A2B   | AMP006_S22 | solved=True t_sol= 233 pert=1 idle=448 acts=['ACT_REPAIR_A', 'ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.61s
+  [PASS] S3a_PERT_A2B   | AMP006_S33 | solved=True t_sol= 220 pert=1 idle= 73 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.55s
+  [PASS] S3b_DROP_WD    | Clean      | solved=True t_sol= 161 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.32s
+  [PASS] S3b_DROP_WD    | AMP004_S11 | solved=True t_sol= 186 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.31s
+  [PASS] S3b_DROP_WD    | AMP004_S22 | solved=True t_sol= 159 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.33s
+  [PASS] S3b_DROP_WD    | AMP004_S33 | solved=True t_sol= 154 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.28s
+  [PASS] S3b_DROP_WD    | AMP006_S11 | solved=True t_sol= 186 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.27s
+  [PASS] S3b_DROP_WD    | AMP006_S22 | solved=True t_sol= 157 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.28s
+  [PASS] S3b_DROP_WD    | AMP006_S33 | solved=True t_sol= 154 drop=12 wd=['WD_REPAIR_A'] idle=  0 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] dt=1.27s
+  => Suite 3 汇总: 14/14 PASS
+--------------------------------------------------------------------------------------------------------------------
+Suite 4: 零重启连续 3 工单流（Fault A -> Fault C -> Fault B，单次 560 拍连续仿真，大脑零 reset）
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] S4_STREAM_3X   | Clean      | solved=3/3 [O1_FAULT_A:OK@127, O2_FAULT_C:OK@280, O3_FAULT_B:OK@422] idle=  0 dt=2.56s
+  [PASS] S4_STREAM_3X   | AMP004_S11 | solved=3/3 [O1_FAULT_A:OK@149, O2_FAULT_C:OK@295, O3_FAULT_B:OK@492] idle=  0 dt=2.61s
+  [PASS] S4_STREAM_3X   | AMP004_S22 | solved=3/3 [O1_FAULT_A:OK@125, O2_FAULT_C:OK@258, O3_FAULT_B:OK@400] idle=  0 dt=2.56s
+  [PASS] S4_STREAM_3X   | AMP004_S33 | solved=3/3 [O1_FAULT_A:OK@120, O2_FAULT_C:OK@268, O3_FAULT_B:OK@409] idle=  0 dt=2.56s
+  [PASS] S4_STREAM_3X   | AMP006_S11 | solved=3/3 [O1_FAULT_A:OK@126, O2_FAULT_C:OK@259, O3_FAULT_B:OK@389] idle=288 dt=2.58s
+  [PASS] S4_STREAM_3X   | AMP006_S22 | solved=3/3 [O1_FAULT_A:OK@125, O2_FAULT_C:OK@258, O3_FAULT_B:OK@400] idle=  0 dt=2.58s
+  [PASS] S4_STREAM_3X   | AMP006_S33 | solved=3/3 [O1_FAULT_A:OK@118, O2_FAULT_C:OK@251, O3_FAULT_B:OK@415] idle=  0 dt=2.58s
+  => Suite 4 汇总: 7/7 PASS
+--------------------------------------------------------------------------------------------------------------------
+Compatibility: P112 (prog3_self_heal_chain) & P113 (concurrent_3lane) 零回归校验
+--------------------------------------------------------------------------------------------------------------------
+  [PASS] prog3_self_heal_chain.json   | idle=0 fires=3 dt=2.07s
+  [PASS] concurrent_3lane.json        | idle=0 fires=5 dt=1.90s
+====================================================================================================================
+P114 总验收结果: 65/65 PASS | 基线完整=True (md5=d129b3ed4a3dc4be15bbf8b9888616da) | 总耗时=97.1s
+报告已落盘: results\p114_closed_loop_report.json
+====================================================================================================================

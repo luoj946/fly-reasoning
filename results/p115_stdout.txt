@@ -1,0 +1,61 @@
+================================================================================================================
+P115 (8f / v0.114.0) 全栈升级验收：DSL 双向编译 + 双故障/LTM 巩固闭环 + 6 模块物理自愈拓扑 + 交互式审计器
+================================================================================================================
+[Baseline h2] ok=True n=166700 nnz=25583459 md5=d129b3ed4a3dc4be15bbf8b9888616da (load 1.74s)
+----------------------------------------------------------------------------------------------------------------
+Suite 1: 声明式程序 DSL↔JSON 无损往返 & 静态校验（全量 programs/*.json）
+  [PASS] all9_workflow.json                   static=True rt=True JSON= 360L -> DSL= 60L (-83.3%)
+  [PASS] and_gate_neg.json                    static=True rt=True JSON=  75L -> DSL= 13L (-82.7%)
+  [PASS] and_gate_pos.json                    static=True rt=True JSON=  84L -> DSL= 14L (-83.3%)
+  [PASS] blank_baseline.json                  static=True rt=True JSON=  15L -> DSL=  4L (-73.3%)
+  [PASS] closed_loop_diag_agent.json          static=True rt=True JSON= 296L -> DSL= 43L (-85.5%)
+  [PASS] concurrent_3lane.json                static=True rt=True JSON= 310L -> DSL= 54L (-82.6%)
+  [PASS] dual_fault_ltm_agent.json            static=True rt=True JSON= 688L -> DSL= 87L (-87.4%)
+  [PASS] priority_arbit.json                  static=True rt=True JSON=  98L -> DSL= 18L (-81.6%)
+  [PASS] prog1_soft_wire.json                 static=True rt=True JSON= 135L -> DSL= 24L (-82.2%)
+  [PASS] prog2a_diag_fix_sa.json              static=True rt=True JSON= 143L -> DSL= 26L (-81.8%)
+  [PASS] prog2b_diag_fix_sb.json              static=True rt=True JSON= 143L -> DSL= 26L (-81.8%)
+  [PASS] prog3_self_heal_chain.json           static=True rt=True JSON= 197L -> DSL= 32L (-83.8%)
+  [PASS] prog4a_policy_conservative.json      static=True rt=True JSON=  70L -> DSL= 13L (-81.4%)
+  [PASS] prog4b_policy_aggressive.json        static=True rt=True JSON=  71L -> DSL= 13L (-81.7%)
+Suite 1 汇总: 14/14 PASS (总行数 2685L -> 427L, 平均压缩 84.1%)
+----------------------------------------------------------------------------------------------------------------
+Suite 2a: 并发双故障规划（DUAL_AB / DUAL_AC / DUAL_BC × Clean / AMP004 / AMP006，21 runs）
+  DUAL_AB   : 7/7 PASS (Clean t_sol=155, acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_COMMIT'])
+  DUAL_AC   : 7/7 PASS (Clean t_sol=166, acts=['ACT_REPAIR_A', 'ACT_REPAIR_C', 'ACT_COMMIT'])
+  DUAL_BC   : 7/7 PASS (Clean t_sol=166, acts=['ACT_REPAIR_B', 'ACT_REPAIR_C', 'ACT_COMMIT'])
+----------------------------------------------------------------------------------------------------------------
+Suite 2b: 双故障 + 顽固故障复合升级（DUAL_AB_STUB_B × Clean / AMP004 / AMP006，7 runs）
+  [PASS] Clean      t_sol=228 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] LTM=143 idle=0
+  [PASS] AMP004_S11 t_sol=221 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] LTM=147 idle=0
+  [PASS] AMP004_S22 t_sol=221 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] LTM=144 idle=0
+  [PASS] AMP004_S33 t_sol=219 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] LTM=151 idle=0
+  [PASS] AMP006_S11 t_sol=220 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] LTM=147 idle=0
+  [PASS] AMP006_S22 t_sol=216 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_COMMIT'] LTM=144 idle=0
+  [PASS] AMP006_S33 t_sol=217 acts=['ACT_REPAIR_A', 'ACT_REPAIR_B', 'ACT_HARD_RESET', 'ACT_REPAIR_C', 'ACT_COMMIT'] LTM=151 idle=0
+----------------------------------------------------------------------------------------------------------------
+Suite 2c: 跨工单 P99.LTM 巩固与二访快路径（STUB_A_VISIT1 -> STUB_A_VISIT2，7 runs）
+  [PASS] Clean      dur1=200 -> dur2=102 (-49.0%) LTM@129 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+  [PASS] AMP004_S11 dur1=186 -> dur2=103 (-44.6%) LTM@122 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+  [PASS] AMP004_S22 dur1=195 -> dur2=98 (-49.7%) LTM@129 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+  [PASS] AMP004_S33 dur1=194 -> dur2=101 (-47.9%) LTM@95 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+  [PASS] AMP006_S11 dur1=177 -> dur2=96 (-45.8%) LTM@122 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+  [PASS] AMP006_S22 dur1=195 -> dur2=75 (-61.5%) LTM@129 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+  [PASS] AMP006_S33 dur1=194 -> dur2=101 (-47.9%) LTM@95 acts2=['ACT_HARD_RESET', 'ACT_COMMIT'] idle=0
+----------------------------------------------------------------------------------------------------------------
+Suite 3: 物理拓扑层 6 模块物理自愈闭环（data/fly-data-diagloop-p95/，新增 2 条 P95.W->P91 物理桥边）
+  [Build P95 Topo] nnz: 25583459 -> 25583461 (delta=+2) md5=49900f65c592fb1ca3c9f5521354089c
+    + edge P95.W(62807) -> P91.SetA(56735) (w=2.2)
+    + edge P95.W(62807) -> P91.SetB(71159) (w=2.2)
+  PHYS6_STUB_A  : 7/7 PASS (Clean P95.W@98 -> P91.Z@111 -> t_sol=186)
+  PHYS6_STUB_B  : 7/7 PASS (Clean P95.W@98 -> P91.Z@111 -> t_sol=186)
+  [PASS] PHYS6_HEALTHY_Clean    t_sol=70 acts=['ACT_COMMIT'] idle=0
+  [PASS] PHYS6_HEALTHY_AMP004   t_sol=79 acts=['ACT_COMMIT'] idle=0
+  [PASS] PHYS6_FAULT_A_Clean    t_sol=127 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] idle=0
+  [PASS] PHYS6_FAULT_A_AMP004   t_sol=149 acts=['ACT_REPAIR_A', 'ACT_REPAIR_A', 'ACT_COMMIT'] idle=0
+  [PASS] PHYS6_PROG3_Clean      P99.LTM_cnt=215
+================================================================================================================
+总验收结果: 静态/往返 14/14 + 仿真 54/54 | 原基线 h2 只读一致=True (md5=d129b3ed4a3dc4be15bbf8b9888616da) | 耗时 174.84s
+报告落盘: C:\Users\luojie\projects\fly-reasoning\results\p115_fullstack_report.json
+交互式审计页: C:\Users\luojie\projects\fly-reasoning\results\p115_trace_audit.html (86477 bytes, 5 traces)
+================================================================================================================

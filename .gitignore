@@ -1,0 +1,22 @@
+# Python & virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Large binary connectome weights (>50MB, GitHub 100MB limit) & model checkpoints
+data/
+*.pt
+*.pth
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.bin
+
+# Temporary & OS files
+.DS_Store
+Thumbs.db
+*.tmp
+results/*_err.log
+results/_*

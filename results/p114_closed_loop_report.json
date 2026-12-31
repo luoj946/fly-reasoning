@@ -1,0 +1,1628 @@
+{
+  "version": "v0.113.0",
+  "node": "8e/P114",
+  "baseline": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "static_validation": {
+    "passed": 13,
+    "total": 13
+  },
+  "suites": {
+    "suite1_single_spectrum": {
+      "passed": 28,
+      "total": 28,
+      "runs": [
+        {
+          "case": "S1_HEALTHY",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 70,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 2.729
+        },
+        {
+          "case": "S1_HEALTHY",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 79,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 1.024
+        },
+        {
+          "case": "S1_HEALTHY",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 70,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 1.031
+        },
+        {
+          "case": "S1_HEALTHY",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 69,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 1.03
+        },
+        {
+          "case": "S1_HEALTHY",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 79,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 0.985
+        },
+        {
+          "case": "S1_HEALTHY",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 70,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 0.991
+        },
+        {
+          "case": "S1_HEALTHY",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 69,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "dt": 0.99
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 127,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.989
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 149,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.981
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 125,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.995
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 120,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.983
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 126,
+          "idle": 1,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.02
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 125,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.035
+        },
+        {
+          "case": "S1_FAULT_A",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 118,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.01
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 127,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.984
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 168,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.997
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 127,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 0.989
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 122,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.006
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 132,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.069
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 127,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.159
+        },
+        {
+          "case": "S1_FAULT_B",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 122,
+          "idle": 1,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.153
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 138,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.213
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 143,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.109
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 139,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.052
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 118,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.03
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 143,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.168
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 139,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.062
+        },
+        {
+          "case": "S1_FAULT_C",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 118,
+          "idle": 0,
+          "p99_ltm": 0,
+          "actions": [
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.045
+        }
+      ]
+    },
+    "suite2_stubborn_surprise": {
+      "passed": 14,
+      "total": 14,
+      "runs": [
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 200,
+          "p95_w": 182,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.288
+        },
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 186,
+          "p95_w": 189,
+          "p91_z": 4,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.287
+        },
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 195,
+          "p95_w": 182,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.348
+        },
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 194,
+          "p95_w": 187,
+          "p91_z": 3,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.288
+        },
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 177,
+          "p95_w": 189,
+          "p91_z": 2,
+          "idle": 1,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.286
+        },
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 195,
+          "p95_w": 182,
+          "p91_z": 6,
+          "idle": 91,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.33
+        },
+        {
+          "case": "S2_STUBBORN_A",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 191,
+          "p95_w": 188,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.279
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 200,
+          "p95_w": 182,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.259
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 193,
+          "p95_w": 186,
+          "p91_z": 4,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.292
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 195,
+          "p95_w": 182,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.305
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 196,
+          "p95_w": 182,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.283
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 185,
+          "p95_w": 188,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.31
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 195,
+          "p95_w": 182,
+          "p91_z": 6,
+          "idle": 91,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.334
+        },
+        {
+          "case": "S2_STUBBORN_B",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 193,
+          "p95_w": 182,
+          "p91_z": 2,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.265
+        }
+      ]
+    },
+    "suite3_dynamic_stress": {
+      "passed": 14,
+      "total": 14,
+      "runs": [
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 198,
+          "perturbations_fired": 1,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.542
+        },
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 190,
+          "perturbations_fired": 1,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.602
+        },
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 181,
+          "perturbations_fired": 1,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.578
+        },
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 189,
+          "perturbations_fired": 1,
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.554
+        },
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 188,
+          "perturbations_fired": 1,
+          "idle": 2,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.603
+        },
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 233,
+          "perturbations_fired": 1,
+          "idle": 448,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.608
+        },
+        {
+          "case": "S3a_PERT_A2B",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 220,
+          "perturbations_fired": 1,
+          "idle": 73,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.552
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 161,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.318
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 186,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.31
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 159,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.332
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 154,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.282
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 186,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.274
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 157,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.283
+        },
+        {
+          "case": "S3b_DROP_WD",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 154,
+          "drop_hits": 12,
+          "watchdogs": [
+            "WD_REPAIR_A"
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 1.267
+        }
+      ]
+    },
+    "suite4_continuous_3orders": {
+      "passed": 7,
+      "total": 7,
+      "runs": [
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "Clean",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 127,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 69,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 127,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 155,
+              "t_solved": 280,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 211,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 280,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 308,
+              "t_solved": 422,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 364,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 422,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.556
+        },
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 149,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 63,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 132,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 149,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 177,
+              "t_solved": 295,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 225,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 295,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 323,
+              "t_solved": 492,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 374,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 442,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 474,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 492,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.61
+        },
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 125,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 69,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 125,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 153,
+              "t_solved": 258,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 208,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 258,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 286,
+              "t_solved": 400,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 342,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 400,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.557
+        },
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 120,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 65,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 120,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 148,
+              "t_solved": 268,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 203,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 268,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 296,
+              "t_solved": 409,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 352,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 409,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.563
+        },
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 126,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 63,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 126,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 154,
+              "t_solved": 259,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 210,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 259,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 287,
+              "t_solved": 389,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 303,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 340,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 389,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 288,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.581
+        },
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 125,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 69,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 125,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 153,
+              "t_solved": 258,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 168,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 207,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 258,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 286,
+              "t_solved": 400,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 342,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 400,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.578
+        },
+        {
+          "case": "S4_STREAM_3X",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "solved_orders": 3,
+          "orders": [
+            {
+              "order_id": "O1_FAULT_A",
+              "init_state": {
+                "A": 0,
+                "B": 1,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 0,
+              "t_solved": 118,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 64,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 118,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O2_FAULT_C",
+              "init_state": {
+                "A": 1,
+                "B": 1,
+                "C": 0
+              },
+              "stubborn": [],
+              "t_start": 146,
+              "t_solved": 251,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 200,
+                  "action": "ACT_REPAIR_C"
+                },
+                {
+                  "t": 251,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            },
+            {
+              "order_id": "O3_FAULT_B",
+              "init_state": {
+                "A": 1,
+                "B": 0,
+                "C": 1
+              },
+              "stubborn": [],
+              "t_start": 279,
+              "t_solved": 415,
+              "solved": true,
+              "final_state": {
+                "A": 1,
+                "B": 1,
+                "C": 1
+              },
+              "actions": [
+                {
+                  "t": 333,
+                  "action": "ACT_REPAIR_B"
+                },
+                {
+                  "t": 402,
+                  "action": "ACT_REPAIR_A"
+                },
+                {
+                  "t": 415,
+                  "action": "ACT_COMMIT"
+                }
+              ],
+              "invalid_commits": 0,
+              "perturbations_fired": 0
+            }
+          ],
+          "idle": 0,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT",
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "dt": 2.582
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "passed": 2,
+    "total": 2,
+    "runs": [
+      {
+        "program": "prog3_self_heal_chain.json",
+        "ok": true,
+        "idle": 0,
+        "fires": 3,
+        "dt": 2.067
+      },
+      {
+        "program": "concurrent_3lane.json",
+        "ok": true,
+        "idle": 0,
+        "fires": 5,
+        "dt": 1.904
+      }
+    ]
+  },
+  "baseline_post": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "summary": {
+    "total_passed": 65,
+    "total_runs": 65,
+    "all_pass": true,
+    "elapsed_s": 97.07
+  }
+}

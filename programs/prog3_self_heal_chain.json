@@ -1,0 +1,96 @@
+{
+  "schema": "fly-reasoning.workflow/v1",
+  "name": "RETRY_PROG3",
+  "version": "1.0",
+  "description": "跨拓扑事件驱动自愈链 + R2->LTM 超时自动重试看门狗 + 错峰源头清场",
+  "steps": 440,
+  "idle_modules": [],
+  "watch_symbols": [],
+  "metadata": {
+    "category": "core4"
+  },
+  "stimuli": [
+    {
+      "kind": "write",
+      "t0": 19,
+      "val_key": "V1",
+      "targets": [
+        "P95.Sel1_S", "P95.Sel2_S",
+        "P96.SelP_S", "P96.SelA_S",
+        "P97.SelC1_S",
+        "P93.SelA_S", "P93.SelB_S"
+      ]
+    },
+    {"kind": "pulse", "t0": 35, "targets": ["P95.ZD", "P96.ZD"]},
+    {"kind": "write", "t0": 36, "val_key": "V4", "targets": ["P95.Sel2_R", "P96.SelA_R"]}
+  ],
+  "rules": [
+    {
+      "name": "R1_P95W_arm_STM_and_R2",
+      "all_of": [{"sym": "P95.W", "min_spikes": 3, "window": 15}],
+      "forbid_any": [],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P97.SelC1_S"], "val_key": "V1", "delay": 75},
+        {"kind": "write", "targets": ["P99.SelM_S"], "val_key": "V1", "delay": 88}
+      ],
+      "priority": 10,
+      "mutex_group": null,
+      "mutex_cooldown": 30,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    },
+    {
+      "name": "R2_P1_trigger_R3",
+      "all_of": [{"sym": "P99.P1", "min_spikes": 3, "window": 15}],
+      "forbid_any": [],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P97.SelC1_S"], "val_key": "V1", "delay": 2}
+      ],
+      "priority": 10,
+      "mutex_group": null,
+      "mutex_cooldown": 30,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    },
+    {
+      "name": "R3_LTM_verify_R4",
+      "all_of": [{"sym": "P99.LTM", "min_spikes": 3, "window": 15}],
+      "forbid_any": [],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P93.SelA_R", "P93.SelB_R", "P93.SelC_R"], "val_key": "V4", "delay": 0},
+        {"kind": "write", "targets": ["P94.SelE2_R"], "val_key": "V4", "delay": 18},
+        {"kind": "write", "targets": ["P97.SelC1_S"], "val_key": "V1", "delay": 35}
+      ],
+      "priority": 10,
+      "mutex_group": null,
+      "mutex_cooldown": 30,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    }
+  ],
+  "watchdogs": [
+    {
+      "name": "WD_R3_retry_LTM",
+      "watch_rule": "R2_P1_trigger_R3",
+      "timeout": 56,
+      "expect_sym": "P99.LTM",
+      "mode": "event",
+      "expect_min_spikes": 1,
+      "expect_window": 45,
+      "forbid_any": [],
+      "actions": [
+        {"kind": "write", "targets": ["P97.SelE1_R"], "val_key": "V4", "delay": 0},
+        {"kind": "write", "targets": ["P99.SelM_S"], "val_key": "V1", "delay": 0},
+        {"kind": "write", "targets": ["P97.SelC1_S"], "val_key": "V1", "delay": 18}
+      ],
+      "max_retries": 1,
+      "cooldown": 60
+    }
+  ]
+}

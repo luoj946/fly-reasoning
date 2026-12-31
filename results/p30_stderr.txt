@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p30_logic.py", line 676, in <module>
+    main()
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p30_logic.py", line 613, in main
+    trace_block(res_or[g["tag"]], f"组 {g['tag']}  X1={'ON' if g['x1'] else 'OFF'} "
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p30_logic.py", line 458, in trace_block
+    log(f"      {nm:<5s}" + bits(ps, NODE[nm], 0, TRACE_N))
+                                     ~~~~^^^^
+KeyError: 'X_or'

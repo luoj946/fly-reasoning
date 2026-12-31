@@ -1,0 +1,48 @@
+================================================================================================================
+P116 (8g / v0.115.0) 全栈验收：fly-cli 工具链 + 异构选择性 LTM 检索 + 7 模块全硬件自愈巩固闭环
+================================================================================================================
+[Baseline h2] ok=True n=166700 nnz=25583459 md5=d129b3ed4a3dc4be15bbf8b9888616da (load 1.85s)
+----------------------------------------------------------------------------------------------------------------
+Suite 1: fly-cli 工具链验收 & 全量 15 份声明式程序静态/往返校验
+  [PASS] cli_info         rc=0
+  [PASS] cli_compile      rc=0
+  [PASS] cli_decompile    rc=0
+  [PASS] cli_validate     rc=0
+  [PASS] cli_run          rc=0
+  [PASS] cli_audit        rc=0
+Suite 1 汇总: fly-cli 6/6 PASS | 静态/往返 15/15 PASS (总行数 3428L -> 514L, 平均压缩 85.0%)
+----------------------------------------------------------------------------------------------------------------
+Suite 2: 异构多工单选择性长期记忆检索（P99.LTM + P94.SX/P96.SP/P96.SA 独立持久分通道标签，14 runs）
+  [FAIL] SEL_A_NORM_B_A Clean      d1=200 norm=113(['ACT_REPAIR_B', 'ACT_COMMIT']) rev=140(['ACT_HARD_RESET', 'ACT_COMMIT']) P94.SX=547 off=0 idle=530
+  [PASS] SEL_A_NORM_B_A AMP004_S11 d1=186 norm=107(['ACT_REPAIR_B', 'ACT_COMMIT']) rev=95(['ACT_HARD_RESET', 'ACT_COMMIT']) P94.SX=554 off=0 idle=537
+  [PASS] SEL_A_NORM_B_A AMP004_S22 d1=195 norm=128(['ACT_REPAIR_B', 'ACT_COMMIT']) rev=148(['ACT_HARD_RESET', 'ACT_COMMIT']) P94.SX=547 off=0 idle=530
+  [PASS] SEL_A_NORM_B_A AMP004_S33 d1=194 norm=108(['ACT_REPAIR_B', 'ACT_COMMIT']) rev=130(['ACT_HARD_RESET', 'ACT_COMMIT']) P94.SX=552 off=0 idle=535
+  [FAIL] SEL_A_NORM_B_A AMP006_S11 d1=177 norm=108(['ACT_REPAIR_B', 'ACT_COMMIT']) rev=280(['ACT_HARD_RESET', 'ACT_REPAIR_C', 'ACT_REPAIR_C', 'ACT_REPAIR_C', 'ACT_COMMIT']) P94.SX=543 off=0 idle=924
+  [FAIL] SEL_A_NORM_B_A AMP006_S22 d1=195 norm=73(['ACT_HARD_RESET', 'ACT_COMMIT']) rev=130(['ACT_HARD_RESET', 'ACT_COMMIT']) P94.SX=547 off=0 idle=1001
+  [FAIL] SEL_A_NORM_B_A AMP006_S33 d1=191 norm=106(['ACT_REPAIR_B', 'ACT_COMMIT']) rev=159(['ACT_REPAIR_A', 'ACT_HARD_RESET', 'ACT_COMMIT']) P94.SX=200 off=0 idle=538
+  [FAIL] SEL_B_NORM_C_B Clean      d1=200 norm=124(['ACT_REPAIR_C', 'ACT_COMMIT']) rev=141(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=547 off=0 idle=530
+  [PASS] SEL_B_NORM_C_B AMP004_S11 d1=193 norm=104(['ACT_REPAIR_C', 'ACT_COMMIT']) rev=131(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=551 off=0 idle=534
+  [PASS] SEL_B_NORM_C_B AMP004_S22 d1=195 norm=121(['ACT_REPAIR_C', 'ACT_COMMIT']) rev=144(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=547 off=0 idle=530
+  [PASS] SEL_B_NORM_C_B AMP004_S33 d1=196 norm=104(['ACT_REPAIR_C', 'ACT_COMMIT']) rev=131(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=547 off=0 idle=530
+  [PASS] SEL_B_NORM_C_B AMP006_S11 d1=185 norm=114(['ACT_REPAIR_C', 'ACT_COMMIT']) rev=129(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=553 off=0 idle=536
+  [FAIL] SEL_B_NORM_C_B AMP006_S22 d1=195 norm=72(['ACT_HARD_RESET', 'ACT_COMMIT']) rev=131(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=547 off=0 idle=1001
+  [PASS] SEL_B_NORM_C_B AMP006_S33 d1=193 norm=83(['ACT_REPAIR_C', 'ACT_COMMIT']) rev=136(['ACT_HARD_RESET', 'ACT_COMMIT']) P96.SP=547 off=0 idle=532
+----------------------------------------------------------------------------------------------------------------
+Suite 3: 7 模块全硬件自愈+巩固闭环（data/fly-data-diagloop-p95-p99/，+4 物理桥边，删除 2 条软路由规则）
+  [Build Phys7 Topo] nnz: 25583459 -> 25583463 (delta=+4) md5=4a9e356930ce97dcc0629ff957188214
+    + edge P95.W(62807) -> P91.SetA(56735) (w=2.2)
+    + edge P95.W(62807) -> P91.SetB(71159) (w=2.2)
+    + edge P95.W(62807) -> P99.SetM(62732) (w=2.2)
+    + edge P91.Z(140862) -> P99.REV(140362) (w=2.2)
+  PHYS7_STUB_A  : 7/7 PASS (Clean P95.W@98->STM@100/P91.Z@111->P1@114->LTM@132, dur 186->71 (-61.8%))
+  PHYS7_STUB_B  : 7/7 PASS (Clean P95.W@98->STM@100/P91.Z@111->P1@114->LTM@132, dur 186->70 (-62.4%))
+  [PASS] PHYS7_HEALTHY_Clean    t_sol=70 acts=['ACT_COMMIT'] LTM=0 idle=0
+  [PASS] PHYS7_HEALTHY_AMP004   t_sol=79 acts=['ACT_COMMIT'] LTM=0 idle=0
+  [PASS] PHYS7_FAULT_A_Clean    t_sol=127 acts=['ACT_REPAIR_A', 'ACT_COMMIT'] LTM=0 idle=0
+  [PASS] PHYS7_FAULT_A_AMP004   t_sol=149 acts=['ACT_REPAIR_A', 'ACT_REPAIR_A', 'ACT_COMMIT'] LTM=0 idle=0
+  [PASS] PHYS7_PROG3_Clean      P99.LTM_cnt=350
+================================================================================================================
+总验收结果: CLI 6/6 + 静态/往返 15/15 + 仿真 27/33 | 原基线 h2 只读一致=True (md5=d129b3ed4a3dc4be15bbf8b9888616da) | 耗时 222.7s
+报告落盘: C:\Users\luojie\projects\fly-reasoning\results\p116_report.json
+交互式审计页: C:\Users\luojie\projects\fly-reasoning\results\p116_trace_audit.html (131096 bytes, 4 traces)
+================================================================================================================

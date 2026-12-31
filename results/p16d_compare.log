@@ -1,0 +1,19 @@
+====================================================================================
+P16d：改版 vs 原版，比 step() 输出
+====================================================================================
+
+视觉神经元 6006 个，方位角范围 [-1.000, 1.000]
+刺激组：方位角最接近 0 的 50 个视觉神经元，索引范围 [89283, 160748]
+其中是否包含被改动的 #105716 / #26056：False / False
+
+[A] 原版
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p16d_compare.py", line 108, in <module>
+    main()
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p16d_compare.py", line 79, in main
+    Ma = run(fa, drive, "原版")
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p16d_compare.py", line 49, in run
+    M = np.array(out)                      # (STEPS, out_dim)
+        ^^^^^^^^^^^^^
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (200,) + inhomogeneous part.

@@ -1,0 +1,100 @@
+# fly-reasoning
+
+> **状态：v1.0 Milestone（阶段性战略封版，2026-12-06）**  
+> 在真实果蝇全脑连接组（FlyWire，138,639 神经元底座）之上，通过最小结构改造与冻结权重回路实验，探索**“自我思考”所需的有状态循环、预测误差、自愈与长期记忆巩固**机制。
+
+> 计算外包给工具，推理内建在回路里。
+
+---
+
+## 一、核心已证结论（P0–P116 凝结）
+
+本项目历经 116 个实验节点，剥离工程噪音后沉淀出 **4 条经实证检验的核心结论**：
+
+1. **原生果蝇脑的能力边界与最小补齐（P0–P11）**
+   - 可化成「计数 + 位置」的任务（传递推理 / 方向 / 计数）原生达 **1.000**；需要状态搜索的**图可达性**仅 **0.495**（随机水平）。
+   - 补齐该差距仅需 **12 个单元**（6 兴奋群 + 6 局部抑制单元，满足 `w_edge > w_ei`），占全脑 0.0072%；局部抑制突破全局抑制 L=3–4 的深度断崖，实测 **L=18 仍 1.0000**（真实约束为步数预算 `max_iter ≥ 7.9 + 7.17·L`）。
+2. **九套冻结认知回路共存与长时程抗噪（P90–P109）**
+   - 在冻结基线 `fly-data-diagloop-h2`（`n=166,700`, `nnz=25,583,459`）上，实现工作记忆、诊断、犹豫、惊讶、长期记忆等 9 套回路隔离共存，完成跨 fabric 自愈、APL 分流抗噪与 640 拍五阶段长时程稳健运行。
+3. **7 模块纯硬件自愈与长期记忆巩固闭环（P115–P116，最高含金量成果）**
+   - 在独立拓扑 `fly-data-diagloop-p95-p99` 上，仅比冻结基线增加 **4 条物理桥边**（`P95.W→P91.SetA/B`、`P95.W→P99.SetM`、`P91.Z→P99.REV`），即可**删除 2 条 Python 软路由规则**（`CL_ESCALATE_HARD_RESET`、`CL_CONSOLIDATE_LTM`），由纯物理脉冲级联完成「惊讶升级 → 强力重置 → 长期记忆硬件巩固」。
+   - 实测 **19/19 ALL PASS**：顽固故障二访跳过常规试错，耗时从 186 拍降至 70–71 拍（**缩短 61.8%–62.4%**），健康与单故障零串扰（`LTM=0`, `idle=0`）。
+4. **声明式工作流与离线审计工具链（P110–P116）**
+   - 沉淀 `PrimitiveISA`（109 符号端口）、`WorkflowRouter`、`.flydsl`↔JSON 无损双向编译器（15 份程序 `3,428L → 514L`，平均压缩 **85.0%**）、零依赖离线 HTML/SVG 轨迹审计器与统一命令行入口 `src/tools/fly_cli.py`。
+
+---
+
+## 二、明确的能力边界与反证（诚实记录）
+
+封版同样保留已暴露的硬边界，防止后续复踩或自欺：
+
+- **软路由的“经典控制器代劳”本质**：P110–P116 的复杂软路由闭环（如 `selective_ltm_agent.flydsl` 的 12 条规则 + 优先级 + 互斥锁 + 7 项 `forbid`）本质上是由 Python 控制器执行条件分支与冲突消解，果蝇脑在其中更多扮演“带延迟与噪声的硬件锁存器阵列”，并非神经回路自发涌现推理。
+- **长时程高噪声下的精调脆弱性**：异构多工单选择性 LTM 检索在 Clean（2/2）与 AMP004（6/6）下零串扰通过，但在 AMP006 660 拍长时程下仅 **2/6 PASS**。按奥卡姆粗针原则主动止损，**未通过堆叠微调规则过拟合该边界**。
+- **内部闭环限制**：P114–P116 的外部故障诊断环境（`SubSystemPlantEnv`）与编解码桥接均为自建模型，尚未接入外部不可控基准。
+
+---
+
+## 三、冻结拓扑资产清单
+
+| 拓扑目录（`data/`） | 物理改动 | 神经元 / 非零边 | MD5 校验 | 定位 |
+|---|---|---|---|---|
+| `fly-data-diagloop-h2/` | 0 改边（只读基线） | `166,700` / `25,583,459` | `d129b3ed4a3dc4be15bbf8b9888616da` | 9 模块冻结基线与所有 0 改边程序底座 |
+| `fly-data-diagloop-p95/` | `+2` 边（`P95.W→P91.SetA/B`） | `166,700` / `25,583,461` | `49900f65c592fb1ca3c9f5521354089c` | 6 模块物理直连惊讶升级拓扑 |
+| `fly-data-diagloop-p95-p99/` | `+4` 边（新增 `P95.W→P99.SetM`, `P91.Z→P99.REV`） | `166,700` / `25,583,463` | `4a9e356930ce97dcc0629ff957188214` | **7 模块全硬件自愈 + 硬件 LTM 巩固拓扑** |
+
+---
+
+## 四、唯一干净的复现入口
+
+环境：Python 3.12（`.venv`）+ `numpy` + `flybrain 0.1.1`（CPU 即可运行）。
+
+```powershell
+# 设置编码与默认只读冻结基线
+$env:PYTHONIOENCODING="utf-8"; $env:PYTHONUTF8="1"
+$env:FLY_DATA="C:\Users\luojie\projects\fly-reasoning\data\fly-data-diagloop-h2"
+
+# 1. 查看冻结基线完整性、ISA 端口与程序清单
+.venv\Scripts\python.exe -X utf8 -m src.tools.fly_cli info
+
+# 2. 全量 15 份程序静态校验 + DSL↔JSON 双向无损往返验证
+.venv\Scripts\python.exe -X utf8 -m src.tools.fly_cli validate programs/
+
+# 3. 运行单个声明式程序（支持 .json 或 .flydsl）
+.venv\Scripts\python.exe -X utf8 -m src.tools.fly_cli run programs/prog3_self_heal_chain.json
+
+# 4. 生成离线交互式 HTML/SVG 轨迹审计页
+.venv\Scripts\python.exe -X utf8 -m src.tools.fly_cli audit --out results/p116_trace_audit.html
+
+# 5. 重跑 P116 全套验收（含 7 模块纯硬件物理闭环 19/19）
+.venv\Scripts\python.exe -X utf8 -m src.build.p116_phys7_selective_cli
+```
+
+---
+
+## 五、目录结构与文档索引
+
+```text
+docs/
+  ARCHITECTURE.md   项目宪法（目标、核心命题 C1–C5、三层判据、红线 R1–R10）
+  MINIMAL_L2.md     最小 12 单元局部抑制回路规格书
+  CHANGELOG.md      完整演进记录（v0.1 – v0.115.0，唯一变更通道）
+  TECH_NOTES.md     关键踩坑与排错记录
+  BASELINE.md       P0 基线数据
+src/
+  runtime/          核心运行时（PrimitiveISA、WorkflowRouter、DSL 编译器、环境桥接）
+  tools/            统一 CLI（fly_cli.py）与离线轨迹审计器（trace_auditor.py）
+  brain/ & eval/    果蝇脑适配层与评测器
+  build/            【阶段归档】P3–P116 共 120 个历史实验脚本，封存不删、不再背负演进
+programs/           15 份声明式工作流程序（.json / .flydsl）
+results/            验收报告与离线 HTML 审计页（p116_trace_audit.html 等）
+data/               冻结连接组与物理衍生拓扑（大文件不入库）
+```
+
+---
+
+## 六、若未来重启本项目的合法入口
+
+本阶段已达成预期目标并封版。如日后有兴致重启探索“让脉冲网络真正自我思考”，建议直接从以下两条高含金量方向切入，**不再向 Python 软路由叠加规则**：
+
+1. **纯物理拓扑下沉**：尝试将选择性 LTM 检索或冲突仲裁进一步下沉为纯连接组物理边（不依赖外部 `WorkflowRouter`），测出冻结连接组纯硬件推理的真实上限。
+2. **外部不可控基准测试**：保持最小神经回路接口不变，接入非自建的外部环境或噪声分布，检验脉冲状态循环的真实泛化边界。

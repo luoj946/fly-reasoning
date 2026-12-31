@@ -1,0 +1,18 @@
+================================================================================
+P16c：FlyBrain 接口探测
+================================================================================
+
+[1] 实例属性
+    _visual              ndarray (6006,) int32  min=1053 max=1.662e+05
+    azimuth              ndarray (6006,) float32  min=-1 max=1
+    batch                int = 1
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p16c_probe_api.py", line 84, in <module>
+    main()
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p16c_probe_api.py", line 34, in main
+    f"min={v.min():.4g} max={v.max():.4g}")
+           ^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\.venv\Lib\site-packages\numpy\_core\_methods.py", line 45, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncNoLoopError: ufunc 'minimum' did not contain a loop with signature matching types (dtype('<U47'), dtype('<U47')) -> None

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p35_speed.py", line 730, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p35_speed.py", line 579, in main
+    verdict = ("单路点火 ⇒ AND 语义已破" if a1["on"] else "单路静默 ⇒ AND 语义成立")
+                                            ~~^^^^^^
+KeyError: 'on'

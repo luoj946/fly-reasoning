@@ -1,0 +1,2895 @@
+{
+  "version": "v0.112.0",
+  "experiment": "P113_8d_concurrent_fault_bench",
+  "baseline": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "suite1_3lane_isolation": {
+    "Clean": {
+      "passed": 1,
+      "total": 1,
+      "runs": [
+        {
+          "seed": 11,
+          "ok": true,
+          "dt": 3.45,
+          "laneA": "W=54->Z=81->S0=113(late=60)",
+          "laneB": "F1=60->Fall=102(late=5)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+          "idle": 0,
+          "retries": [],
+          "faults": []
+        }
+      ]
+    },
+    "AMP004": {
+      "passed": 5,
+      "total": 5,
+      "runs": [
+        {
+          "seed": 11,
+          "ok": true,
+          "dt": 2.06,
+          "laneA": "W=47->Z=69->S0=98(late=60)",
+          "laneB": "F1=60->Fall=99(late=4)",
+          "laneC": "F1=92->Fall=130->SE2=131(A2_late=5)",
+          "idle": 0,
+          "retries": [
+            [
+              127,
+              "WD_LB_Fall"
+            ],
+            [
+              266,
+              "WD_LB_Fall"
+            ],
+            [
+              415,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 22,
+          "ok": true,
+          "dt": 1.81,
+          "laneA": "W=51->Z=77->S0=109(late=60)",
+          "laneB": "F1=56->Fall=92(late=4)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+          "idle": 0,
+          "retries": [
+            [
+              127,
+              "WD_LB_Fall"
+            ],
+            [
+              191,
+              "WD_LB_Fall"
+            ],
+            [
+              410,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 33,
+          "ok": true,
+          "dt": 1.84,
+          "laneA": "W=54->Z=81->S0=113(late=60)",
+          "laneB": "F1=60->Fall=99(late=4)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+          "idle": 0,
+          "retries": [
+            [
+              168,
+              "WD_LB_Fall"
+            ],
+            [
+              251,
+              "WD_LB_Fall"
+            ],
+            [
+              349,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 44,
+          "ok": true,
+          "dt": 1.82,
+          "laneA": "W=54->Z=81->S0=109(late=60)",
+          "laneB": "F1=60->Fall=99(late=4)",
+          "laneC": "F1=89->Fall=131->SE2=132(A2_late=4)",
+          "idle": 0,
+          "retries": [
+            [
+              267,
+              "WD_LB_Fall"
+            ],
+            [
+              315,
+              "WD_LB_Fall"
+            ],
+            [
+              365,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 55,
+          "ok": true,
+          "dt": 1.87,
+          "laneA": "W=54->Z=79->S0=111(late=60)",
+          "laneB": "F1=60->Fall=98(late=3)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+          "idle": 0,
+          "retries": [
+            [
+              133,
+              "WD_LB_Fall"
+            ],
+            [
+              180,
+              "WD_LB_Fall"
+            ],
+            [
+              247,
+              "WD_LB_Fall"
+            ],
+            [
+              362,
+              "WD_LB_Fall"
+            ],
+            [
+              411,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        }
+      ]
+    },
+    "AMP006": {
+      "passed": 5,
+      "total": 5,
+      "runs": [
+        {
+          "seed": 11,
+          "ok": true,
+          "dt": 1.84,
+          "laneA": "W=46->Z=68->S0=98(late=60)",
+          "laneB": "F1=60->Fall=97(late=4)",
+          "laneC": "F1=93->Fall=104->SE2=105(A2_late=5)",
+          "idle": 0,
+          "retries": [
+            [
+              132,
+              "WD_LB_Fall"
+            ],
+            [
+              228,
+              "WD_LB_Fall"
+            ],
+            [
+              278,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 22,
+          "ok": true,
+          "dt": 1.86,
+          "laneA": "W=51->Z=76->S0=108(late=60)",
+          "laneB": "F1=56->Fall=92(late=4)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+          "idle": 1,
+          "retries": [
+            [
+              127,
+              "WD_LB_Fall"
+            ],
+            [
+              191,
+              "WD_LB_Fall"
+            ],
+            [
+              409,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 33,
+          "ok": true,
+          "dt": 1.93,
+          "laneA": "W=54->Z=81->S0=113(late=60)",
+          "laneB": "F1=60->Fall=97(late=5)",
+          "laneC": "F1=89->Fall=127->SE2=128(A2_late=5)",
+          "idle": 0,
+          "retries": [
+            [
+              165,
+              "WD_LB_Fall"
+            ],
+            [
+              230,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 44,
+          "ok": true,
+          "dt": 1.84,
+          "laneA": "W=53->Z=81->S0=109(late=60)",
+          "laneB": "F1=60->Fall=97(late=4)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+          "idle": 0,
+          "retries": [
+            [
+              132,
+              "WD_LB_Fall"
+            ],
+            [
+              227,
+              "WD_LB_Fall"
+            ],
+            [
+              308,
+              "WD_LB_Fall"
+            ],
+            [
+              372,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        },
+        {
+          "seed": 55,
+          "ok": true,
+          "dt": 2.05,
+          "laneA": "W=54->Z=77->S0=108(late=60)",
+          "laneB": "F1=60->Fall=97(late=3)",
+          "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+          "idle": 0,
+          "retries": [
+            [
+              132,
+              "WD_LB_Fall"
+            ],
+            [
+              247,
+              "WD_LB_Fall"
+            ],
+            [
+              362,
+              "WD_LB_Fall"
+            ],
+            [
+              409,
+              "WD_LB_Fall"
+            ]
+          ],
+          "faults": []
+        }
+      ]
+    }
+  },
+  "suite2_fault_injection": {
+    "deterministic": {
+      "F1_LaneA_ChannelDrop": {
+        "Clean": {
+          "passed": 1,
+          "total": 1,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.88,
+              "laneA": "W=54->Z=125->S0=155(late=60)",
+              "laneB": "F1=60->Fall=102(late=5)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  101,
+                  "WD_LA_P91"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    58,
+                    69
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "AMP004": {
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.89,
+              "laneA": "W=47->Z=117->S0=142(late=60)",
+              "laneB": "F1=60->Fall=99(late=4)",
+              "laneC": "F1=92->Fall=130->SE2=131(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  94,
+                  "WD_LA_P91"
+                ],
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  266,
+                  "WD_LB_Fall"
+                ],
+                [
+                  415,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    51,
+                    62
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "ok": true,
+              "dt": 2.05,
+              "laneA": "W=51->Z=120->S0=149(late=60)",
+              "laneB": "F1=56->Fall=92(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+              "idle": 0,
+              "retries": [
+                [
+                  98,
+                  "WD_LA_P91"
+                ],
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  191,
+                  "WD_LB_Fall"
+                ],
+                [
+                  410,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    55,
+                    66
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "ok": true,
+              "dt": 1.94,
+              "laneA": "W=54->Z=125->S0=153(late=60)",
+              "laneB": "F1=60->Fall=99(late=4)",
+              "laneC": "F1=90->Fall=127->SE2=128(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  101,
+                  "WD_LA_P91"
+                ],
+                [
+                  168,
+                  "WD_LB_Fall"
+                ],
+                [
+                  251,
+                  "WD_LB_Fall"
+                ],
+                [
+                  349,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    58,
+                    69
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "AMP006": {
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.92,
+              "laneA": "W=46->Z=114->S0=140(late=60)",
+              "laneB": "F1=60->Fall=97(late=4)",
+              "laneC": "F1=93->Fall=104->SE2=105(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  93,
+                  "WD_LA_P91"
+                ],
+                [
+                  132,
+                  "WD_LB_Fall"
+                ],
+                [
+                  228,
+                  "WD_LB_Fall"
+                ],
+                [
+                  278,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    50,
+                    61
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "ok": true,
+              "dt": 1.85,
+              "laneA": "W=51->Z=120->S0=149(late=60)",
+              "laneB": "F1=56->Fall=92(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+              "idle": 1,
+              "retries": [
+                [
+                  98,
+                  "WD_LA_P91"
+                ],
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  191,
+                  "WD_LB_Fall"
+                ],
+                [
+                  409,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    55,
+                    66
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "ok": true,
+              "dt": 1.87,
+              "laneA": "W=54->Z=125->S0=152(late=60)",
+              "laneB": "F1=60->Fall=97(late=5)",
+              "laneC": "F1=89->Fall=127->SE2=128(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  101,
+                  "WD_LA_P91"
+                ],
+                [
+                  165,
+                  "WD_LB_Fall"
+                ],
+                [
+                  230,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    58,
+                    69
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "F2_DualLane_SlotErase": {
+        "Clean": {
+          "passed": 1,
+          "total": 1,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.93,
+              "laneA": "W=54->Z=81->S0=113(late=60)",
+              "laneB": "F1=60->Fall=102(late=5)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+              "idle": 0,
+              "retries": [
+                [
+                  154,
+                  "WD_LB_Fall"
+                ],
+                [
+                  167,
+                  "WD_LC_A2"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "AMP004": {
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.91,
+              "laneA": "W=47->Z=69->S0=98(late=60)",
+              "laneB": "F1=60->Fall=99(late=5)",
+              "laneC": "F1=92->Fall=130->SE2=131(A2_late=4)",
+              "idle": 0,
+              "retries": [
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  172,
+                  "WD_LB_Fall"
+                ],
+                [
+                  172,
+                  "WD_LC_A2"
+                ],
+                [
+                  230,
+                  "WD_LB_Fall"
+                ],
+                [
+                  278,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "ok": true,
+              "dt": 1.95,
+              "laneA": "W=51->Z=77->S0=109(late=60)",
+              "laneB": "F1=56->Fall=92(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  167,
+                  "WD_LC_A2"
+                ],
+                [
+                  172,
+                  "WD_LB_Fall"
+                ],
+                [
+                  316,
+                  "WD_LB_Fall"
+                ],
+                [
+                  416,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "ok": true,
+              "dt": 2.03,
+              "laneA": "W=54->Z=81->S0=113(late=60)",
+              "laneB": "F1=60->Fall=99(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  151,
+                  "WD_LB_Fall"
+                ],
+                [
+                  167,
+                  "WD_LC_A2"
+                ],
+                [
+                  354,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "AMP006": {
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 2.01,
+              "laneA": "W=46->Z=68->S0=98(late=60)",
+              "laneB": "F1=60->Fall=97(late=4)",
+              "laneC": "F1=93->Fall=104->SE2=105(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  132,
+                  "WD_LB_Fall"
+                ],
+                [
+                  161,
+                  "WD_LC_A2"
+                ],
+                [
+                  229,
+                  "WD_LB_Fall"
+                ],
+                [
+                  278,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "ok": true,
+              "dt": 1.93,
+              "laneA": "W=51->Z=76->S0=108(late=60)",
+              "laneB": "F1=56->Fall=92(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 1,
+              "retries": [
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  167,
+                  "WD_LC_A2"
+                ],
+                [
+                  172,
+                  "WD_LB_Fall"
+                ],
+                [
+                  315,
+                  "WD_LB_Fall"
+                ],
+                [
+                  412,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "ok": true,
+              "dt": 1.96,
+              "laneA": "W=54->Z=81->S0=113(late=60)",
+              "laneB": "F1=60->Fall=97(late=4)",
+              "laneC": "F1=89->Fall=127->SE2=128(A2_late=5)",
+              "idle": 0,
+              "retries": [
+                [
+                  148,
+                  "WD_LB_Fall"
+                ],
+                [
+                  170,
+                  "WD_LC_A2"
+                ],
+                [
+                  253,
+                  "WD_LB_Fall"
+                ],
+                [
+                  298,
+                  "WD_LB_Fall"
+                ],
+                [
+                  351,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    130,
+                    141
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    145,
+                    156
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "F3_TripleStorm_Spurious": {
+        "Clean": {
+          "passed": 1,
+          "total": 1,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.87,
+              "laneA": "W=54->Z=125->S0=155(late=60)",
+              "laneB": "F1=60->Fall=102(late=5)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 1,
+              "retries": [
+                [
+                  101,
+                  "WD_LA_P91"
+                ],
+                [
+                  154,
+                  "WD_LB_Fall"
+                ],
+                [
+                  175,
+                  "WD_LC_A2"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    58,
+                    69
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            }
+          ]
+        },
+        "AMP004": {
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.93,
+              "laneA": "W=47->Z=117->S0=142(late=60)",
+              "laneB": "F1=60->Fall=99(late=5)",
+              "laneC": "F1=92->Fall=130->SE2=131(A2_late=4)",
+              "idle": 1,
+              "retries": [
+                [
+                  94,
+                  "WD_LA_P91"
+                ],
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  172,
+                  "WD_LB_Fall"
+                ],
+                [
+                  172,
+                  "WD_LC_A2"
+                ],
+                [
+                  230,
+                  "WD_LB_Fall"
+                ],
+                [
+                  278,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    51,
+                    62
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            },
+            {
+              "seed": 22,
+              "ok": true,
+              "dt": 1.91,
+              "laneA": "W=51->Z=120->S0=149(late=60)",
+              "laneB": "F1=56->Fall=92(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 1,
+              "retries": [
+                [
+                  98,
+                  "WD_LA_P91"
+                ],
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  172,
+                  "WD_LB_Fall"
+                ],
+                [
+                  175,
+                  "WD_LC_A2"
+                ],
+                [
+                  315,
+                  "WD_LB_Fall"
+                ],
+                [
+                  414,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    55,
+                    66
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            },
+            {
+              "seed": 33,
+              "ok": true,
+              "dt": 1.89,
+              "laneA": "W=54->Z=125->S0=152(late=60)",
+              "laneB": "F1=60->Fall=99(late=5)",
+              "laneC": "F1=90->Fall=127->SE2=128(A2_late=5)",
+              "idle": 1,
+              "retries": [
+                [
+                  101,
+                  "WD_LA_P91"
+                ],
+                [
+                  168,
+                  "WD_LB_Fall"
+                ],
+                [
+                  170,
+                  "WD_LC_A2"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    58,
+                    69
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            }
+          ]
+        },
+        "AMP006": {
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "seed": 11,
+              "ok": true,
+              "dt": 1.91,
+              "laneA": "W=46->Z=114->S0=140(late=60)",
+              "laneB": "F1=60->Fall=97(late=4)",
+              "laneC": "F1=93->Fall=104->SE2=105(A2_late=5)",
+              "idle": 1,
+              "retries": [
+                [
+                  93,
+                  "WD_LA_P91"
+                ],
+                [
+                  132,
+                  "WD_LB_Fall"
+                ],
+                [
+                  177,
+                  "WD_LB_Fall"
+                ],
+                [
+                  178,
+                  "WD_LC_A2"
+                ],
+                [
+                  266,
+                  "WD_LB_Fall"
+                ],
+                [
+                  414,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    50,
+                    61
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            },
+            {
+              "seed": 22,
+              "ok": true,
+              "dt": 1.89,
+              "laneA": "W=51->Z=120->S0=149(late=60)",
+              "laneB": "F1=56->Fall=92(late=4)",
+              "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+              "idle": 2,
+              "retries": [
+                [
+                  98,
+                  "WD_LA_P91"
+                ],
+                [
+                  127,
+                  "WD_LB_Fall"
+                ],
+                [
+                  172,
+                  "WD_LB_Fall"
+                ],
+                [
+                  175,
+                  "WD_LC_A2"
+                ],
+                [
+                  314,
+                  "WD_LB_Fall"
+                ],
+                [
+                  412,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    55,
+                    66
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            },
+            {
+              "seed": 33,
+              "ok": true,
+              "dt": 1.89,
+              "laneA": "W=54->Z=125->S0=152(late=60)",
+              "laneB": "F1=60->Fall=97(late=4)",
+              "laneC": "F1=89->Fall=127->SE2=128(A2_late=5)",
+              "idle": 1,
+              "retries": [
+                [
+                  101,
+                  "WD_LA_P91"
+                ],
+                [
+                  165,
+                  "WD_LB_Fall"
+                ],
+                [
+                  170,
+                  "WD_LC_A2"
+                ],
+                [
+                  253,
+                  "WD_LB_Fall"
+                ],
+                [
+                  298,
+                  "WD_LB_Fall"
+                ],
+                [
+                  351,
+                  "WD_LB_Fall"
+                ]
+              ],
+              "faults": [
+                {
+                  "name": "DROP_LA_P91",
+                  "kind": "channel_drop",
+                  "hits": 12,
+                  "t": [
+                    58,
+                    69
+                  ]
+                },
+                {
+                  "name": "ERASE_LB_SA",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    140,
+                    151
+                  ]
+                },
+                {
+                  "name": "ERASE_LC_SY",
+                  "kind": "slot_reset",
+                  "hits": 12,
+                  "t": [
+                    155,
+                    166
+                  ]
+                },
+                {
+                  "name": "SPUR_P99_REV",
+                  "kind": "spurious_pulse",
+                  "hits": 1,
+                  "t": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "P99_LTM": 0
+            }
+          ]
+        }
+      }
+    },
+    "randomized": {
+      "Clean": {
+        "passed": 5,
+        "total": 5,
+        "runs": [
+          {
+            "fault_seed": 101,
+            "brain_seed": 11,
+            "ok": true,
+            "dt": 1.87,
+            "laneA": "W=54->Z=125->S0=155(late=60)",
+            "laneB": "F1=60->Fall=102(late=5)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 1,
+            "retries": [
+              [
+                101,
+                "WD_LA_P91"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "DROP_LA_P91@t52",
+                "kind": "channel_drop",
+                "hits": 12,
+                "t": [
+                  58,
+                  69
+                ]
+              },
+              {
+                "name": "SPUR_P99_REV@t155",
+                "kind": "spurious_pulse",
+                "hits": 1,
+                "t": [
+                  155,
+                  155
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 202,
+            "brain_seed": 22,
+            "ok": true,
+            "dt": 1.91,
+            "laneA": "W=54->Z=81->S0=113(late=60)",
+            "laneB": "F1=60->Fall=102(late=5)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 0,
+            "retries": [
+              [
+                188,
+                "WD_LB_Fall"
+              ],
+              [
+                217,
+                "WD_LA_P90"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LA_S0@t190",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  190,
+                  201
+                ]
+              },
+              {
+                "name": "ERASE_LB_SA@t161",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  161,
+                  172
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 303,
+            "brain_seed": 33,
+            "ok": true,
+            "dt": 1.87,
+            "laneA": "W=54->Z=81->S0=113(late=60)",
+            "laneB": "F1=60->Fall=102(late=5)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 1,
+            "retries": [
+              [
+                214,
+                "WD_LA_P90"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LA_S0@t186",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  186,
+                  197
+                ]
+              },
+              {
+                "name": "SPUR_P99_REV@t101",
+                "kind": "spurious_pulse",
+                "hits": 1,
+                "t": [
+                  101,
+                  101
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 404,
+            "brain_seed": 44,
+            "ok": true,
+            "dt": 1.94,
+            "laneA": "W=54->Z=125->S0=155(late=60)",
+            "laneB": "F1=60->Fall=102(late=5)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 0,
+            "retries": [
+              [
+                101,
+                "WD_LA_P91"
+              ],
+              [
+                239,
+                "WD_LA_P90"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "DROP_LA_P91@t46",
+                "kind": "channel_drop",
+                "hits": 12,
+                "t": [
+                  58,
+                  69
+                ]
+              },
+              {
+                "name": "ERASE_LA_S0@t211",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  211,
+                  222
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 505,
+            "brain_seed": 55,
+            "ok": true,
+            "dt": 1.89,
+            "laneA": "W=54->Z=81->S0=113(late=60)",
+            "laneB": "F1=60->Fall=102(late=5)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 0,
+            "retries": [
+              [
+                171,
+                "WD_LB_Fall"
+              ],
+              [
+                175,
+                "WD_LC_A2"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LB_SA@t150",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  150,
+                  161
+                ]
+              },
+              {
+                "name": "ERASE_LC_SY@t147",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  147,
+                  158
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          }
+        ]
+      },
+      "AMP004": {
+        "passed": 5,
+        "total": 5,
+        "runs": [
+          {
+            "fault_seed": 101,
+            "brain_seed": 11,
+            "ok": true,
+            "dt": 1.89,
+            "laneA": "W=47->Z=117->S0=142(late=60)",
+            "laneB": "F1=60->Fall=99(late=4)",
+            "laneC": "F1=92->Fall=130->SE2=131(A2_late=5)",
+            "idle": 1,
+            "retries": [
+              [
+                94,
+                "WD_LA_P91"
+              ],
+              [
+                127,
+                "WD_LB_Fall"
+              ],
+              [
+                266,
+                "WD_LB_Fall"
+              ],
+              [
+                415,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "DROP_LA_P91@t52",
+                "kind": "channel_drop",
+                "hits": 11,
+                "t": [
+                  52,
+                  62
+                ]
+              },
+              {
+                "name": "SPUR_P99_REV@t155",
+                "kind": "spurious_pulse",
+                "hits": 1,
+                "t": [
+                  155,
+                  155
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 202,
+            "brain_seed": 22,
+            "ok": true,
+            "dt": 1.88,
+            "laneA": "W=51->Z=77->S0=109(late=60)",
+            "laneB": "F1=56->Fall=92(late=4)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+            "idle": 0,
+            "retries": [
+              [
+                127,
+                "WD_LB_Fall"
+              ],
+              [
+                191,
+                "WD_LB_Fall"
+              ],
+              [
+                218,
+                "WD_LA_P90"
+              ],
+              [
+                317,
+                "WD_LB_Fall"
+              ],
+              [
+                417,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LA_S0@t190",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  190,
+                  201
+                ]
+              },
+              {
+                "name": "ERASE_LB_SA@t161",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  161,
+                  172
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 303,
+            "brain_seed": 33,
+            "ok": true,
+            "dt": 1.94,
+            "laneA": "W=54->Z=81->S0=113(late=60)",
+            "laneB": "F1=60->Fall=99(late=4)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+            "idle": 1,
+            "retries": [
+              [
+                168,
+                "WD_LB_Fall"
+              ],
+              [
+                213,
+                "WD_LA_P90"
+              ],
+              [
+                251,
+                "WD_LB_Fall"
+              ],
+              [
+                349,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LA_S0@t186",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  186,
+                  197
+                ]
+              },
+              {
+                "name": "SPUR_P99_REV@t101",
+                "kind": "spurious_pulse",
+                "hits": 1,
+                "t": [
+                  101,
+                  101
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 404,
+            "brain_seed": 44,
+            "ok": true,
+            "dt": 1.93,
+            "laneA": "W=54->Z=123->S0=153(late=60)",
+            "laneB": "F1=60->Fall=99(late=4)",
+            "laneC": "F1=89->Fall=131->SE2=132(A2_late=4)",
+            "idle": 0,
+            "retries": [
+              [
+                101,
+                "WD_LA_P91"
+              ],
+              [
+                239,
+                "WD_LA_P90"
+              ],
+              [
+                267,
+                "WD_LB_Fall"
+              ],
+              [
+                315,
+                "WD_LB_Fall"
+              ],
+              [
+                365,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "DROP_LA_P91@t46",
+                "kind": "channel_drop",
+                "hits": 12,
+                "t": [
+                  58,
+                  69
+                ]
+              },
+              {
+                "name": "ERASE_LA_S0@t211",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  211,
+                  222
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 505,
+            "brain_seed": 55,
+            "ok": true,
+            "dt": 1.91,
+            "laneA": "W=54->Z=79->S0=111(late=60)",
+            "laneB": "F1=60->Fall=98(late=4)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=6)",
+            "idle": 0,
+            "retries": [
+              [
+                133,
+                "WD_LB_Fall"
+              ],
+              [
+                175,
+                "WD_LC_A2"
+              ],
+              [
+                178,
+                "WD_LB_Fall"
+              ],
+              [
+                252,
+                "WD_LB_Fall"
+              ],
+              [
+                387,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LB_SA@t150",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  150,
+                  161
+                ]
+              },
+              {
+                "name": "ERASE_LC_SY@t147",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  147,
+                  158
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          }
+        ]
+      },
+      "AMP006": {
+        "passed": 5,
+        "total": 5,
+        "runs": [
+          {
+            "fault_seed": 101,
+            "brain_seed": 11,
+            "ok": true,
+            "dt": 1.93,
+            "laneA": "W=46->Z=114->S0=140(late=60)",
+            "laneB": "F1=60->Fall=97(late=4)",
+            "laneC": "F1=93->Fall=104->SE2=105(A2_late=5)",
+            "idle": 1,
+            "retries": [
+              [
+                93,
+                "WD_LA_P91"
+              ],
+              [
+                132,
+                "WD_LB_Fall"
+              ],
+              [
+                228,
+                "WD_LB_Fall"
+              ],
+              [
+                278,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "DROP_LA_P91@t52",
+                "kind": "channel_drop",
+                "hits": 10,
+                "t": [
+                  52,
+                  61
+                ]
+              },
+              {
+                "name": "SPUR_P99_REV@t155",
+                "kind": "spurious_pulse",
+                "hits": 1,
+                "t": [
+                  155,
+                  155
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 202,
+            "brain_seed": 22,
+            "ok": true,
+            "dt": 1.92,
+            "laneA": "W=51->Z=76->S0=108(late=60)",
+            "laneB": "F1=56->Fall=92(late=4)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=4)",
+            "idle": 1,
+            "retries": [
+              [
+                127,
+                "WD_LB_Fall"
+              ],
+              [
+                191,
+                "WD_LB_Fall"
+              ],
+              [
+                218,
+                "WD_LA_P90"
+              ],
+              [
+                317,
+                "WD_LB_Fall"
+              ],
+              [
+                416,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LA_S0@t190",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  190,
+                  201
+                ]
+              },
+              {
+                "name": "ERASE_LB_SA@t161",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  161,
+                  172
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 303,
+            "brain_seed": 33,
+            "ok": true,
+            "dt": 1.93,
+            "laneA": "W=54->Z=81->S0=113(late=60)",
+            "laneB": "F1=60->Fall=97(late=5)",
+            "laneC": "F1=89->Fall=127->SE2=128(A2_late=5)",
+            "idle": 2,
+            "retries": [
+              [
+                165,
+                "WD_LB_Fall"
+              ],
+              [
+                213,
+                "WD_LA_P90"
+              ],
+              [
+                230,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LA_S0@t186",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  186,
+                  197
+                ]
+              },
+              {
+                "name": "SPUR_P99_REV@t101",
+                "kind": "spurious_pulse",
+                "hits": 1,
+                "t": [
+                  101,
+                  101
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 404,
+            "brain_seed": 44,
+            "ok": true,
+            "dt": 1.84,
+            "laneA": "W=53->Z=123->S0=153(late=60)",
+            "laneB": "F1=60->Fall=97(late=4)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 1,
+            "retries": [
+              [
+                100,
+                "WD_LA_P91"
+              ],
+              [
+                132,
+                "WD_LB_Fall"
+              ],
+              [
+                227,
+                "WD_LB_Fall"
+              ],
+              [
+                239,
+                "WD_LA_P90"
+              ],
+              [
+                308,
+                "WD_LB_Fall"
+              ],
+              [
+                372,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "DROP_LA_P91@t46",
+                "kind": "channel_drop",
+                "hits": 12,
+                "t": [
+                  57,
+                  68
+                ]
+              },
+              {
+                "name": "ERASE_LA_S0@t211",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  211,
+                  222
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          },
+          {
+            "fault_seed": 505,
+            "brain_seed": 55,
+            "ok": true,
+            "dt": 1.86,
+            "laneA": "W=54->Z=77->S0=108(late=60)",
+            "laneB": "F1=60->Fall=97(late=3)",
+            "laneC": "F1=90->Fall=132->SE2=133(A2_late=5)",
+            "idle": 1,
+            "retries": [
+              [
+                132,
+                "WD_LB_Fall"
+              ],
+              [
+                175,
+                "WD_LC_A2"
+              ],
+              [
+                177,
+                "WD_LB_Fall"
+              ],
+              [
+                252,
+                "WD_LB_Fall"
+              ],
+              [
+                369,
+                "WD_LB_Fall"
+              ],
+              [
+                416,
+                "WD_LB_Fall"
+              ]
+            ],
+            "faults": [
+              {
+                "name": "ERASE_LB_SA@t150",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  150,
+                  161
+                ]
+              },
+              {
+                "name": "ERASE_LC_SY@t147",
+                "kind": "slot_reset",
+                "hits": 12,
+                "t": [
+                  147,
+                  158
+                ]
+              }
+            ],
+            "P99_LTM": 0
+          }
+        ]
+      }
+    }
+  },
+  "suite3_mutex_fault": {
+    "Clean": {
+      "passed": 1,
+      "total": 1,
+      "runs": [
+        {
+          "seed": 11,
+          "ok": true,
+          "dt": 1.57,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 294,
+          "fault_hit": true,
+          "retries": [
+            [
+              99,
+              "WD_HIGH_P90"
+            ]
+          ]
+        }
+      ]
+    },
+    "AMP004": {
+      "passed": 3,
+      "total": 3,
+      "runs": [
+        {
+          "seed": 11,
+          "ok": true,
+          "dt": 1.59,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 158,
+          "fault_hit": true,
+          "retries": [
+            [
+              94,
+              "WD_HIGH_P90"
+            ]
+          ]
+        },
+        {
+          "seed": 22,
+          "ok": true,
+          "dt": 1.57,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 236,
+          "fault_hit": true,
+          "retries": [
+            [
+              98,
+              "WD_HIGH_P90"
+            ]
+          ]
+        },
+        {
+          "seed": 33,
+          "ok": true,
+          "dt": 1.91,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 230,
+          "fault_hit": true,
+          "retries": [
+            [
+              99,
+              "WD_HIGH_P90"
+            ]
+          ]
+        }
+      ]
+    },
+    "AMP006": {
+      "passed": 3,
+      "total": 3,
+      "runs": [
+        {
+          "seed": 11,
+          "ok": true,
+          "dt": 2.02,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 168,
+          "fault_hit": true,
+          "retries": [
+            [
+              93,
+              "WD_HIGH_P90"
+            ]
+          ]
+        },
+        {
+          "seed": 22,
+          "ok": true,
+          "dt": 1.98,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 205,
+          "fault_hit": true,
+          "retries": [
+            [
+              98,
+              "WD_HIGH_P90"
+            ]
+          ]
+        },
+        {
+          "seed": 33,
+          "ok": true,
+          "dt": 1.97,
+          "S0_late": 60,
+          "Z91": 0,
+          "blocked_mutex": 235,
+          "fault_hit": true,
+          "retries": [
+            [
+              99,
+              "WD_HIGH_P90"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "suite4_throughput_sweep": {
+    "Clean": [
+      {
+        "period": 100,
+        "steps": 575,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 19.42,
+        "lat_p50": 24,
+        "lat_max": 24,
+        "lats_p91": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "lats_p92": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 2.93
+      },
+      {
+        "period": 60,
+        "steps": 375,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 31.75,
+        "lat_p50": 24,
+        "lat_max": 24,
+        "lats_p91": [
+          24,
+          23,
+          23,
+          23,
+          23
+        ],
+        "lats_p92": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 1.91
+      },
+      {
+        "period": 40,
+        "steps": 275,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 46.51,
+        "lat_p50": 23,
+        "lat_max": 24,
+        "lats_p91": [
+          24,
+          22,
+          21,
+          23,
+          22
+        ],
+        "lats_p92": [
+          24,
+          21,
+          23,
+          21,
+          23
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 1.4
+      },
+      {
+        "period": 30,
+        "steps": 260,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 60.61,
+        "lat_p50": 20,
+        "lat_max": 24,
+        "lats_p91": [
+          24,
+          18,
+          23,
+          19,
+          24
+        ],
+        "lats_p92": [
+          24,
+          20,
+          20,
+          20,
+          20
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 1.31
+      },
+      {
+        "period": 24,
+        "steps": 260,
+        "done_p91": 0,
+        "done_p92": 4,
+        "done_total": 4,
+        "target_total": 10,
+        "completion_rate": 0.4,
+        "throughput_waves_per_1k": 29.63,
+        "lat_p50": 20,
+        "lat_max": 21,
+        "lats_p91": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lats_p92": [
+          null,
+          19,
+          21,
+          19,
+          20
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 3,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 1.31
+      },
+      {
+        "period": 20,
+        "steps": 260,
+        "done_p91": 0,
+        "done_p92": 1,
+        "done_total": 1,
+        "target_total": 10,
+        "completion_rate": 0.1,
+        "throughput_waves_per_1k": 8.7,
+        "lat_p50": 5,
+        "lat_max": 5,
+        "lats_p91": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lats_p92": [
+          null,
+          null,
+          null,
+          5,
+          null
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 3,
+          "WAVE_RESET_P92": 3
+        },
+        "idle": 0,
+        "dt": 1.32
+      }
+    ],
+    "AMP004": [
+      {
+        "period": 100,
+        "steps": 575,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 19.42,
+        "lat_p50": 23,
+        "lat_max": 24,
+        "lats_p91": [
+          22,
+          24,
+          24,
+          20,
+          23
+        ],
+        "lats_p92": [
+          22,
+          24,
+          22,
+          22,
+          23
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 2.77
+      },
+      {
+        "period": 60,
+        "steps": 375,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 31.75,
+        "lat_p50": 22,
+        "lat_max": 25,
+        "lats_p91": [
+          22,
+          23,
+          22,
+          22,
+          19
+        ],
+        "lats_p92": [
+          22,
+          20,
+          25,
+          24,
+          24
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 2.98
+      },
+      {
+        "period": 40,
+        "steps": 275,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 46.51,
+        "lat_p50": 21,
+        "lat_max": 23,
+        "lats_p91": [
+          22,
+          20,
+          19,
+          21,
+          21
+        ],
+        "lats_p92": [
+          22,
+          22,
+          21,
+          23,
+          20
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 0,
+        "dt": 1.5
+      },
+      {
+        "period": 30,
+        "steps": 260,
+        "done_p91": 5,
+        "done_p92": 3,
+        "done_total": 8,
+        "target_total": 10,
+        "completion_rate": 0.8,
+        "throughput_waves_per_1k": 48.48,
+        "lat_p50": 22,
+        "lat_max": 22,
+        "lats_p91": [
+          22,
+          18,
+          22,
+          22,
+          21
+        ],
+        "lats_p92": [
+          22,
+          17,
+          null,
+          null,
+          22
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 4
+        },
+        "idle": 0,
+        "dt": 1.36
+      },
+      {
+        "period": 24,
+        "steps": 260,
+        "done_p91": 3,
+        "done_p92": 4,
+        "done_total": 7,
+        "target_total": 10,
+        "completion_rate": 0.7,
+        "throughput_waves_per_1k": 51.85,
+        "lat_p50": 22,
+        "lat_max": 23,
+        "lats_p91": [
+          22,
+          null,
+          22,
+          null,
+          20
+        ],
+        "lats_p92": [
+          22,
+          21,
+          null,
+          5,
+          23
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 3,
+          "WAVE_RESET_P92": 4
+        },
+        "idle": 0,
+        "dt": 1.29
+      },
+      {
+        "period": 20,
+        "steps": 260,
+        "done_p91": 0,
+        "done_p92": 0,
+        "done_total": 0,
+        "target_total": 10,
+        "completion_rate": 0.0,
+        "throughput_waves_per_1k": 0.0,
+        "lat_p50": null,
+        "lat_max": null,
+        "lats_p91": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lats_p92": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 3,
+          "WAVE_RESET_P92": 2
+        },
+        "idle": 0,
+        "dt": 1.24
+      }
+    ],
+    "AMP006": [
+      {
+        "period": 100,
+        "steps": 575,
+        "done_p91": 4,
+        "done_p92": 5,
+        "done_total": 9,
+        "target_total": 10,
+        "completion_rate": 0.9,
+        "throughput_waves_per_1k": 17.48,
+        "lat_p50": 20,
+        "lat_max": 24,
+        "lats_p91": [
+          22,
+          null,
+          24,
+          20,
+          22
+        ],
+        "lats_p92": [
+          19,
+          20,
+          20,
+          20,
+          23
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 522,
+        "dt": 2.66
+      },
+      {
+        "period": 60,
+        "steps": 375,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 31.75,
+        "lat_p50": 22,
+        "lat_max": 25,
+        "lats_p91": [
+          22,
+          19,
+          22,
+          22,
+          17
+        ],
+        "lats_p92": [
+          19,
+          19,
+          25,
+          24,
+          24
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 839,
+        "dt": 1.73
+      },
+      {
+        "period": 40,
+        "steps": 275,
+        "done_p91": 5,
+        "done_p92": 5,
+        "done_total": 10,
+        "target_total": 10,
+        "completion_rate": 1.0,
+        "throughput_waves_per_1k": 46.51,
+        "lat_p50": 21,
+        "lat_max": 24,
+        "lats_p91": [
+          22,
+          18,
+          20,
+          21,
+          21
+        ],
+        "lats_p92": [
+          19,
+          22,
+          21,
+          24,
+          18
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 540,
+        "dt": 1.24
+      },
+      {
+        "period": 30,
+        "steps": 260,
+        "done_p91": 5,
+        "done_p92": 3,
+        "done_total": 8,
+        "target_total": 10,
+        "completion_rate": 0.8,
+        "throughput_waves_per_1k": 48.48,
+        "lat_p50": 21,
+        "lat_max": 22,
+        "lats_p91": [
+          22,
+          18,
+          22,
+          21,
+          21
+        ],
+        "lats_p92": [
+          19,
+          16,
+          null,
+          null,
+          22
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 5,
+          "WAVE_RESET_P92": 4
+        },
+        "idle": 357,
+        "dt": 1.25
+      },
+      {
+        "period": 24,
+        "steps": 260,
+        "done_p91": 3,
+        "done_p92": 5,
+        "done_total": 8,
+        "target_total": 10,
+        "completion_rate": 0.8,
+        "throughput_waves_per_1k": 59.26,
+        "lat_p50": 20,
+        "lat_max": 23,
+        "lats_p91": [
+          22,
+          null,
+          16,
+          20,
+          null
+        ],
+        "lats_p92": [
+          19,
+          18,
+          18,
+          22,
+          23
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 3,
+          "WAVE_RESET_P92": 5
+        },
+        "idle": 345,
+        "dt": 1.36
+      },
+      {
+        "period": 20,
+        "steps": 260,
+        "done_p91": 0,
+        "done_p92": 1,
+        "done_total": 1,
+        "target_total": 10,
+        "completion_rate": 0.1,
+        "throughput_waves_per_1k": 8.7,
+        "lat_p50": 19,
+        "lat_max": 19,
+        "lats_p91": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lats_p92": [
+          19,
+          null,
+          null,
+          null,
+          null
+        ],
+        "resets_fired": {
+          "WAVE_RESET_P91": 3,
+          "WAVE_RESET_P92": 3
+        },
+        "idle": 495,
+        "dt": 1.29
+      }
+    ]
+  },
+  "baseline_final": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "totals": {
+    "assertion_passed": 54,
+    "assertion_total": 54,
+    "throughput_sweep_runs": 18,
+    "elapsed_s": 140.56,
+    "baseline_ok": true
+  }
+}

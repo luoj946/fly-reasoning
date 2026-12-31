@@ -1,0 +1,1033 @@
+{
+  "version": "v0.114.0",
+  "node": "8f/P115",
+  "baseline": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "suites": {
+    "suite1_dsl_static": {
+      "passed": 14,
+      "total": 14,
+      "total_json_lines": 2685,
+      "total_dsl_lines": 427,
+      "avg_compression_pct": 84.1,
+      "files": [
+        {
+          "file": "all9_workflow.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 360,
+          "dsl_lines": 60,
+          "compression_pct": 83.3,
+          "diff": ""
+        },
+        {
+          "file": "and_gate_neg.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 75,
+          "dsl_lines": 13,
+          "compression_pct": 82.7,
+          "diff": ""
+        },
+        {
+          "file": "and_gate_pos.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 84,
+          "dsl_lines": 14,
+          "compression_pct": 83.3,
+          "diff": ""
+        },
+        {
+          "file": "blank_baseline.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 15,
+          "dsl_lines": 4,
+          "compression_pct": 73.3,
+          "diff": ""
+        },
+        {
+          "file": "closed_loop_diag_agent.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 296,
+          "dsl_lines": 43,
+          "compression_pct": 85.5,
+          "diff": ""
+        },
+        {
+          "file": "concurrent_3lane.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 310,
+          "dsl_lines": 54,
+          "compression_pct": 82.6,
+          "diff": ""
+        },
+        {
+          "file": "dual_fault_ltm_agent.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 688,
+          "dsl_lines": 87,
+          "compression_pct": 87.4,
+          "diff": ""
+        },
+        {
+          "file": "priority_arbit.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 98,
+          "dsl_lines": 18,
+          "compression_pct": 81.6,
+          "diff": ""
+        },
+        {
+          "file": "prog1_soft_wire.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 135,
+          "dsl_lines": 24,
+          "compression_pct": 82.2,
+          "diff": ""
+        },
+        {
+          "file": "prog2a_diag_fix_sa.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 143,
+          "dsl_lines": 26,
+          "compression_pct": 81.8,
+          "diff": ""
+        },
+        {
+          "file": "prog2b_diag_fix_sb.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 143,
+          "dsl_lines": 26,
+          "compression_pct": 81.8,
+          "diff": ""
+        },
+        {
+          "file": "prog3_self_heal_chain.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 197,
+          "dsl_lines": 32,
+          "compression_pct": 83.8,
+          "diff": ""
+        },
+        {
+          "file": "prog4a_policy_conservative.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 70,
+          "dsl_lines": 13,
+          "compression_pct": 81.4,
+          "diff": ""
+        },
+        {
+          "file": "prog4b_policy_aggressive.json",
+          "ok": true,
+          "static_ok": true,
+          "roundtrip_ok": true,
+          "json_lines": 71,
+          "dsl_lines": 13,
+          "compression_pct": 81.7,
+          "diff": ""
+        }
+      ]
+    },
+    "suite2a_dual_faults": {
+      "passed": 21,
+      "total": 21,
+      "runs": [
+        {
+          "case": "DUAL_AB",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 155,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 5.22
+        },
+        {
+          "case": "DUAL_AB",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 148,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.139
+        },
+        {
+          "case": "DUAL_AB",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 155,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.184
+        },
+        {
+          "case": "DUAL_AB",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 145,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.162
+        },
+        {
+          "case": "DUAL_AB",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 145,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.139
+        },
+        {
+          "case": "DUAL_AB",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 155,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.083
+        },
+        {
+          "case": "DUAL_AB",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 141,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.19
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 166,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.131
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 192,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.126
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 181,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.149
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 141,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.187
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 191,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.179
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 181,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.165
+        },
+        {
+          "case": "DUAL_AC",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 138,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.148
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 166,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.132
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 192,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.159
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 175,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.173
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 158,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.146
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 191,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.187
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 155,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.172
+        },
+        {
+          "case": "DUAL_BC",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 143,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 2.174
+        }
+      ]
+    },
+    "suite2b_dual_stubborn": {
+      "passed": 7,
+      "total": 7,
+      "runs": [
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 228,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 143,
+          "idle": 0,
+          "dt": 2.167
+        },
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 221,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 147,
+          "idle": 0,
+          "dt": 2.178
+        },
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 221,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 144,
+          "idle": 0,
+          "dt": 2.133
+        },
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 219,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 151,
+          "idle": 0,
+          "dt": 2.119
+        },
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 220,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 147,
+          "idle": 0,
+          "dt": 2.154
+        },
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 216,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 144,
+          "idle": 0,
+          "dt": 2.121
+        },
+        {
+          "case": "DUAL_AB_STUB_B",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 217,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_REPAIR_C",
+            "ACT_COMMIT"
+          ],
+          "ltm_spikes": 151,
+          "idle": 0,
+          "dt": 2.135
+        }
+      ]
+    },
+    "suite2c_ltm_fastpath": {
+      "passed": 7,
+      "total": 7,
+      "runs": [
+        {
+          "noise": "Clean",
+          "ok": true,
+          "dur1": 200,
+          "dur2": 102,
+          "speedup_pct": 49.0,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 129,
+          "ltm_cnt": 351,
+          "idle": 0,
+          "dt": 3.565
+        },
+        {
+          "noise": "AMP004_S11",
+          "ok": true,
+          "dur1": 186,
+          "dur2": 103,
+          "speedup_pct": 44.6,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 122,
+          "ltm_cnt": 358,
+          "idle": 0,
+          "dt": 3.533
+        },
+        {
+          "noise": "AMP004_S22",
+          "ok": true,
+          "dur1": 195,
+          "dur2": 98,
+          "speedup_pct": 49.7,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 129,
+          "ltm_cnt": 351,
+          "idle": 0,
+          "dt": 3.544
+        },
+        {
+          "noise": "AMP004_S33",
+          "ok": true,
+          "dur1": 194,
+          "dur2": 101,
+          "speedup_pct": 47.9,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 95,
+          "ltm_cnt": 385,
+          "idle": 0,
+          "dt": 3.47
+        },
+        {
+          "noise": "AMP006_S11",
+          "ok": true,
+          "dur1": 177,
+          "dur2": 96,
+          "speedup_pct": 45.8,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 122,
+          "ltm_cnt": 358,
+          "idle": 0,
+          "dt": 3.518
+        },
+        {
+          "noise": "AMP006_S22",
+          "ok": true,
+          "dur1": 195,
+          "dur2": 75,
+          "speedup_pct": 61.5,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 129,
+          "ltm_cnt": 351,
+          "idle": 0,
+          "dt": 3.498
+        },
+        {
+          "noise": "AMP006_S33",
+          "ok": true,
+          "dur1": 194,
+          "dur2": 101,
+          "speedup_pct": 47.9,
+          "acts1": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "acts2": [
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "ltm_first": 95,
+          "ltm_cnt": 385,
+          "idle": 0,
+          "dt": 3.44
+        }
+      ]
+    },
+    "suite3a_phys6_direct_escalate": {
+      "passed": 14,
+      "total": 14,
+      "topo": {
+        "dst_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-p95",
+        "nnz_before": 25583459,
+        "nnz_after": 25583461,
+        "delta_nnz": 2,
+        "md5": "49900f65c592fb1ca3c9f5521354089c",
+        "added_edges": [
+          {
+            "pre": "P95.W(62807)",
+            "post": "P91.SetA(56735)",
+            "prev_w": 0.0,
+            "new_w": 2.2
+          },
+          {
+            "pre": "P95.W(62807)",
+            "post": "P91.SetB(71159)",
+            "prev_w": 0.0,
+            "new_w": 2.2
+          }
+        ]
+      },
+      "runs": [
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 186,
+          "p95w_first": 98,
+          "p91z_first": 111,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 4.87
+        },
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 173,
+          "p95w_first": 91,
+          "p91z_first": 104,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.668
+        },
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 182,
+          "p95w_first": 98,
+          "p91z_first": 110,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.645
+        },
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 195,
+          "p95w_first": 93,
+          "p91z_first": 106,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.664
+        },
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 171,
+          "p95w_first": 91,
+          "p91z_first": 104,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 1,
+          "dt": 1.673
+        },
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 182,
+          "p95w_first": 98,
+          "p91z_first": 110,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.635
+        },
+        {
+          "case": "PHYS6_STUB_A",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 193,
+          "p95w_first": 92,
+          "p91z_first": 105,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.67
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "Clean",
+          "ok": true,
+          "t_solved": 186,
+          "p95w_first": 98,
+          "p91z_first": 111,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.673
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "AMP004_S11",
+          "ok": true,
+          "t_solved": 173,
+          "p95w_first": 94,
+          "p91z_first": 107,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.704
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "AMP004_S22",
+          "ok": true,
+          "t_solved": 182,
+          "p95w_first": 98,
+          "p91z_first": 110,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.719
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "AMP004_S33",
+          "ok": true,
+          "t_solved": 201,
+          "p95w_first": 98,
+          "p91z_first": 111,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.71
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "AMP006_S11",
+          "ok": true,
+          "t_solved": 171,
+          "p95w_first": 92,
+          "p91z_first": 105,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.721
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "AMP006_S22",
+          "ok": true,
+          "t_solved": 182,
+          "p95w_first": 98,
+          "p91z_first": 110,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.7
+        },
+        {
+          "case": "PHYS6_STUB_B",
+          "noise": "AMP006_S33",
+          "ok": true,
+          "t_solved": 193,
+          "p95w_first": 98,
+          "p91z_first": 111,
+          "actions": [
+            "ACT_REPAIR_B",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_HARD_RESET",
+            "ACT_COMMIT"
+          ],
+          "idle": 0,
+          "dt": 1.701
+        }
+      ]
+    },
+    "suite3b_phys6_regression": {
+      "passed": 5,
+      "total": 5,
+      "runs": [
+        {
+          "case": "PHYS6_HEALTHY_Clean",
+          "ok": true,
+          "t_solved": 70,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "idle": 0
+        },
+        {
+          "case": "PHYS6_HEALTHY_AMP004",
+          "ok": true,
+          "t_solved": 79,
+          "actions": [
+            "ACT_COMMIT"
+          ],
+          "idle": 0
+        },
+        {
+          "case": "PHYS6_FAULT_A_Clean",
+          "ok": true,
+          "t_solved": 127,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0
+        },
+        {
+          "case": "PHYS6_FAULT_A_AMP004",
+          "ok": true,
+          "t_solved": 149,
+          "actions": [
+            "ACT_REPAIR_A",
+            "ACT_REPAIR_A",
+            "ACT_COMMIT"
+          ],
+          "idle": 0
+        },
+        {
+          "case": "PHYS6_PROG3_Clean",
+          "ok": true,
+          "p99_ltm_cnt": 215
+        }
+      ]
+    }
+  },
+  "summary": {
+    "static_passed": 14,
+    "static_total": 14,
+    "sim_passed": 54,
+    "sim_total": 54,
+    "all_pass": true,
+    "elapsed_s": 174.84
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "fly-reasoning.workflow/v1",
+  "name": "BLANK_BASELINE",
+  "version": "1.0",
+  "description": "无外部刺激全脑静息基线校验",
+  "steps": 440,
+  "idle_modules": [],
+  "watch_symbols": [],
+  "metadata": {
+    "category": "baseline"
+  },
+  "stimuli": [],
+  "rules": [],
+  "watchdogs": []
+}

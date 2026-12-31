@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p63_argnoise.py", line 965, in <module>
+    ok = main()
+         ^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p63_argnoise.py", line 792, in main
+    + " ".join(f"{f'A{a}'}={s['v_end'][f'A{a}']:.4f}" for a in s["on_blocks"]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\luojie\projects\fly-reasoning\src\build\p63_argnoise.py", line 792, in <genexpr>
+    + " ".join(f"{f'A{a}'}={s['v_end'][f'A{a}']:.4f}" for a in s["on_blocks"]))
+                            ~~~~~~~~~~^^^^^^^^^
+KeyError: 'AX'

@@ -1,0 +1,50 @@
+{
+  "schema": "fly-reasoning.workflow/v1",
+  "name": "PRIORITY_ARBIT",
+  "version": "1.0",
+  "description": "同拍高/低优先级冲突仲裁：高优先级胜出，低优先级被互斥拦截",
+  "steps": 200,
+  "idle_modules": [],
+  "watch_symbols": [],
+  "metadata": {
+    "category": "arbiter"
+  },
+  "stimuli": [
+    {"kind": "write", "t0": 19, "val_key": "V1", "targets": ["P95.Sel1_S", "P95.Sel2_S"]},
+    {"kind": "pulse", "t0": 35, "targets": ["P95.ZD"]},
+    {"kind": "write", "t0": 36, "val_key": "V4", "targets": ["P95.Sel2_R"]}
+  ],
+  "rules": [
+    {
+      "name": "R_LOW_conflict_P91",
+      "all_of": [{"sym": "P95.W", "min_spikes": 3, "window": 15}],
+      "forbid_any": [],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P91.SelA_S", "P91.SelB_S"], "val_key": "V1", "delay": 2}
+      ],
+      "priority": 1,
+      "mutex_group": "policy_arb",
+      "mutex_cooldown": 200,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    },
+    {
+      "name": "R_HIGH_winner_P90",
+      "all_of": [{"sym": "P95.W", "min_spikes": 3, "window": 15}],
+      "forbid_any": [],
+      "after_rules": [],
+      "actions": [
+        {"kind": "write", "targets": ["P90.Sel0_S"], "val_key": "V1", "delay": 2}
+      ],
+      "priority": 10,
+      "mutex_group": "policy_arb",
+      "mutex_cooldown": 200,
+      "max_fires": 1,
+      "cooldown": 25,
+      "min_t": 0
+    }
+  ],
+  "watchdogs": []
+}

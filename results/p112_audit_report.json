@@ -1,0 +1,5543 @@
+{
+  "node": "P112 (8c / v0.111.0)",
+  "elapsed_s": 105.22,
+  "all_pass": true,
+  "baseline": {
+    "ok": true,
+    "baseline_dir": "C:\\Users\\luojie\\projects\\fly-reasoning\\data\\fly-data-diagloop-h2",
+    "n_neurons": 166700,
+    "nnz": 25583459,
+    "md5_initial": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_current": "d129b3ed4a3dc4be15bbf8b9888616da"
+  },
+  "isa_ports": {
+    "total_symbols": 109,
+    "apl_inh_count": 4,
+    "by_module": {
+      "P90": 3,
+      "P91": 7,
+      "P92": 13,
+      "P93": 13,
+      "P94": 17,
+      "P95": 9,
+      "P96": 11,
+      "P97": 25,
+      "P99": 11
+    }
+  },
+  "static_validation": {
+    "ok": true,
+    "negative_and_warning_cases": [
+      {
+        "case": "NEG_UNKNOWN_SYMBOL",
+        "ok": true,
+        "expected": [
+          "UNKNOWN_SYMBOL"
+        ],
+        "actual": [
+          "UNKNOWN_SYMBOL"
+        ]
+      },
+      {
+        "case": "NEG_BAD_ACTION_AND_VAL",
+        "ok": true,
+        "expected": [
+          "INVALID_ACTION_KIND",
+          "INVALID_VAL_KEY"
+        ],
+        "actual": [
+          "INVALID_ACTION_KIND",
+          "INVALID_VAL_KEY"
+        ]
+      },
+      {
+        "case": "NEG_DUPLICATE_RULE",
+        "ok": true,
+        "expected": [
+          "DUPLICATE_RULE"
+        ],
+        "actual": [
+          "DUPLICATE_RULE"
+        ]
+      },
+      {
+        "case": "NEG_MISSING_AFTER_RULE",
+        "ok": true,
+        "expected": [
+          "MISSING_AFTER_RULE"
+        ],
+        "actual": [
+          "MISSING_AFTER_RULE"
+        ]
+      },
+      {
+        "case": "NEG_DEPENDENCY_CYCLE",
+        "ok": true,
+        "expected": [
+          "DEPENDENCY_CYCLE"
+        ],
+        "actual": [
+          "DEPENDENCY_CYCLE"
+        ]
+      },
+      {
+        "case": "NEG_BAD_WATCHDOG",
+        "ok": true,
+        "expected": [
+          "MISSING_WATCH_RULE",
+          "INVALID_WD_MODE"
+        ],
+        "actual": [
+          "INVALID_WD_MODE",
+          "MISSING_WATCH_RULE"
+        ]
+      },
+      {
+        "case": "NEG_STIM_RANGE_AND_MOD",
+        "ok": true,
+        "expected": [
+          "STIM_OUT_OF_RANGE",
+          "UNKNOWN_MODULE"
+        ],
+        "actual": [
+          "STIM_OUT_OF_RANGE",
+          "UNKNOWN_MODULE"
+        ]
+      },
+      {
+        "case": "WARN_NON_SELECTOR_WRITE",
+        "ok": true,
+        "warnings": [
+          "NON_SELECTOR_WRITE"
+        ]
+      }
+    ],
+    "json_programs": [
+      {
+        "file": "all9_workflow.json",
+        "name": "ALL9_WORKFLOW",
+        "steps": 580,
+        "rules": 6,
+        "watchdogs": 2,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "and_gate_neg.json",
+        "name": "AND_GATE_NEG",
+        "steps": 220,
+        "rules": 1,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "and_gate_pos.json",
+        "name": "AND_GATE_POS",
+        "steps": 220,
+        "rules": 1,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "blank_baseline.json",
+        "name": "BLANK_BASELINE",
+        "steps": 440,
+        "rules": 0,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "priority_arbit.json",
+        "name": "PRIORITY_ARBIT",
+        "steps": 200,
+        "rules": 2,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "prog1_soft_wire.json",
+        "name": "PROG1_SOFT_WIRE",
+        "steps": 260,
+        "rules": 3,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "prog2a_diag_fix_sa.json",
+        "name": "RETRY_PROG2A",
+        "steps": 260,
+        "rules": 2,
+        "watchdogs": 2,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "prog2b_diag_fix_sb.json",
+        "name": "RETRY_PROG2B",
+        "steps": 260,
+        "rules": 2,
+        "watchdogs": 2,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "prog3_self_heal_chain.json",
+        "name": "RETRY_PROG3",
+        "steps": 440,
+        "rules": 3,
+        "watchdogs": 1,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "prog4a_policy_conservative.json",
+        "name": "PROG4A_CONSERVATIVE",
+        "steps": 200,
+        "rules": 1,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      },
+      {
+        "file": "prog4b_policy_aggressive.json",
+        "name": "PROG4B_AGGRESSIVE",
+        "steps": 200,
+        "rules": 1,
+        "watchdogs": 0,
+        "valid": true,
+        "warnings": 0,
+        "roundtrip": true,
+        "ok": true
+      }
+    ]
+  },
+  "regression_summary": {
+    "clean": "11/11",
+    "amp004": "25/25",
+    "amp006": "25/25",
+    "total_sim_runs": "61/61",
+    "by_noise_and_program": {
+      "AMP004": {
+        "PROG1": 5,
+        "RETRY_PROG2A": 5,
+        "RETRY_PROG2B": 5,
+        "RETRY_PROG3": 5,
+        "ALL9_WORKFLOW": 5
+      },
+      "AMP006": {
+        "PROG1": 5,
+        "RETRY_PROG2A": 5,
+        "RETRY_PROG2B": 5,
+        "RETRY_PROG3": 5,
+        "ALL9_WORKFLOW": 5
+      }
+    }
+  },
+  "audit_traces": {
+    "CLEAN_2_PROG1_SOFT_WIRE": {
+      "program": "PROG1_SOFT_WIRE",
+      "steps": 260,
+      "noise": {
+        "amp": 0.0,
+        "hz": 0.0,
+        "seed": 11
+      },
+      "elapsed_s": 1.1114,
+      "total_spikes": 2439,
+      "idle_spikes": 0,
+      "rule_fires": 3,
+      "watchdog_retries": 0,
+      "mutex_blocked_total": 0,
+      "mutex_blocked_by_rule": {},
+      "fire_timeline": [
+        {
+          "t": 60,
+          "event": "R1_P95W_to_P91"
+        },
+        {
+          "t": 103,
+          "event": "R2_P91Z_to_P92"
+        },
+        {
+          "t": 146,
+          "event": "R3_P92Fall_to_P90"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 60,
+          "rule": "R1_P95W_to_P91",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P91.SelA_S",
+                "P91.SelB_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 103,
+          "rule": "R2_P91Z_to_P92",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 2,
+              "val_key": "V4"
+            }
+          ]
+        },
+        {
+          "t": 146,
+          "rule": "R3_P92Fall_to_P90",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P90.Sel0_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 32,
+          "sym": "P95.S1",
+          "count": 228
+        },
+        {
+          "t": 32,
+          "sym": "P95.S2",
+          "count": 16
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 225
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 57,
+          "sym": "P95.SUR",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P95.W",
+          "count": 202
+        },
+        {
+          "t": 62,
+          "sym": "P91.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 62,
+          "sym": "P91.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 74,
+          "sym": "P91.SA",
+          "count": 186
+        },
+        {
+          "t": 74,
+          "sym": "P91.SB",
+          "count": 186
+        },
+        {
+          "t": 85,
+          "sym": "P91.Z",
+          "count": 10
+        },
+        {
+          "t": 105,
+          "sym": "P92.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 105,
+          "sym": "P92.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 105,
+          "sym": "P92.SelC_S",
+          "count": 12
+        },
+        {
+          "t": 118,
+          "sym": "P92.SA",
+          "count": 142
+        },
+        {
+          "t": 118,
+          "sym": "P92.SB",
+          "count": 142
+        },
+        {
+          "t": 118,
+          "sym": "P92.SC",
+          "count": 142
+        },
+        {
+          "t": 128,
+          "sym": "P92.F1",
+          "count": 8
+        },
+        {
+          "t": 128,
+          "sym": "P92.F2",
+          "count": 8
+        },
+        {
+          "t": 128,
+          "sym": "P92.F3",
+          "count": 8
+        },
+        {
+          "t": 129,
+          "sym": "P92.Fall",
+          "count": 8
+        },
+        {
+          "t": 148,
+          "sym": "P90.Sel0_S",
+          "count": 12
+        },
+        {
+          "t": 161,
+          "sym": "P90.S0",
+          "count": 99
+        }
+      ],
+      "active_symbols": {
+        "P90.S0": {
+          "count": 99,
+          "first_t": 161,
+          "last_t": 259
+        },
+        "P90.Sel0_S": {
+          "count": 12,
+          "first_t": 148,
+          "last_t": 159
+        },
+        "P91.SA": {
+          "count": 186,
+          "first_t": 74,
+          "last_t": 259
+        },
+        "P91.SB": {
+          "count": 186,
+          "first_t": 74,
+          "last_t": 259
+        },
+        "P91.SelA_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P91.SelB_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P91.Z": {
+          "count": 10,
+          "first_t": 85,
+          "last_t": 247
+        },
+        "P92.F1": {
+          "count": 8,
+          "first_t": 128,
+          "last_t": 247
+        },
+        "P92.F2": {
+          "count": 8,
+          "first_t": 128,
+          "last_t": 247
+        },
+        "P92.F3": {
+          "count": 8,
+          "first_t": 128,
+          "last_t": 247
+        },
+        "P92.Fall": {
+          "count": 8,
+          "first_t": 129,
+          "last_t": 248
+        },
+        "P92.SA": {
+          "count": 142,
+          "first_t": 118,
+          "last_t": 259
+        },
+        "P92.SB": {
+          "count": 142,
+          "first_t": 118,
+          "last_t": 259
+        },
+        "P92.SC": {
+          "count": 142,
+          "first_t": 118,
+          "last_t": 259
+        },
+        "P92.SelA_S": {
+          "count": 12,
+          "first_t": 105,
+          "last_t": 116
+        },
+        "P92.SelB_S": {
+          "count": 12,
+          "first_t": 105,
+          "last_t": 116
+        },
+        "P92.SelC_S": {
+          "count": 12,
+          "first_t": 105,
+          "last_t": 116
+        },
+        "P95.S1": {
+          "count": 228,
+          "first_t": 32,
+          "last_t": 259
+        },
+        "P95.S2": {
+          "count": 16,
+          "first_t": 32,
+          "last_t": 47
+        },
+        "P95.SUR": {
+          "count": 12,
+          "first_t": 57,
+          "last_t": 255
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 202,
+          "first_t": 58,
+          "last_t": 259
+        },
+        "P95.ZD": {
+          "count": 225,
+          "first_t": 35,
+          "last_t": 259
+        }
+      }
+    },
+    "CLEAN_7_PRIORITY_ARBIT": {
+      "program": "PRIORITY_ARBIT",
+      "steps": 200,
+      "noise": {
+        "amp": 0.0,
+        "hz": 0.0,
+        "seed": 11
+      },
+      "elapsed_s": 0.9403,
+      "total_spikes": 1015,
+      "idle_spikes": 0,
+      "rule_fires": 1,
+      "watchdog_retries": 0,
+      "mutex_blocked_total": 140,
+      "mutex_blocked_by_rule": {
+        "policy_arb:R_LOW_conflict_P91": 140
+      },
+      "fire_timeline": [
+        {
+          "t": 60,
+          "event": "R_HIGH_winner_P90"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 60,
+          "rule": "R_HIGH_winner_P90",
+          "priority": 10,
+          "mutex_group": "policy_arb",
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P90.Sel0_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 32,
+          "sym": "P95.S1",
+          "count": 168
+        },
+        {
+          "t": 32,
+          "sym": "P95.S2",
+          "count": 16
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 165
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 57,
+          "sym": "P95.SUR",
+          "count": 8
+        },
+        {
+          "t": 58,
+          "sym": "P95.W",
+          "count": 142
+        },
+        {
+          "t": 62,
+          "sym": "P90.Sel0_S",
+          "count": 12
+        },
+        {
+          "t": 74,
+          "sym": "P90.S0",
+          "count": 126
+        }
+      ],
+      "active_symbols": {
+        "P90.S0": {
+          "count": 126,
+          "first_t": 74,
+          "last_t": 199
+        },
+        "P90.Sel0_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P95.S1": {
+          "count": 168,
+          "first_t": 32,
+          "last_t": 199
+        },
+        "P95.S2": {
+          "count": 16,
+          "first_t": 32,
+          "last_t": 47
+        },
+        "P95.SUR": {
+          "count": 8,
+          "first_t": 57,
+          "last_t": 183
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 142,
+          "first_t": 58,
+          "last_t": 199
+        },
+        "P95.ZD": {
+          "count": 165,
+          "first_t": 35,
+          "last_t": 199
+        }
+      }
+    },
+    "CLEAN_9_ALL9_WORKFLOW": {
+      "program": "ALL9_WORKFLOW",
+      "steps": 580,
+      "noise": {
+        "amp": 0.0,
+        "hz": 0.0,
+        "seed": 11
+      },
+      "elapsed_s": 2.6542,
+      "total_spikes": 13778,
+      "idle_spikes": 0,
+      "rule_fires": 5,
+      "watchdog_retries": 0,
+      "mutex_blocked_total": 520,
+      "mutex_blocked_by_rule": {
+        "stage1_fanout:R1_LOW_noise_conflict": 520
+      },
+      "fire_timeline": [
+        {
+          "t": 60,
+          "event": "R1_P95_fanout_P91_P92"
+        },
+        {
+          "t": 103,
+          "event": "R2_AND_auth_loop5_heal"
+        },
+        {
+          "t": 263,
+          "event": "R3_P1_trigger_R3"
+        },
+        {
+          "t": 310,
+          "event": "R4_LTM_verify_R4"
+        },
+        {
+          "t": 410,
+          "event": "R5_AND_NOT_archive_P90"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 60,
+          "rule": "R1_P95_fanout_P91_P92",
+          "priority": 10,
+          "mutex_group": "stage1_fanout",
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P91.SelA_S",
+                "P91.SelB_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 2,
+              "val_key": "V4"
+            }
+          ]
+        },
+        {
+          "t": 103,
+          "rule": "R2_AND_auth_loop5_heal",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 0,
+              "val_key": "V1"
+            },
+            {
+              "kind": "pulse",
+              "targets": [
+                "P96.ZD"
+              ],
+              "delay": 15
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P96.SelA_R"
+              ],
+              "delay": 16,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 115,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P99.SelM_S"
+              ],
+              "delay": 128,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 263,
+          "rule": "R3_P1_trigger_R3",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 310,
+          "rule": "R4_LTM_verify_R4",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P93.SelA_R",
+                "P93.SelB_R",
+                "P93.SelC_R"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P94.SelE2_R"
+              ],
+              "delay": 18,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 35,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 410,
+          "rule": "R5_AND_NOT_archive_P90",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P90.Sel0_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P93.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P93.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelP_S",
+          "count": 12
+        },
+        {
+          "t": 32,
+          "sym": "P93.SA",
+          "count": 291
+        },
+        {
+          "t": 32,
+          "sym": "P93.SB",
+          "count": 291
+        },
+        {
+          "t": 32,
+          "sym": "P95.S1",
+          "count": 548
+        },
+        {
+          "t": 32,
+          "sym": "P95.S2",
+          "count": 16
+        },
+        {
+          "t": 32,
+          "sym": "P96.SA",
+          "count": 99
+        },
+        {
+          "t": 32,
+          "sym": "P96.SP",
+          "count": 108
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 545
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 42,
+          "sym": "P93.F3",
+          "count": 17
+        },
+        {
+          "t": 57,
+          "sym": "P95.SUR",
+          "count": 30
+        },
+        {
+          "t": 58,
+          "sym": "P95.W",
+          "count": 522
+        },
+        {
+          "t": 62,
+          "sym": "P91.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 62,
+          "sym": "P91.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 62,
+          "sym": "P92.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 62,
+          "sym": "P92.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 62,
+          "sym": "P92.SelC_S",
+          "count": 12
+        },
+        {
+          "t": 72,
+          "sym": "P92.SB",
+          "count": 508
+        },
+        {
+          "t": 74,
+          "sym": "P91.SA",
+          "count": 506
+        },
+        {
+          "t": 74,
+          "sym": "P91.SB",
+          "count": 506
+        },
+        {
+          "t": 74,
+          "sym": "P92.SA",
+          "count": 506
+        },
+        {
+          "t": 74,
+          "sym": "P92.SC",
+          "count": 506
+        },
+        {
+          "t": 83,
+          "sym": "P92.F1",
+          "count": 30
+        },
+        {
+          "t": 83,
+          "sym": "P92.F3",
+          "count": 30
+        },
+        {
+          "t": 84,
+          "sym": "P92.F2",
+          "count": 30
+        },
+        {
+          "t": 84,
+          "sym": "P92.Fall",
+          "count": 30
+        },
+        {
+          "t": 85,
+          "sym": "P91.Z",
+          "count": 28
+        },
+        {
+          "t": 104,
+          "sym": "P97.SelC1_S",
+          "count": 47
+        },
+        {
+          "t": 117,
+          "sym": "P97.SC1",
+          "count": 63
+        },
+        {
+          "t": 118,
+          "sym": "P96.ZD",
+          "count": 462
+        },
+        {
+          "t": 119,
+          "sym": "P96.SelA_R",
+          "count": 12
+        },
+        {
+          "t": 139,
+          "sym": "P96.X1",
+          "count": 1
+        },
+        {
+          "t": 140,
+          "sym": "P96.SUR",
+          "count": 1
+        },
+        {
+          "t": 141,
+          "sym": "P96.W",
+          "count": 439
+        },
+        {
+          "t": 141,
+          "sym": "P97.ZD",
+          "count": 439
+        },
+        {
+          "t": 142,
+          "sym": "P97.NotE1",
+          "count": 438
+        },
+        {
+          "t": 142,
+          "sym": "P97.NotE2",
+          "count": 168
+        },
+        {
+          "t": 142,
+          "sym": "P97.NotE3",
+          "count": 438
+        },
+        {
+          "t": 149,
+          "sym": "P97.D1",
+          "count": 4
+        },
+        {
+          "t": 150,
+          "sym": "P97.SC2",
+          "count": 244
+        },
+        {
+          "t": 160,
+          "sym": "P97.D2",
+          "count": 3
+        },
+        {
+          "t": 161,
+          "sym": "P97.SC3",
+          "count": 30
+        },
+        {
+          "t": 170,
+          "sym": "P97.D3",
+          "count": 3
+        },
+        {
+          "t": 171,
+          "sym": "P93.SC",
+          "count": 152
+        },
+        {
+          "t": 171,
+          "sym": "P94.SY",
+          "count": 138
+        },
+        {
+          "t": 171,
+          "sym": "P97.FAIL",
+          "count": 409
+        },
+        {
+          "t": 171,
+          "sym": "P99.REV",
+          "count": 3
+        },
+        {
+          "t": 179,
+          "sym": "P93.Fall",
+          "count": 9
+        },
+        {
+          "t": 180,
+          "sym": "P93.F1",
+          "count": 9
+        },
+        {
+          "t": 180,
+          "sym": "P93.F2",
+          "count": 9
+        },
+        {
+          "t": 180,
+          "sym": "P94.SE2",
+          "count": 159
+        },
+        {
+          "t": 187,
+          "sym": "P94.A2",
+          "count": 8
+        },
+        {
+          "t": 231,
+          "sym": "P99.SelM_S",
+          "count": 12
+        },
+        {
+          "t": 242,
+          "sym": "P99.STM",
+          "count": 131
+        },
+        {
+          "t": 257,
+          "sym": "P99.T1",
+          "count": 48
+        },
+        {
+          "t": 260,
+          "sym": "P99.G_P1",
+          "count": 2
+        },
+        {
+          "t": 261,
+          "sym": "P99.P1",
+          "count": 112
+        },
+        {
+          "t": 307,
+          "sym": "P99.G_LTM",
+          "count": 1
+        },
+        {
+          "t": 308,
+          "sym": "P99.LTM",
+          "count": 272
+        },
+        {
+          "t": 309,
+          "sym": "P97.SE2",
+          "count": 271
+        },
+        {
+          "t": 311,
+          "sym": "P93.SelA_R",
+          "count": 11
+        },
+        {
+          "t": 311,
+          "sym": "P93.SelB_R",
+          "count": 11
+        },
+        {
+          "t": 311,
+          "sym": "P93.SelC_R",
+          "count": 11
+        },
+        {
+          "t": 328,
+          "sym": "P94.SelE2_R",
+          "count": 12
+        },
+        {
+          "t": 357,
+          "sym": "P99.T2",
+          "count": 16
+        },
+        {
+          "t": 372,
+          "sym": "P99.T3",
+          "count": 1
+        },
+        {
+          "t": 376,
+          "sym": "P97.A2",
+          "count": 12
+        },
+        {
+          "t": 412,
+          "sym": "P90.Sel0_S",
+          "count": 12
+        },
+        {
+          "t": 425,
+          "sym": "P90.S0",
+          "count": 155
+        }
+      ],
+      "active_symbols": {
+        "P90.S0": {
+          "count": 155,
+          "first_t": 425,
+          "last_t": 579
+        },
+        "P90.Sel0_S": {
+          "count": 12,
+          "first_t": 412,
+          "last_t": 423
+        },
+        "P91.SA": {
+          "count": 506,
+          "first_t": 74,
+          "last_t": 579
+        },
+        "P91.SB": {
+          "count": 506,
+          "first_t": 74,
+          "last_t": 579
+        },
+        "P91.SelA_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P91.SelB_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P91.Z": {
+          "count": 28,
+          "first_t": 85,
+          "last_t": 571
+        },
+        "P92.F1": {
+          "count": 30,
+          "first_t": 83,
+          "last_t": 576
+        },
+        "P92.F2": {
+          "count": 30,
+          "first_t": 84,
+          "last_t": 577
+        },
+        "P92.F3": {
+          "count": 30,
+          "first_t": 83,
+          "last_t": 576
+        },
+        "P92.Fall": {
+          "count": 30,
+          "first_t": 84,
+          "last_t": 577
+        },
+        "P92.SA": {
+          "count": 506,
+          "first_t": 74,
+          "last_t": 579
+        },
+        "P92.SB": {
+          "count": 508,
+          "first_t": 72,
+          "last_t": 579
+        },
+        "P92.SC": {
+          "count": 506,
+          "first_t": 74,
+          "last_t": 579
+        },
+        "P92.SelA_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P92.SelB_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P92.SelC_S": {
+          "count": 12,
+          "first_t": 62,
+          "last_t": 73
+        },
+        "P93.F1": {
+          "count": 9,
+          "first_t": 180,
+          "last_t": 316
+        },
+        "P93.F2": {
+          "count": 9,
+          "first_t": 180,
+          "last_t": 316
+        },
+        "P93.F3": {
+          "count": 17,
+          "first_t": 42,
+          "last_t": 314
+        },
+        "P93.Fall": {
+          "count": 9,
+          "first_t": 179,
+          "last_t": 315
+        },
+        "P93.SA": {
+          "count": 291,
+          "first_t": 32,
+          "last_t": 322
+        },
+        "P93.SB": {
+          "count": 291,
+          "first_t": 32,
+          "last_t": 322
+        },
+        "P93.SC": {
+          "count": 152,
+          "first_t": 171,
+          "last_t": 322
+        },
+        "P93.SelA_R": {
+          "count": 11,
+          "first_t": 311,
+          "last_t": 321
+        },
+        "P93.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelB_R": {
+          "count": 11,
+          "first_t": 311,
+          "last_t": 321
+        },
+        "P93.SelB_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelC_R": {
+          "count": 11,
+          "first_t": 311,
+          "last_t": 321
+        },
+        "P94.A2": {
+          "count": 8,
+          "first_t": 187,
+          "last_t": 306
+        },
+        "P94.SE2": {
+          "count": 159,
+          "first_t": 180,
+          "last_t": 338
+        },
+        "P94.SY": {
+          "count": 138,
+          "first_t": 171,
+          "last_t": 308
+        },
+        "P94.SelE2_R": {
+          "count": 12,
+          "first_t": 328,
+          "last_t": 339
+        },
+        "P95.S1": {
+          "count": 548,
+          "first_t": 32,
+          "last_t": 579
+        },
+        "P95.S2": {
+          "count": 16,
+          "first_t": 32,
+          "last_t": 47
+        },
+        "P95.SUR": {
+          "count": 30,
+          "first_t": 57,
+          "last_t": 579
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 522,
+          "first_t": 58,
+          "last_t": 579
+        },
+        "P95.ZD": {
+          "count": 545,
+          "first_t": 35,
+          "last_t": 579
+        },
+        "P96.SA": {
+          "count": 99,
+          "first_t": 32,
+          "last_t": 130
+        },
+        "P96.SP": {
+          "count": 108,
+          "first_t": 32,
+          "last_t": 139
+        },
+        "P96.SUR": {
+          "count": 1,
+          "first_t": 140,
+          "last_t": 140
+        },
+        "P96.SelA_R": {
+          "count": 12,
+          "first_t": 119,
+          "last_t": 130
+        },
+        "P96.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.SelP_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.W": {
+          "count": 439,
+          "first_t": 141,
+          "last_t": 579
+        },
+        "P96.X1": {
+          "count": 1,
+          "first_t": 139,
+          "last_t": 139
+        },
+        "P96.ZD": {
+          "count": 462,
+          "first_t": 118,
+          "last_t": 579
+        },
+        "P97.A2": {
+          "count": 12,
+          "first_t": 376,
+          "last_t": 563
+        },
+        "P97.D1": {
+          "count": 4,
+          "first_t": 149,
+          "last_t": 366
+        },
+        "P97.D2": {
+          "count": 3,
+          "first_t": 160,
+          "last_t": 295
+        },
+        "P97.D3": {
+          "count": 3,
+          "first_t": 170,
+          "last_t": 305
+        },
+        "P97.FAIL": {
+          "count": 409,
+          "first_t": 171,
+          "last_t": 579
+        },
+        "P97.NotE1": {
+          "count": 438,
+          "first_t": 142,
+          "last_t": 579
+        },
+        "P97.NotE2": {
+          "count": 168,
+          "first_t": 142,
+          "last_t": 309
+        },
+        "P97.NotE3": {
+          "count": 438,
+          "first_t": 142,
+          "last_t": 579
+        },
+        "P97.SC1": {
+          "count": 63,
+          "first_t": 117,
+          "last_t": 366
+        },
+        "P97.SC2": {
+          "count": 244,
+          "first_t": 150,
+          "last_t": 579
+        },
+        "P97.SC3": {
+          "count": 30,
+          "first_t": 161,
+          "last_t": 305
+        },
+        "P97.SE2": {
+          "count": 271,
+          "first_t": 309,
+          "last_t": 579
+        },
+        "P97.SelC1_S": {
+          "count": 47,
+          "first_t": 104,
+          "last_t": 356
+        },
+        "P97.ZD": {
+          "count": 439,
+          "first_t": 141,
+          "last_t": 579
+        },
+        "P99.G_LTM": {
+          "count": 1,
+          "first_t": 307,
+          "last_t": 307
+        },
+        "P99.G_P1": {
+          "count": 2,
+          "first_t": 260,
+          "last_t": 307
+        },
+        "P99.LTM": {
+          "count": 272,
+          "first_t": 308,
+          "last_t": 579
+        },
+        "P99.P1": {
+          "count": 112,
+          "first_t": 261,
+          "last_t": 372
+        },
+        "P99.REV": {
+          "count": 3,
+          "first_t": 171,
+          "last_t": 306
+        },
+        "P99.STM": {
+          "count": 131,
+          "first_t": 242,
+          "last_t": 372
+        },
+        "P99.SelM_S": {
+          "count": 12,
+          "first_t": 231,
+          "last_t": 242
+        },
+        "P99.T1": {
+          "count": 48,
+          "first_t": 257,
+          "last_t": 372
+        },
+        "P99.T2": {
+          "count": 16,
+          "first_t": 357,
+          "last_t": 372
+        },
+        "P99.T3": {
+          "count": 1,
+          "first_t": 372,
+          "last_t": 372
+        }
+      }
+    },
+    "AMP006_RETRY_PROG2B_S11": {
+      "program": "RETRY_PROG2B",
+      "steps": 260,
+      "noise": {
+        "amp": 0.06,
+        "hz": 1.2,
+        "seed": 11
+      },
+      "elapsed_s": 1.1511,
+      "total_spikes": 1708,
+      "idle_spikes": 0,
+      "rule_fires": 1,
+      "watchdog_retries": 1,
+      "mutex_blocked_total": 0,
+      "mutex_blocked_by_rule": {},
+      "fire_timeline": [
+        {
+          "t": 59,
+          "event": "R_F2_fix_SB"
+        },
+        {
+          "t": 124,
+          "event": "WD:WD_A2_keepalive_SB"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 59,
+          "rule": "R_F2_fix_SB",
+          "priority": 10,
+          "mutex_group": "diag_fix",
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P93.SelB_S"
+              ],
+              "delay": 2,
+              "val_key": "V4"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [
+        {
+          "t": 124,
+          "watchdog": "WD_A2_keepalive_SB",
+          "watch_rule": "R_F2_fix_SB",
+          "expect_sym": "P94.A2",
+          "mode": "keepalive",
+          "retry_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P94.SelY_S",
+                "P94.SelE2_S"
+              ],
+              "delay": 1,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P93.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P93.SelC_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P94.SelY_S",
+          "count": 24
+        },
+        {
+          "t": 30,
+          "sym": "P94.SY",
+          "count": 170
+        },
+        {
+          "t": 32,
+          "sym": "P93.SA",
+          "count": 228
+        },
+        {
+          "t": 32,
+          "sym": "P93.SC",
+          "count": 228
+        },
+        {
+          "t": 42,
+          "sym": "P93.F2",
+          "count": 14
+        },
+        {
+          "t": 61,
+          "sym": "P93.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 74,
+          "sym": "P93.SB",
+          "count": 186
+        },
+        {
+          "t": 79,
+          "sym": "P93.F3",
+          "count": 12
+        },
+        {
+          "t": 80,
+          "sym": "P93.Fall",
+          "count": 10
+        },
+        {
+          "t": 81,
+          "sym": "P94.SE2",
+          "count": 179
+        },
+        {
+          "t": 83,
+          "sym": "P93.F1",
+          "count": 11
+        },
+        {
+          "t": 125,
+          "sym": "P94.SelE2_S",
+          "count": 12
+        },
+        {
+          "t": 139,
+          "sym": "P94.A2",
+          "count": 8
+        }
+      ],
+      "active_symbols": {
+        "P93.F1": {
+          "count": 11,
+          "first_t": 83,
+          "last_t": 246
+        },
+        "P93.F2": {
+          "count": 14,
+          "first_t": 42,
+          "last_t": 258
+        },
+        "P93.F3": {
+          "count": 12,
+          "first_t": 79,
+          "last_t": 252
+        },
+        "P93.Fall": {
+          "count": 10,
+          "first_t": 80,
+          "last_t": 253
+        },
+        "P93.SA": {
+          "count": 228,
+          "first_t": 32,
+          "last_t": 259
+        },
+        "P93.SB": {
+          "count": 186,
+          "first_t": 74,
+          "last_t": 259
+        },
+        "P93.SC": {
+          "count": 228,
+          "first_t": 32,
+          "last_t": 259
+        },
+        "P93.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelB_S": {
+          "count": 12,
+          "first_t": 61,
+          "last_t": 72
+        },
+        "P93.SelC_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P94.A2": {
+          "count": 8,
+          "first_t": 139,
+          "last_t": 256
+        },
+        "P94.SE2": {
+          "count": 179,
+          "first_t": 81,
+          "last_t": 259
+        },
+        "P94.SY": {
+          "count": 170,
+          "first_t": 30,
+          "last_t": 259
+        },
+        "P94.SelE2_S": {
+          "count": 12,
+          "first_t": 125,
+          "last_t": 136
+        },
+        "P94.SelY_S": {
+          "count": 24,
+          "first_t": 19,
+          "last_t": 136
+        }
+      }
+    },
+    "AMP006_RETRY_PROG3_S22": {
+      "program": "RETRY_PROG3",
+      "steps": 440,
+      "noise": {
+        "amp": 0.06,
+        "hz": 1.2,
+        "seed": 22
+      },
+      "elapsed_s": 1.9938,
+      "total_spikes": 9345,
+      "idle_spikes": 0,
+      "rule_fires": 3,
+      "watchdog_retries": 1,
+      "mutex_blocked_total": 0,
+      "mutex_blocked_by_rule": {},
+      "fire_timeline": [
+        {
+          "t": 56,
+          "event": "R1_P95W_arm_STM_and_R2"
+        },
+        {
+          "t": 175,
+          "event": "R2_P1_trigger_R3"
+        },
+        {
+          "t": 231,
+          "event": "WD:WD_R3_retry_LTM"
+        },
+        {
+          "t": 299,
+          "event": "R3_LTM_verify_R4"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 56,
+          "rule": "R1_P95W_arm_STM_and_R2",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 75,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P99.SelM_S"
+              ],
+              "delay": 88,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 175,
+          "rule": "R2_P1_trigger_R3",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 299,
+          "rule": "R3_LTM_verify_R4",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P93.SelA_R",
+                "P93.SelB_R",
+                "P93.SelC_R"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P94.SelE2_R"
+              ],
+              "delay": 18,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 35,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [
+        {
+          "t": 231,
+          "watchdog": "WD_R3_retry_LTM",
+          "watch_rule": "R2_P1_trigger_R3",
+          "expect_sym": "P99.LTM",
+          "mode": "event",
+          "retry_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelE1_R"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P99.SelM_S"
+              ],
+              "delay": 0,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 18,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P93.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P93.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelP_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P97.SelC1_S",
+          "count": 60
+        },
+        {
+          "t": 26,
+          "sym": "P95.S1",
+          "count": 414
+        },
+        {
+          "t": 29,
+          "sym": "P96.SA",
+          "count": 18
+        },
+        {
+          "t": 30,
+          "sym": "P93.SB",
+          "count": 282
+        },
+        {
+          "t": 32,
+          "sym": "P93.SA",
+          "count": 277
+        },
+        {
+          "t": 32,
+          "sym": "P95.S2",
+          "count": 12
+        },
+        {
+          "t": 32,
+          "sym": "P96.SP",
+          "count": 29
+        },
+        {
+          "t": 32,
+          "sym": "P97.SC1",
+          "count": 125
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 405
+        },
+        {
+          "t": 35,
+          "sym": "P96.ZD",
+          "count": 405
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 36,
+          "sym": "P96.SelA_R",
+          "count": 12
+        },
+        {
+          "t": 41,
+          "sym": "P93.F3",
+          "count": 17
+        },
+        {
+          "t": 52,
+          "sym": "P96.X1",
+          "count": 2
+        },
+        {
+          "t": 53,
+          "sym": "P95.SUR",
+          "count": 23
+        },
+        {
+          "t": 53,
+          "sym": "P96.SUR",
+          "count": 3
+        },
+        {
+          "t": 54,
+          "sym": "P95.W",
+          "count": 386
+        },
+        {
+          "t": 54,
+          "sym": "P96.W",
+          "count": 386
+        },
+        {
+          "t": 54,
+          "sym": "P97.ZD",
+          "count": 386
+        },
+        {
+          "t": 55,
+          "sym": "P97.NotE1",
+          "count": 332
+        },
+        {
+          "t": 55,
+          "sym": "P97.NotE2",
+          "count": 244
+        },
+        {
+          "t": 55,
+          "sym": "P97.NotE3",
+          "count": 385
+        },
+        {
+          "t": 61,
+          "sym": "P97.D1",
+          "count": 5
+        },
+        {
+          "t": 62,
+          "sym": "P97.SC2",
+          "count": 127
+        },
+        {
+          "t": 72,
+          "sym": "P97.D2",
+          "count": 4
+        },
+        {
+          "t": 73,
+          "sym": "P97.SC3",
+          "count": 39
+        },
+        {
+          "t": 82,
+          "sym": "P97.D3",
+          "count": 4
+        },
+        {
+          "t": 83,
+          "sym": "P93.SC",
+          "count": 229
+        },
+        {
+          "t": 83,
+          "sym": "P94.SY",
+          "count": 215
+        },
+        {
+          "t": 83,
+          "sym": "P97.FAIL",
+          "count": 357
+        },
+        {
+          "t": 83,
+          "sym": "P99.REV",
+          "count": 4
+        },
+        {
+          "t": 89,
+          "sym": "P93.Fall",
+          "count": 12
+        },
+        {
+          "t": 90,
+          "sym": "P94.SE2",
+          "count": 233
+        },
+        {
+          "t": 92,
+          "sym": "P93.F1",
+          "count": 14
+        },
+        {
+          "t": 92,
+          "sym": "P93.F2",
+          "count": 14
+        },
+        {
+          "t": 98,
+          "sym": "P94.A2",
+          "count": 13
+        },
+        {
+          "t": 144,
+          "sym": "P99.SelM_S",
+          "count": 23
+        },
+        {
+          "t": 155,
+          "sym": "P99.STM",
+          "count": 201
+        },
+        {
+          "t": 170,
+          "sym": "P99.T1",
+          "count": 66
+        },
+        {
+          "t": 172,
+          "sym": "P99.G_P1",
+          "count": 3
+        },
+        {
+          "t": 173,
+          "sym": "P99.P1",
+          "count": 154
+        },
+        {
+          "t": 191,
+          "sym": "P97.SE1",
+          "count": 53
+        },
+        {
+          "t": 202,
+          "sym": "P97.A1",
+          "count": 3
+        },
+        {
+          "t": 221,
+          "sym": "P99.T2",
+          "count": 32
+        },
+        {
+          "t": 232,
+          "sym": "P97.SelE1_R",
+          "count": 11
+        },
+        {
+          "t": 236,
+          "sym": "P99.T3",
+          "count": 2
+        },
+        {
+          "t": 281,
+          "sym": "P96.X2",
+          "count": 1
+        },
+        {
+          "t": 296,
+          "sym": "P99.G_LTM",
+          "count": 1
+        },
+        {
+          "t": 297,
+          "sym": "P99.LTM",
+          "count": 143
+        },
+        {
+          "t": 298,
+          "sym": "P97.SE2",
+          "count": 142
+        },
+        {
+          "t": 300,
+          "sym": "P93.SelA_R",
+          "count": 11
+        },
+        {
+          "t": 300,
+          "sym": "P93.SelB_R",
+          "count": 11
+        },
+        {
+          "t": 300,
+          "sym": "P93.SelC_R",
+          "count": 11
+        },
+        {
+          "t": 317,
+          "sym": "P94.SelE2_R",
+          "count": 12
+        },
+        {
+          "t": 329,
+          "sym": "P91.SB",
+          "count": 111
+        },
+        {
+          "t": 361,
+          "sym": "P97.A2",
+          "count": 5
+        }
+      ],
+      "active_symbols": {
+        "P91.SB": {
+          "count": 111,
+          "first_t": 329,
+          "last_t": 439
+        },
+        "P93.F1": {
+          "count": 14,
+          "first_t": 92,
+          "last_t": 308
+        },
+        "P93.F2": {
+          "count": 14,
+          "first_t": 92,
+          "last_t": 304
+        },
+        "P93.F3": {
+          "count": 17,
+          "first_t": 41,
+          "last_t": 303
+        },
+        "P93.Fall": {
+          "count": 12,
+          "first_t": 89,
+          "last_t": 304
+        },
+        "P93.SA": {
+          "count": 277,
+          "first_t": 32,
+          "last_t": 308
+        },
+        "P93.SB": {
+          "count": 282,
+          "first_t": 30,
+          "last_t": 311
+        },
+        "P93.SC": {
+          "count": 229,
+          "first_t": 83,
+          "last_t": 311
+        },
+        "P93.SelA_R": {
+          "count": 11,
+          "first_t": 300,
+          "last_t": 310
+        },
+        "P93.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelB_R": {
+          "count": 11,
+          "first_t": 300,
+          "last_t": 310
+        },
+        "P93.SelB_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelC_R": {
+          "count": 11,
+          "first_t": 300,
+          "last_t": 310
+        },
+        "P94.A2": {
+          "count": 13,
+          "first_t": 98,
+          "last_t": 298
+        },
+        "P94.SE2": {
+          "count": 233,
+          "first_t": 90,
+          "last_t": 322
+        },
+        "P94.SY": {
+          "count": 215,
+          "first_t": 83,
+          "last_t": 297
+        },
+        "P94.SelE2_R": {
+          "count": 12,
+          "first_t": 317,
+          "last_t": 328
+        },
+        "P95.S1": {
+          "count": 414,
+          "first_t": 26,
+          "last_t": 439
+        },
+        "P95.S2": {
+          "count": 12,
+          "first_t": 32,
+          "last_t": 43
+        },
+        "P95.SUR": {
+          "count": 23,
+          "first_t": 53,
+          "last_t": 432
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 386,
+          "first_t": 54,
+          "last_t": 439
+        },
+        "P95.ZD": {
+          "count": 405,
+          "first_t": 35,
+          "last_t": 439
+        },
+        "P96.SA": {
+          "count": 18,
+          "first_t": 29,
+          "last_t": 46
+        },
+        "P96.SP": {
+          "count": 29,
+          "first_t": 32,
+          "last_t": 289
+        },
+        "P96.SUR": {
+          "count": 3,
+          "first_t": 53,
+          "last_t": 290
+        },
+        "P96.SelA_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P96.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.SelP_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.W": {
+          "count": 386,
+          "first_t": 54,
+          "last_t": 439
+        },
+        "P96.X1": {
+          "count": 2,
+          "first_t": 52,
+          "last_t": 289
+        },
+        "P96.X2": {
+          "count": 1,
+          "first_t": 281,
+          "last_t": 281
+        },
+        "P96.ZD": {
+          "count": 405,
+          "first_t": 35,
+          "last_t": 439
+        },
+        "P97.A1": {
+          "count": 3,
+          "first_t": 202,
+          "last_t": 236
+        },
+        "P97.A2": {
+          "count": 5,
+          "first_t": 361,
+          "last_t": 427
+        },
+        "P97.D1": {
+          "count": 5,
+          "first_t": 61,
+          "last_t": 353
+        },
+        "P97.D2": {
+          "count": 4,
+          "first_t": 72,
+          "last_t": 284
+        },
+        "P97.D3": {
+          "count": 4,
+          "first_t": 82,
+          "last_t": 294
+        },
+        "P97.FAIL": {
+          "count": 357,
+          "first_t": 83,
+          "last_t": 439
+        },
+        "P97.NotE1": {
+          "count": 332,
+          "first_t": 55,
+          "last_t": 439
+        },
+        "P97.NotE2": {
+          "count": 244,
+          "first_t": 55,
+          "last_t": 298
+        },
+        "P97.NotE3": {
+          "count": 385,
+          "first_t": 55,
+          "last_t": 439
+        },
+        "P97.SC1": {
+          "count": 125,
+          "first_t": 32,
+          "last_t": 353
+        },
+        "P97.SC2": {
+          "count": 127,
+          "first_t": 62,
+          "last_t": 439
+        },
+        "P97.SC3": {
+          "count": 39,
+          "first_t": 73,
+          "last_t": 294
+        },
+        "P97.SE1": {
+          "count": 53,
+          "first_t": 191,
+          "last_t": 243
+        },
+        "P97.SE2": {
+          "count": 142,
+          "first_t": 298,
+          "last_t": 439
+        },
+        "P97.SelC1_S": {
+          "count": 60,
+          "first_t": 19,
+          "last_t": 345
+        },
+        "P97.SelE1_R": {
+          "count": 11,
+          "first_t": 232,
+          "last_t": 242
+        },
+        "P97.ZD": {
+          "count": 386,
+          "first_t": 54,
+          "last_t": 439
+        },
+        "P99.G_LTM": {
+          "count": 1,
+          "first_t": 296,
+          "last_t": 296
+        },
+        "P99.G_P1": {
+          "count": 3,
+          "first_t": 172,
+          "last_t": 296
+        },
+        "P99.LTM": {
+          "count": 143,
+          "first_t": 297,
+          "last_t": 439
+        },
+        "P99.P1": {
+          "count": 154,
+          "first_t": 173,
+          "last_t": 362
+        },
+        "P99.REV": {
+          "count": 4,
+          "first_t": 83,
+          "last_t": 295
+        },
+        "P99.STM": {
+          "count": 201,
+          "first_t": 155,
+          "last_t": 362
+        },
+        "P99.SelM_S": {
+          "count": 23,
+          "first_t": 144,
+          "last_t": 242
+        },
+        "P99.T1": {
+          "count": 66,
+          "first_t": 170,
+          "last_t": 362
+        },
+        "P99.T2": {
+          "count": 32,
+          "first_t": 221,
+          "last_t": 362
+        },
+        "P99.T3": {
+          "count": 2,
+          "first_t": 236,
+          "last_t": 362
+        }
+      }
+    },
+    "AMP006_ALL9_WORKFLOW_S11": {
+      "program": "ALL9_WORKFLOW",
+      "steps": 580,
+      "noise": {
+        "amp": 0.06,
+        "hz": 1.2,
+        "seed": 11
+      },
+      "elapsed_s": 2.6513,
+      "total_spikes": 13895,
+      "idle_spikes": 0,
+      "rule_fires": 5,
+      "watchdog_retries": 0,
+      "mutex_blocked_total": 524,
+      "mutex_blocked_by_rule": {
+        "stage1_fanout:R1_LOW_noise_conflict": 524
+      },
+      "fire_timeline": [
+        {
+          "t": 56,
+          "event": "R1_P95_fanout_P91_P92"
+        },
+        {
+          "t": 95,
+          "event": "R2_AND_auth_loop5_heal"
+        },
+        {
+          "t": 252,
+          "event": "R3_P1_trigger_R3"
+        },
+        {
+          "t": 294,
+          "event": "R4_LTM_verify_R4"
+        },
+        {
+          "t": 388,
+          "event": "R5_AND_NOT_archive_P90"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 56,
+          "rule": "R1_P95_fanout_P91_P92",
+          "priority": 10,
+          "mutex_group": "stage1_fanout",
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P91.SelA_S",
+                "P91.SelB_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 2,
+              "val_key": "V4"
+            }
+          ]
+        },
+        {
+          "t": 95,
+          "rule": "R2_AND_auth_loop5_heal",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 0,
+              "val_key": "V1"
+            },
+            {
+              "kind": "pulse",
+              "targets": [
+                "P96.ZD"
+              ],
+              "delay": 15
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P96.SelA_R"
+              ],
+              "delay": 16,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 115,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P99.SelM_S"
+              ],
+              "delay": 128,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 252,
+          "rule": "R3_P1_trigger_R3",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 294,
+          "rule": "R4_LTM_verify_R4",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P93.SelA_R",
+                "P93.SelB_R",
+                "P93.SelC_R"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P94.SelE2_R"
+              ],
+              "delay": 18,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 35,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 388,
+          "rule": "R5_AND_NOT_archive_P90",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P90.Sel0_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P93.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P93.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelP_S",
+          "count": 12
+        },
+        {
+          "t": 31,
+          "sym": "P95.S2",
+          "count": 14
+        },
+        {
+          "t": 31,
+          "sym": "P96.SA",
+          "count": 87
+        },
+        {
+          "t": 32,
+          "sym": "P93.SA",
+          "count": 275
+        },
+        {
+          "t": 32,
+          "sym": "P93.SB",
+          "count": 275
+        },
+        {
+          "t": 32,
+          "sym": "P95.S1",
+          "count": 548
+        },
+        {
+          "t": 32,
+          "sym": "P96.SP",
+          "count": 93
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 545
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 42,
+          "sym": "P93.F3",
+          "count": 17
+        },
+        {
+          "t": 53,
+          "sym": "P95.SUR",
+          "count": 32
+        },
+        {
+          "t": 54,
+          "sym": "P95.W",
+          "count": 526
+        },
+        {
+          "t": 58,
+          "sym": "P91.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P91.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P92.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P92.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P92.SelC_S",
+          "count": 12
+        },
+        {
+          "t": 64,
+          "sym": "P92.SA",
+          "count": 516
+        },
+        {
+          "t": 67,
+          "sym": "P92.SC",
+          "count": 513
+        },
+        {
+          "t": 68,
+          "sym": "P91.SB",
+          "count": 512
+        },
+        {
+          "t": 69,
+          "sym": "P91.SA",
+          "count": 511
+        },
+        {
+          "t": 69,
+          "sym": "P92.SB",
+          "count": 511
+        },
+        {
+          "t": 76,
+          "sym": "P92.F2",
+          "count": 33
+        },
+        {
+          "t": 77,
+          "sym": "P92.F3",
+          "count": 31
+        },
+        {
+          "t": 78,
+          "sym": "P91.Z",
+          "count": 31
+        },
+        {
+          "t": 78,
+          "sym": "P92.Fall",
+          "count": 25
+        },
+        {
+          "t": 79,
+          "sym": "P92.F1",
+          "count": 31
+        },
+        {
+          "t": 96,
+          "sym": "P97.SelC1_S",
+          "count": 47
+        },
+        {
+          "t": 109,
+          "sym": "P97.SC1",
+          "count": 52
+        },
+        {
+          "t": 110,
+          "sym": "P96.ZD",
+          "count": 470
+        },
+        {
+          "t": 111,
+          "sym": "P96.SelA_R",
+          "count": 12
+        },
+        {
+          "t": 124,
+          "sym": "P96.X1",
+          "count": 1
+        },
+        {
+          "t": 125,
+          "sym": "P96.SUR",
+          "count": 1
+        },
+        {
+          "t": 126,
+          "sym": "P96.W",
+          "count": 454
+        },
+        {
+          "t": 126,
+          "sym": "P97.ZD",
+          "count": 454
+        },
+        {
+          "t": 127,
+          "sym": "P97.NotE1",
+          "count": 453
+        },
+        {
+          "t": 127,
+          "sym": "P97.NotE2",
+          "count": 167
+        },
+        {
+          "t": 127,
+          "sym": "P97.NotE3",
+          "count": 453
+        },
+        {
+          "t": 133,
+          "sym": "P97.D1",
+          "count": 4
+        },
+        {
+          "t": 134,
+          "sym": "P97.SC2",
+          "count": 263
+        },
+        {
+          "t": 142,
+          "sym": "P97.D2",
+          "count": 3
+        },
+        {
+          "t": 143,
+          "sym": "P97.SC3",
+          "count": 25
+        },
+        {
+          "t": 152,
+          "sym": "P97.D3",
+          "count": 3
+        },
+        {
+          "t": 153,
+          "sym": "P93.SC",
+          "count": 154
+        },
+        {
+          "t": 153,
+          "sym": "P94.SY",
+          "count": 140
+        },
+        {
+          "t": 153,
+          "sym": "P97.FAIL",
+          "count": 427
+        },
+        {
+          "t": 153,
+          "sym": "P99.REV",
+          "count": 3
+        },
+        {
+          "t": 159,
+          "sym": "P93.F2",
+          "count": 10
+        },
+        {
+          "t": 162,
+          "sym": "P93.F1",
+          "count": 9
+        },
+        {
+          "t": 174,
+          "sym": "P93.Fall",
+          "count": 7
+        },
+        {
+          "t": 175,
+          "sym": "P94.SE2",
+          "count": 148
+        },
+        {
+          "t": 181,
+          "sym": "P94.A2",
+          "count": 7
+        },
+        {
+          "t": 223,
+          "sym": "P99.SelM_S",
+          "count": 12
+        },
+        {
+          "t": 234,
+          "sym": "P99.STM",
+          "count": 117
+        },
+        {
+          "t": 249,
+          "sym": "P99.G_P1",
+          "count": 2
+        },
+        {
+          "t": 250,
+          "sym": "P99.P1",
+          "count": 101
+        },
+        {
+          "t": 286,
+          "sym": "P99.T1",
+          "count": 38
+        },
+        {
+          "t": 291,
+          "sym": "P99.G_LTM",
+          "count": 1
+        },
+        {
+          "t": 292,
+          "sym": "P99.LTM",
+          "count": 288
+        },
+        {
+          "t": 293,
+          "sym": "P97.SE2",
+          "count": 287
+        },
+        {
+          "t": 295,
+          "sym": "P93.SelA_R",
+          "count": 11
+        },
+        {
+          "t": 295,
+          "sym": "P93.SelB_R",
+          "count": 11
+        },
+        {
+          "t": 295,
+          "sym": "P93.SelC_R",
+          "count": 11
+        },
+        {
+          "t": 312,
+          "sym": "P94.SelE2_R",
+          "count": 12
+        },
+        {
+          "t": 335,
+          "sym": "P99.T2",
+          "count": 16
+        },
+        {
+          "t": 350,
+          "sym": "P99.T3",
+          "count": 1
+        },
+        {
+          "t": 354,
+          "sym": "P97.A2",
+          "count": 14
+        },
+        {
+          "t": 390,
+          "sym": "P90.Sel0_S",
+          "count": 12
+        },
+        {
+          "t": 400,
+          "sym": "P90.S0",
+          "count": 180
+        }
+      ],
+      "active_symbols": {
+        "P90.S0": {
+          "count": 180,
+          "first_t": 400,
+          "last_t": 579
+        },
+        "P90.Sel0_S": {
+          "count": 12,
+          "first_t": 390,
+          "last_t": 401
+        },
+        "P91.SA": {
+          "count": 511,
+          "first_t": 69,
+          "last_t": 579
+        },
+        "P91.SB": {
+          "count": 512,
+          "first_t": 68,
+          "last_t": 579
+        },
+        "P91.SelA_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P91.SelB_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P91.Z": {
+          "count": 31,
+          "first_t": 78,
+          "last_t": 576
+        },
+        "P92.F1": {
+          "count": 31,
+          "first_t": 79,
+          "last_t": 573
+        },
+        "P92.F2": {
+          "count": 33,
+          "first_t": 76,
+          "last_t": 579
+        },
+        "P92.F3": {
+          "count": 31,
+          "first_t": 77,
+          "last_t": 572
+        },
+        "P92.Fall": {
+          "count": 25,
+          "first_t": 78,
+          "last_t": 573
+        },
+        "P92.SA": {
+          "count": 516,
+          "first_t": 64,
+          "last_t": 579
+        },
+        "P92.SB": {
+          "count": 511,
+          "first_t": 69,
+          "last_t": 579
+        },
+        "P92.SC": {
+          "count": 513,
+          "first_t": 67,
+          "last_t": 579
+        },
+        "P92.SelA_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P92.SelB_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P92.SelC_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P93.F1": {
+          "count": 9,
+          "first_t": 162,
+          "last_t": 297
+        },
+        "P93.F2": {
+          "count": 10,
+          "first_t": 159,
+          "last_t": 307
+        },
+        "P93.F3": {
+          "count": 17,
+          "first_t": 42,
+          "last_t": 301
+        },
+        "P93.Fall": {
+          "count": 7,
+          "first_t": 174,
+          "last_t": 287
+        },
+        "P93.SA": {
+          "count": 275,
+          "first_t": 32,
+          "last_t": 306
+        },
+        "P93.SB": {
+          "count": 275,
+          "first_t": 32,
+          "last_t": 306
+        },
+        "P93.SC": {
+          "count": 154,
+          "first_t": 153,
+          "last_t": 306
+        },
+        "P93.SelA_R": {
+          "count": 11,
+          "first_t": 295,
+          "last_t": 305
+        },
+        "P93.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelB_R": {
+          "count": 11,
+          "first_t": 295,
+          "last_t": 305
+        },
+        "P93.SelB_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelC_R": {
+          "count": 11,
+          "first_t": 295,
+          "last_t": 305
+        },
+        "P94.A2": {
+          "count": 7,
+          "first_t": 181,
+          "last_t": 283
+        },
+        "P94.SE2": {
+          "count": 148,
+          "first_t": 175,
+          "last_t": 322
+        },
+        "P94.SY": {
+          "count": 140,
+          "first_t": 153,
+          "last_t": 292
+        },
+        "P94.SelE2_R": {
+          "count": 12,
+          "first_t": 312,
+          "last_t": 323
+        },
+        "P95.S1": {
+          "count": 548,
+          "first_t": 32,
+          "last_t": 579
+        },
+        "P95.S2": {
+          "count": 14,
+          "first_t": 31,
+          "last_t": 44
+        },
+        "P95.SUR": {
+          "count": 32,
+          "first_t": 53,
+          "last_t": 579
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 526,
+          "first_t": 54,
+          "last_t": 579
+        },
+        "P95.ZD": {
+          "count": 545,
+          "first_t": 35,
+          "last_t": 579
+        },
+        "P96.SA": {
+          "count": 87,
+          "first_t": 31,
+          "last_t": 117
+        },
+        "P96.SP": {
+          "count": 93,
+          "first_t": 32,
+          "last_t": 124
+        },
+        "P96.SUR": {
+          "count": 1,
+          "first_t": 125,
+          "last_t": 125
+        },
+        "P96.SelA_R": {
+          "count": 12,
+          "first_t": 111,
+          "last_t": 122
+        },
+        "P96.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.SelP_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.W": {
+          "count": 454,
+          "first_t": 126,
+          "last_t": 579
+        },
+        "P96.X1": {
+          "count": 1,
+          "first_t": 124,
+          "last_t": 124
+        },
+        "P96.ZD": {
+          "count": 470,
+          "first_t": 110,
+          "last_t": 579
+        },
+        "P97.A2": {
+          "count": 14,
+          "first_t": 354,
+          "last_t": 571
+        },
+        "P97.D1": {
+          "count": 4,
+          "first_t": 133,
+          "last_t": 345
+        },
+        "P97.D2": {
+          "count": 3,
+          "first_t": 142,
+          "last_t": 281
+        },
+        "P97.D3": {
+          "count": 3,
+          "first_t": 152,
+          "last_t": 289
+        },
+        "P97.FAIL": {
+          "count": 427,
+          "first_t": 153,
+          "last_t": 579
+        },
+        "P97.NotE1": {
+          "count": 453,
+          "first_t": 127,
+          "last_t": 579
+        },
+        "P97.NotE2": {
+          "count": 167,
+          "first_t": 127,
+          "last_t": 293
+        },
+        "P97.NotE3": {
+          "count": 453,
+          "first_t": 127,
+          "last_t": 579
+        },
+        "P97.SC1": {
+          "count": 52,
+          "first_t": 109,
+          "last_t": 345
+        },
+        "P97.SC2": {
+          "count": 263,
+          "first_t": 134,
+          "last_t": 579
+        },
+        "P97.SC3": {
+          "count": 25,
+          "first_t": 143,
+          "last_t": 289
+        },
+        "P97.SE2": {
+          "count": 287,
+          "first_t": 293,
+          "last_t": 579
+        },
+        "P97.SelC1_S": {
+          "count": 47,
+          "first_t": 96,
+          "last_t": 340
+        },
+        "P97.ZD": {
+          "count": 454,
+          "first_t": 126,
+          "last_t": 579
+        },
+        "P99.G_LTM": {
+          "count": 1,
+          "first_t": 291,
+          "last_t": 291
+        },
+        "P99.G_P1": {
+          "count": 2,
+          "first_t": 249,
+          "last_t": 291
+        },
+        "P99.LTM": {
+          "count": 288,
+          "first_t": 292,
+          "last_t": 579
+        },
+        "P99.P1": {
+          "count": 101,
+          "first_t": 250,
+          "last_t": 350
+        },
+        "P99.REV": {
+          "count": 3,
+          "first_t": 153,
+          "last_t": 290
+        },
+        "P99.STM": {
+          "count": 117,
+          "first_t": 234,
+          "last_t": 350
+        },
+        "P99.SelM_S": {
+          "count": 12,
+          "first_t": 223,
+          "last_t": 234
+        },
+        "P99.T1": {
+          "count": 38,
+          "first_t": 286,
+          "last_t": 350
+        },
+        "P99.T2": {
+          "count": 16,
+          "first_t": 335,
+          "last_t": 350
+        },
+        "P99.T3": {
+          "count": 1,
+          "first_t": 350,
+          "last_t": 350
+        }
+      }
+    },
+    "AMP006_ALL9_WORKFLOW_S22": {
+      "program": "ALL9_WORKFLOW",
+      "steps": 580,
+      "noise": {
+        "amp": 0.06,
+        "hz": 1.2,
+        "seed": 22
+      },
+      "elapsed_s": 2.579,
+      "total_spikes": 13727,
+      "idle_spikes": 0,
+      "rule_fires": 5,
+      "watchdog_retries": 1,
+      "mutex_blocked_total": 524,
+      "mutex_blocked_by_rule": {
+        "stage1_fanout:R1_LOW_noise_conflict": 524
+      },
+      "fire_timeline": [
+        {
+          "t": 56,
+          "event": "R1_P95_fanout_P91_P92"
+        },
+        {
+          "t": 106,
+          "event": "WD:WD_P92_retry"
+        },
+        {
+          "t": 146,
+          "event": "R2_AND_auth_loop5_heal"
+        },
+        {
+          "t": 300,
+          "event": "R3_P1_trigger_R3"
+        },
+        {
+          "t": 342,
+          "event": "R4_LTM_verify_R4"
+        },
+        {
+          "t": 438,
+          "event": "R5_AND_NOT_archive_P90"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 56,
+          "rule": "R1_P95_fanout_P91_P92",
+          "priority": 10,
+          "mutex_group": "stage1_fanout",
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P91.SelA_S",
+                "P91.SelB_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 2,
+              "val_key": "V4"
+            }
+          ]
+        },
+        {
+          "t": 146,
+          "rule": "R2_AND_auth_loop5_heal",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 0,
+              "val_key": "V1"
+            },
+            {
+              "kind": "pulse",
+              "targets": [
+                "P96.ZD"
+              ],
+              "delay": 15
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P96.SelA_R"
+              ],
+              "delay": 16,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 115,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P99.SelM_S"
+              ],
+              "delay": 128,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 300,
+          "rule": "R3_P1_trigger_R3",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 342,
+          "rule": "R4_LTM_verify_R4",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P93.SelA_R",
+                "P93.SelB_R",
+                "P93.SelC_R"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P94.SelE2_R"
+              ],
+              "delay": 18,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 35,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 438,
+          "rule": "R5_AND_NOT_archive_P90",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P90.Sel0_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [
+        {
+          "t": 106,
+          "watchdog": "WD_P92_retry",
+          "watch_rule": "R1_P95_fanout_P91_P92",
+          "expect_sym": "P92.Fall",
+          "mode": "event",
+          "retry_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            }
+          ]
+        }
+      ],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P93.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P93.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelP_S",
+          "count": 12
+        },
+        {
+          "t": 26,
+          "sym": "P95.S1",
+          "count": 554
+        },
+        {
+          "t": 29,
+          "sym": "P96.SA",
+          "count": 145
+        },
+        {
+          "t": 30,
+          "sym": "P93.SB",
+          "count": 325
+        },
+        {
+          "t": 32,
+          "sym": "P93.SA",
+          "count": 323
+        },
+        {
+          "t": 32,
+          "sym": "P95.S2",
+          "count": 12
+        },
+        {
+          "t": 32,
+          "sym": "P96.SP",
+          "count": 159
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 545
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 41,
+          "sym": "P93.F3",
+          "count": 20
+        },
+        {
+          "t": 53,
+          "sym": "P95.SUR",
+          "count": 31
+        },
+        {
+          "t": 54,
+          "sym": "P95.W",
+          "count": 526
+        },
+        {
+          "t": 58,
+          "sym": "P91.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P91.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 58,
+          "sym": "P92.SelA_S",
+          "count": 23
+        },
+        {
+          "t": 58,
+          "sym": "P92.SelB_S",
+          "count": 23
+        },
+        {
+          "t": 58,
+          "sym": "P92.SelC_S",
+          "count": 23
+        },
+        {
+          "t": 68,
+          "sym": "P91.SA",
+          "count": 512
+        },
+        {
+          "t": 68,
+          "sym": "P92.SB",
+          "count": 512
+        },
+        {
+          "t": 69,
+          "sym": "P91.SB",
+          "count": 511
+        },
+        {
+          "t": 69,
+          "sym": "P92.SC",
+          "count": 466
+        },
+        {
+          "t": 70,
+          "sym": "P92.SA",
+          "count": 510
+        },
+        {
+          "t": 79,
+          "sym": "P91.Z",
+          "count": 30
+        },
+        {
+          "t": 79,
+          "sym": "P92.F3",
+          "count": 31
+        },
+        {
+          "t": 89,
+          "sym": "P93.Fall",
+          "count": 9
+        },
+        {
+          "t": 90,
+          "sym": "P94.SE2",
+          "count": 279
+        },
+        {
+          "t": 124,
+          "sym": "P92.F1",
+          "count": 28
+        },
+        {
+          "t": 124,
+          "sym": "P92.F2",
+          "count": 29
+        },
+        {
+          "t": 129,
+          "sym": "P92.Fall",
+          "count": 24
+        },
+        {
+          "t": 147,
+          "sym": "P97.SelC1_S",
+          "count": 47
+        },
+        {
+          "t": 158,
+          "sym": "P97.SC1",
+          "count": 55
+        },
+        {
+          "t": 161,
+          "sym": "P96.ZD",
+          "count": 419
+        },
+        {
+          "t": 162,
+          "sym": "P96.SelA_R",
+          "count": 12
+        },
+        {
+          "t": 182,
+          "sym": "P96.X1",
+          "count": 2
+        },
+        {
+          "t": 183,
+          "sym": "P96.SUR",
+          "count": 3
+        },
+        {
+          "t": 184,
+          "sym": "P96.W",
+          "count": 396
+        },
+        {
+          "t": 184,
+          "sym": "P97.ZD",
+          "count": 396
+        },
+        {
+          "t": 185,
+          "sym": "P97.NotE1",
+          "count": 395
+        },
+        {
+          "t": 185,
+          "sym": "P97.NotE2",
+          "count": 157
+        },
+        {
+          "t": 185,
+          "sym": "P97.NotE3",
+          "count": 395
+        },
+        {
+          "t": 188,
+          "sym": "P97.D1",
+          "count": 4
+        },
+        {
+          "t": 189,
+          "sym": "P97.SC2",
+          "count": 211
+        },
+        {
+          "t": 199,
+          "sym": "P97.D2",
+          "count": 3
+        },
+        {
+          "t": 200,
+          "sym": "P97.SC3",
+          "count": 26
+        },
+        {
+          "t": 208,
+          "sym": "P97.D3",
+          "count": 3
+        },
+        {
+          "t": 209,
+          "sym": "P93.SC",
+          "count": 145
+        },
+        {
+          "t": 209,
+          "sym": "P94.SY",
+          "count": 132
+        },
+        {
+          "t": 209,
+          "sym": "P97.FAIL",
+          "count": 371
+        },
+        {
+          "t": 209,
+          "sym": "P99.REV",
+          "count": 3
+        },
+        {
+          "t": 216,
+          "sym": "P94.A2",
+          "count": 8
+        },
+        {
+          "t": 218,
+          "sym": "P93.F1",
+          "count": 9
+        },
+        {
+          "t": 218,
+          "sym": "P93.F2",
+          "count": 9
+        },
+        {
+          "t": 274,
+          "sym": "P99.SelM_S",
+          "count": 12
+        },
+        {
+          "t": 281,
+          "sym": "P96.X2",
+          "count": 1
+        },
+        {
+          "t": 285,
+          "sym": "P99.STM",
+          "count": 114
+        },
+        {
+          "t": 297,
+          "sym": "P99.G_P1",
+          "count": 2
+        },
+        {
+          "t": 298,
+          "sym": "P99.P1",
+          "count": 101
+        },
+        {
+          "t": 333,
+          "sym": "P99.T1",
+          "count": 38
+        },
+        {
+          "t": 339,
+          "sym": "P99.G_LTM",
+          "count": 1
+        },
+        {
+          "t": 340,
+          "sym": "P99.LTM",
+          "count": 240
+        },
+        {
+          "t": 341,
+          "sym": "P97.SE2",
+          "count": 239
+        },
+        {
+          "t": 343,
+          "sym": "P93.SelA_R",
+          "count": 11
+        },
+        {
+          "t": 343,
+          "sym": "P93.SelB_R",
+          "count": 11
+        },
+        {
+          "t": 343,
+          "sym": "P93.SelC_R",
+          "count": 11
+        },
+        {
+          "t": 360,
+          "sym": "P94.SelE2_R",
+          "count": 12
+        },
+        {
+          "t": 383,
+          "sym": "P99.T2",
+          "count": 16
+        },
+        {
+          "t": 398,
+          "sym": "P99.T3",
+          "count": 1
+        },
+        {
+          "t": 404,
+          "sym": "P97.A2",
+          "count": 11
+        },
+        {
+          "t": 440,
+          "sym": "P90.Sel0_S",
+          "count": 12
+        },
+        {
+          "t": 453,
+          "sym": "P90.S0",
+          "count": 127
+        }
+      ],
+      "active_symbols": {
+        "P90.S0": {
+          "count": 127,
+          "first_t": 453,
+          "last_t": 579
+        },
+        "P90.Sel0_S": {
+          "count": 12,
+          "first_t": 440,
+          "last_t": 451
+        },
+        "P91.SA": {
+          "count": 512,
+          "first_t": 68,
+          "last_t": 579
+        },
+        "P91.SB": {
+          "count": 511,
+          "first_t": 69,
+          "last_t": 579
+        },
+        "P91.SelA_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P91.SelB_S": {
+          "count": 12,
+          "first_t": 58,
+          "last_t": 69
+        },
+        "P91.Z": {
+          "count": 30,
+          "first_t": 79,
+          "last_t": 564
+        },
+        "P92.F1": {
+          "count": 28,
+          "first_t": 124,
+          "last_t": 570
+        },
+        "P92.F2": {
+          "count": 29,
+          "first_t": 124,
+          "last_t": 566
+        },
+        "P92.F3": {
+          "count": 31,
+          "first_t": 79,
+          "last_t": 579
+        },
+        "P92.Fall": {
+          "count": 24,
+          "first_t": 129,
+          "last_t": 563
+        },
+        "P92.SA": {
+          "count": 510,
+          "first_t": 70,
+          "last_t": 579
+        },
+        "P92.SB": {
+          "count": 512,
+          "first_t": 68,
+          "last_t": 579
+        },
+        "P92.SC": {
+          "count": 466,
+          "first_t": 69,
+          "last_t": 579
+        },
+        "P92.SelA_S": {
+          "count": 23,
+          "first_t": 58,
+          "last_t": 117
+        },
+        "P92.SelB_S": {
+          "count": 23,
+          "first_t": 58,
+          "last_t": 117
+        },
+        "P92.SelC_S": {
+          "count": 23,
+          "first_t": 58,
+          "last_t": 117
+        },
+        "P93.F1": {
+          "count": 9,
+          "first_t": 218,
+          "last_t": 354
+        },
+        "P93.F2": {
+          "count": 9,
+          "first_t": 218,
+          "last_t": 344
+        },
+        "P93.F3": {
+          "count": 20,
+          "first_t": 41,
+          "last_t": 354
+        },
+        "P93.Fall": {
+          "count": 9,
+          "first_t": 89,
+          "last_t": 338
+        },
+        "P93.SA": {
+          "count": 323,
+          "first_t": 32,
+          "last_t": 354
+        },
+        "P93.SB": {
+          "count": 325,
+          "first_t": 30,
+          "last_t": 354
+        },
+        "P93.SC": {
+          "count": 145,
+          "first_t": 209,
+          "last_t": 353
+        },
+        "P93.SelA_R": {
+          "count": 11,
+          "first_t": 343,
+          "last_t": 353
+        },
+        "P93.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelB_R": {
+          "count": 11,
+          "first_t": 343,
+          "last_t": 353
+        },
+        "P93.SelB_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelC_R": {
+          "count": 11,
+          "first_t": 343,
+          "last_t": 353
+        },
+        "P94.A2": {
+          "count": 8,
+          "first_t": 216,
+          "last_t": 331
+        },
+        "P94.SE2": {
+          "count": 279,
+          "first_t": 90,
+          "last_t": 368
+        },
+        "P94.SY": {
+          "count": 132,
+          "first_t": 209,
+          "last_t": 340
+        },
+        "P94.SelE2_R": {
+          "count": 12,
+          "first_t": 360,
+          "last_t": 371
+        },
+        "P95.S1": {
+          "count": 554,
+          "first_t": 26,
+          "last_t": 579
+        },
+        "P95.S2": {
+          "count": 12,
+          "first_t": 32,
+          "last_t": 43
+        },
+        "P95.SUR": {
+          "count": 31,
+          "first_t": 53,
+          "last_t": 566
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 526,
+          "first_t": 54,
+          "last_t": 579
+        },
+        "P95.ZD": {
+          "count": 545,
+          "first_t": 35,
+          "last_t": 579
+        },
+        "P96.SA": {
+          "count": 145,
+          "first_t": 29,
+          "last_t": 173
+        },
+        "P96.SP": {
+          "count": 159,
+          "first_t": 32,
+          "last_t": 289
+        },
+        "P96.SUR": {
+          "count": 3,
+          "first_t": 183,
+          "last_t": 290
+        },
+        "P96.SelA_R": {
+          "count": 12,
+          "first_t": 162,
+          "last_t": 173
+        },
+        "P96.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.SelP_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.W": {
+          "count": 396,
+          "first_t": 184,
+          "last_t": 579
+        },
+        "P96.X1": {
+          "count": 2,
+          "first_t": 182,
+          "last_t": 289
+        },
+        "P96.X2": {
+          "count": 1,
+          "first_t": 281,
+          "last_t": 281
+        },
+        "P96.ZD": {
+          "count": 419,
+          "first_t": 161,
+          "last_t": 579
+        },
+        "P97.A2": {
+          "count": 11,
+          "first_t": 404,
+          "last_t": 567
+        },
+        "P97.D1": {
+          "count": 4,
+          "first_t": 188,
+          "last_t": 396
+        },
+        "P97.D2": {
+          "count": 3,
+          "first_t": 199,
+          "last_t": 329
+        },
+        "P97.D3": {
+          "count": 3,
+          "first_t": 208,
+          "last_t": 337
+        },
+        "P97.FAIL": {
+          "count": 371,
+          "first_t": 209,
+          "last_t": 579
+        },
+        "P97.NotE1": {
+          "count": 395,
+          "first_t": 185,
+          "last_t": 579
+        },
+        "P97.NotE2": {
+          "count": 157,
+          "first_t": 185,
+          "last_t": 341
+        },
+        "P97.NotE3": {
+          "count": 395,
+          "first_t": 185,
+          "last_t": 579
+        },
+        "P97.SC1": {
+          "count": 55,
+          "first_t": 158,
+          "last_t": 396
+        },
+        "P97.SC2": {
+          "count": 211,
+          "first_t": 189,
+          "last_t": 579
+        },
+        "P97.SC3": {
+          "count": 26,
+          "first_t": 200,
+          "last_t": 337
+        },
+        "P97.SE2": {
+          "count": 239,
+          "first_t": 341,
+          "last_t": 579
+        },
+        "P97.SelC1_S": {
+          "count": 47,
+          "first_t": 147,
+          "last_t": 388
+        },
+        "P97.ZD": {
+          "count": 396,
+          "first_t": 184,
+          "last_t": 579
+        },
+        "P99.G_LTM": {
+          "count": 1,
+          "first_t": 339,
+          "last_t": 339
+        },
+        "P99.G_P1": {
+          "count": 2,
+          "first_t": 297,
+          "last_t": 339
+        },
+        "P99.LTM": {
+          "count": 240,
+          "first_t": 340,
+          "last_t": 579
+        },
+        "P99.P1": {
+          "count": 101,
+          "first_t": 298,
+          "last_t": 398
+        },
+        "P99.REV": {
+          "count": 3,
+          "first_t": 209,
+          "last_t": 338
+        },
+        "P99.STM": {
+          "count": 114,
+          "first_t": 285,
+          "last_t": 398
+        },
+        "P99.SelM_S": {
+          "count": 12,
+          "first_t": 274,
+          "last_t": 285
+        },
+        "P99.T1": {
+          "count": 38,
+          "first_t": 333,
+          "last_t": 398
+        },
+        "P99.T2": {
+          "count": 16,
+          "first_t": 383,
+          "last_t": 398
+        },
+        "P99.T3": {
+          "count": 1,
+          "first_t": 398,
+          "last_t": 398
+        }
+      }
+    },
+    "AMP006_ALL9_WORKFLOW_S55": {
+      "program": "ALL9_WORKFLOW",
+      "steps": 580,
+      "noise": {
+        "amp": 0.06,
+        "hz": 1.2,
+        "seed": 55
+      },
+      "elapsed_s": 2.5927,
+      "total_spikes": 14548,
+      "idle_spikes": 0,
+      "rule_fires": 5,
+      "watchdog_retries": 1,
+      "mutex_blocked_total": 522,
+      "mutex_blocked_by_rule": {
+        "stage1_fanout:R1_LOW_noise_conflict": 522
+      },
+      "fire_timeline": [
+        {
+          "t": 58,
+          "event": "R1_P95_fanout_P91_P92"
+        },
+        {
+          "t": 108,
+          "event": "WD:WD_P92_retry"
+        },
+        {
+          "t": 110,
+          "event": "R2_AND_auth_loop5_heal"
+        },
+        {
+          "t": 258,
+          "event": "R3_P1_trigger_R3"
+        },
+        {
+          "t": 304,
+          "event": "R4_LTM_verify_R4"
+        },
+        {
+          "t": 399,
+          "event": "R5_AND_NOT_archive_P90"
+        }
+      ],
+      "rule_events": [
+        {
+          "t": 58,
+          "rule": "R1_P95_fanout_P91_P92",
+          "priority": 10,
+          "mutex_group": "stage1_fanout",
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P91.SelA_S",
+                "P91.SelB_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 2,
+              "val_key": "V4"
+            }
+          ]
+        },
+        {
+          "t": 110,
+          "rule": "R2_AND_auth_loop5_heal",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 0,
+              "val_key": "V1"
+            },
+            {
+              "kind": "pulse",
+              "targets": [
+                "P96.ZD"
+              ],
+              "delay": 15
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P96.SelA_R"
+              ],
+              "delay": 16,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 115,
+              "val_key": "V1"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P99.SelM_S"
+              ],
+              "delay": 128,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 258,
+          "rule": "R3_P1_trigger_R3",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 304,
+          "rule": "R4_LTM_verify_R4",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P93.SelA_R",
+                "P93.SelB_R",
+                "P93.SelC_R"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P94.SelE2_R"
+              ],
+              "delay": 18,
+              "val_key": "V4"
+            },
+            {
+              "kind": "write",
+              "targets": [
+                "P97.SelC1_S"
+              ],
+              "delay": 35,
+              "val_key": "V1"
+            }
+          ]
+        },
+        {
+          "t": 399,
+          "rule": "R5_AND_NOT_archive_P90",
+          "priority": 10,
+          "mutex_group": null,
+          "fire_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P90.Sel0_S"
+              ],
+              "delay": 2,
+              "val_key": "V1"
+            }
+          ]
+        }
+      ],
+      "watchdog_events": [
+        {
+          "t": 108,
+          "watchdog": "WD_P92_retry",
+          "watch_rule": "R1_P95_fanout_P91_P92",
+          "expect_sym": "P92.Fall",
+          "mode": "event",
+          "retry_index": 1,
+          "actions": [
+            {
+              "kind": "write",
+              "targets": [
+                "P92.SelA_S",
+                "P92.SelB_S",
+                "P92.SelC_S"
+              ],
+              "delay": 0,
+              "val_key": "V4"
+            }
+          ]
+        }
+      ],
+      "first_spike_timeline": [
+        {
+          "t": 19,
+          "sym": "P93.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P93.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel1_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P95.Sel2_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 19,
+          "sym": "P96.SelP_S",
+          "count": 12
+        },
+        {
+          "t": 26,
+          "sym": "P95.S1",
+          "count": 554
+        },
+        {
+          "t": 31,
+          "sym": "P93.SA",
+          "count": 286
+        },
+        {
+          "t": 31,
+          "sym": "P93.SB",
+          "count": 284
+        },
+        {
+          "t": 31,
+          "sym": "P96.SP",
+          "count": 118
+        },
+        {
+          "t": 32,
+          "sym": "P95.S2",
+          "count": 16
+        },
+        {
+          "t": 32,
+          "sym": "P96.SA",
+          "count": 104
+        },
+        {
+          "t": 35,
+          "sym": "P95.ZD",
+          "count": 545
+        },
+        {
+          "t": 36,
+          "sym": "P95.Sel2_R",
+          "count": 12
+        },
+        {
+          "t": 40,
+          "sym": "P93.F3",
+          "count": 17
+        },
+        {
+          "t": 49,
+          "sym": "P96.X2",
+          "count": 2
+        },
+        {
+          "t": 50,
+          "sym": "P96.SUR",
+          "count": 4
+        },
+        {
+          "t": 51,
+          "sym": "P96.W",
+          "count": 529
+        },
+        {
+          "t": 51,
+          "sym": "P97.ZD",
+          "count": 529
+        },
+        {
+          "t": 52,
+          "sym": "P97.NotE1",
+          "count": 528
+        },
+        {
+          "t": 52,
+          "sym": "P97.NotE2",
+          "count": 252
+        },
+        {
+          "t": 52,
+          "sym": "P97.NotE3",
+          "count": 528
+        },
+        {
+          "t": 55,
+          "sym": "P95.SUR",
+          "count": 31
+        },
+        {
+          "t": 56,
+          "sym": "P95.W",
+          "count": 524
+        },
+        {
+          "t": 60,
+          "sym": "P91.SelA_S",
+          "count": 12
+        },
+        {
+          "t": 60,
+          "sym": "P91.SelB_S",
+          "count": 12
+        },
+        {
+          "t": 60,
+          "sym": "P92.SelA_S",
+          "count": 23
+        },
+        {
+          "t": 60,
+          "sym": "P92.SelB_S",
+          "count": 23
+        },
+        {
+          "t": 60,
+          "sym": "P92.SelC_S",
+          "count": 23
+        },
+        {
+          "t": 68,
+          "sym": "P92.SB",
+          "count": 512
+        },
+        {
+          "t": 71,
+          "sym": "P91.SA",
+          "count": 509
+        },
+        {
+          "t": 71,
+          "sym": "P91.SB",
+          "count": 509
+        },
+        {
+          "t": 72,
+          "sym": "P92.SA",
+          "count": 508
+        },
+        {
+          "t": 72,
+          "sym": "P92.SC",
+          "count": 508
+        },
+        {
+          "t": 79,
+          "sym": "P92.F1",
+          "count": 33
+        },
+        {
+          "t": 79,
+          "sym": "P92.F3",
+          "count": 31
+        },
+        {
+          "t": 80,
+          "sym": "P92.F2",
+          "count": 32
+        },
+        {
+          "t": 80,
+          "sym": "P92.Fall",
+          "count": 25
+        },
+        {
+          "t": 81,
+          "sym": "P91.Z",
+          "count": 31
+        },
+        {
+          "t": 111,
+          "sym": "P97.SelC1_S",
+          "count": 47
+        },
+        {
+          "t": 119,
+          "sym": "P97.SC1",
+          "count": 37
+        },
+        {
+          "t": 125,
+          "sym": "P96.ZD",
+          "count": 455
+        },
+        {
+          "t": 126,
+          "sym": "P96.SelA_R",
+          "count": 12
+        },
+        {
+          "t": 128,
+          "sym": "P97.D1",
+          "count": 4
+        },
+        {
+          "t": 129,
+          "sym": "P97.SC2",
+          "count": 250
+        },
+        {
+          "t": 138,
+          "sym": "P97.D2",
+          "count": 3
+        },
+        {
+          "t": 139,
+          "sym": "P97.SC3",
+          "count": 21
+        },
+        {
+          "t": 140,
+          "sym": "P96.X1",
+          "count": 2
+        },
+        {
+          "t": 145,
+          "sym": "P97.D3",
+          "count": 3
+        },
+        {
+          "t": 146,
+          "sym": "P93.SC",
+          "count": 170
+        },
+        {
+          "t": 146,
+          "sym": "P94.SY",
+          "count": 157
+        },
+        {
+          "t": 146,
+          "sym": "P97.FAIL",
+          "count": 434
+        },
+        {
+          "t": 146,
+          "sym": "P99.REV",
+          "count": 3
+        },
+        {
+          "t": 154,
+          "sym": "P93.Fall",
+          "count": 10
+        },
+        {
+          "t": 155,
+          "sym": "P93.F1",
+          "count": 10
+        },
+        {
+          "t": 155,
+          "sym": "P93.F2",
+          "count": 10
+        },
+        {
+          "t": 155,
+          "sym": "P94.SE2",
+          "count": 177
+        },
+        {
+          "t": 162,
+          "sym": "P94.A2",
+          "count": 9
+        },
+        {
+          "t": 238,
+          "sym": "P99.SelM_S",
+          "count": 12
+        },
+        {
+          "t": 244,
+          "sym": "P99.STM",
+          "count": 120
+        },
+        {
+          "t": 255,
+          "sym": "P99.G_P1",
+          "count": 2
+        },
+        {
+          "t": 256,
+          "sym": "P99.P1",
+          "count": 108
+        },
+        {
+          "t": 291,
+          "sym": "P99.T1",
+          "count": 39
+        },
+        {
+          "t": 301,
+          "sym": "P99.G_LTM",
+          "count": 1
+        },
+        {
+          "t": 302,
+          "sym": "P99.LTM",
+          "count": 278
+        },
+        {
+          "t": 303,
+          "sym": "P97.SE2",
+          "count": 277
+        },
+        {
+          "t": 305,
+          "sym": "P93.SelA_R",
+          "count": 11
+        },
+        {
+          "t": 305,
+          "sym": "P93.SelB_R",
+          "count": 11
+        },
+        {
+          "t": 305,
+          "sym": "P93.SelC_R",
+          "count": 11
+        },
+        {
+          "t": 322,
+          "sym": "P94.SelE2_R",
+          "count": 12
+        },
+        {
+          "t": 351,
+          "sym": "P99.T2",
+          "count": 13
+        },
+        {
+          "t": 363,
+          "sym": "P99.T3",
+          "count": 1
+        },
+        {
+          "t": 369,
+          "sym": "P97.A2",
+          "count": 14
+        },
+        {
+          "t": 401,
+          "sym": "P90.Sel0_S",
+          "count": 12
+        },
+        {
+          "t": 414,
+          "sym": "P90.S0",
+          "count": 166
+        }
+      ],
+      "active_symbols": {
+        "P90.S0": {
+          "count": 166,
+          "first_t": 414,
+          "last_t": 579
+        },
+        "P90.Sel0_S": {
+          "count": 12,
+          "first_t": 401,
+          "last_t": 412
+        },
+        "P91.SA": {
+          "count": 509,
+          "first_t": 71,
+          "last_t": 579
+        },
+        "P91.SB": {
+          "count": 509,
+          "first_t": 71,
+          "last_t": 579
+        },
+        "P91.SelA_S": {
+          "count": 12,
+          "first_t": 60,
+          "last_t": 71
+        },
+        "P91.SelB_S": {
+          "count": 12,
+          "first_t": 60,
+          "last_t": 71
+        },
+        "P91.Z": {
+          "count": 31,
+          "first_t": 81,
+          "last_t": 579
+        },
+        "P92.F1": {
+          "count": 33,
+          "first_t": 79,
+          "last_t": 572
+        },
+        "P92.F2": {
+          "count": 32,
+          "first_t": 80,
+          "last_t": 576
+        },
+        "P92.F3": {
+          "count": 31,
+          "first_t": 79,
+          "last_t": 566
+        },
+        "P92.Fall": {
+          "count": 25,
+          "first_t": 80,
+          "last_t": 567
+        },
+        "P92.SA": {
+          "count": 508,
+          "first_t": 72,
+          "last_t": 579
+        },
+        "P92.SB": {
+          "count": 512,
+          "first_t": 68,
+          "last_t": 579
+        },
+        "P92.SC": {
+          "count": 508,
+          "first_t": 72,
+          "last_t": 579
+        },
+        "P92.SelA_S": {
+          "count": 23,
+          "first_t": 60,
+          "last_t": 119
+        },
+        "P92.SelB_S": {
+          "count": 23,
+          "first_t": 60,
+          "last_t": 119
+        },
+        "P92.SelC_S": {
+          "count": 23,
+          "first_t": 60,
+          "last_t": 119
+        },
+        "P93.F1": {
+          "count": 10,
+          "first_t": 155,
+          "last_t": 302
+        },
+        "P93.F2": {
+          "count": 10,
+          "first_t": 155,
+          "last_t": 304
+        },
+        "P93.F3": {
+          "count": 17,
+          "first_t": 40,
+          "last_t": 306
+        },
+        "P93.Fall": {
+          "count": 10,
+          "first_t": 154,
+          "last_t": 307
+        },
+        "P93.SA": {
+          "count": 286,
+          "first_t": 31,
+          "last_t": 316
+        },
+        "P93.SB": {
+          "count": 284,
+          "first_t": 31,
+          "last_t": 314
+        },
+        "P93.SC": {
+          "count": 170,
+          "first_t": 146,
+          "last_t": 315
+        },
+        "P93.SelA_R": {
+          "count": 11,
+          "first_t": 305,
+          "last_t": 315
+        },
+        "P93.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelB_R": {
+          "count": 11,
+          "first_t": 305,
+          "last_t": 315
+        },
+        "P93.SelB_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P93.SelC_R": {
+          "count": 11,
+          "first_t": 305,
+          "last_t": 315
+        },
+        "P94.A2": {
+          "count": 9,
+          "first_t": 162,
+          "last_t": 297
+        },
+        "P94.SE2": {
+          "count": 177,
+          "first_t": 155,
+          "last_t": 331
+        },
+        "P94.SY": {
+          "count": 157,
+          "first_t": 146,
+          "last_t": 302
+        },
+        "P94.SelE2_R": {
+          "count": 12,
+          "first_t": 322,
+          "last_t": 333
+        },
+        "P95.S1": {
+          "count": 554,
+          "first_t": 26,
+          "last_t": 579
+        },
+        "P95.S2": {
+          "count": 16,
+          "first_t": 32,
+          "last_t": 47
+        },
+        "P95.SUR": {
+          "count": 31,
+          "first_t": 55,
+          "last_t": 574
+        },
+        "P95.Sel1_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.Sel2_R": {
+          "count": 12,
+          "first_t": 36,
+          "last_t": 47
+        },
+        "P95.Sel2_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P95.W": {
+          "count": 524,
+          "first_t": 56,
+          "last_t": 579
+        },
+        "P95.ZD": {
+          "count": 545,
+          "first_t": 35,
+          "last_t": 579
+        },
+        "P96.SA": {
+          "count": 104,
+          "first_t": 32,
+          "last_t": 135
+        },
+        "P96.SP": {
+          "count": 118,
+          "first_t": 31,
+          "last_t": 199
+        },
+        "P96.SUR": {
+          "count": 4,
+          "first_t": 50,
+          "last_t": 200
+        },
+        "P96.SelA_R": {
+          "count": 12,
+          "first_t": 126,
+          "last_t": 137
+        },
+        "P96.SelA_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.SelP_S": {
+          "count": 12,
+          "first_t": 19,
+          "last_t": 30
+        },
+        "P96.W": {
+          "count": 529,
+          "first_t": 51,
+          "last_t": 579
+        },
+        "P96.X1": {
+          "count": 2,
+          "first_t": 140,
+          "last_t": 199
+        },
+        "P96.X2": {
+          "count": 2,
+          "first_t": 49,
+          "last_t": 191
+        },
+        "P96.ZD": {
+          "count": 455,
+          "first_t": 125,
+          "last_t": 579
+        },
+        "P97.A2": {
+          "count": 14,
+          "first_t": 369,
+          "last_t": 574
+        },
+        "P97.D1": {
+          "count": 4,
+          "first_t": 128,
+          "last_t": 359
+        },
+        "P97.D2": {
+          "count": 3,
+          "first_t": 138,
+          "last_t": 289
+        },
+        "P97.D3": {
+          "count": 3,
+          "first_t": 145,
+          "last_t": 299
+        },
+        "P97.FAIL": {
+          "count": 434,
+          "first_t": 146,
+          "last_t": 579
+        },
+        "P97.NotE1": {
+          "count": 528,
+          "first_t": 52,
+          "last_t": 579
+        },
+        "P97.NotE2": {
+          "count": 252,
+          "first_t": 52,
+          "last_t": 303
+        },
+        "P97.NotE3": {
+          "count": 528,
+          "first_t": 52,
+          "last_t": 579
+        },
+        "P97.SC1": {
+          "count": 37,
+          "first_t": 119,
+          "last_t": 359
+        },
+        "P97.SC2": {
+          "count": 250,
+          "first_t": 129,
+          "last_t": 579
+        },
+        "P97.SC3": {
+          "count": 21,
+          "first_t": 139,
+          "last_t": 299
+        },
+        "P97.SE2": {
+          "count": 277,
+          "first_t": 303,
+          "last_t": 579
+        },
+        "P97.SelC1_S": {
+          "count": 47,
+          "first_t": 111,
+          "last_t": 350
+        },
+        "P97.ZD": {
+          "count": 529,
+          "first_t": 51,
+          "last_t": 579
+        },
+        "P99.G_LTM": {
+          "count": 1,
+          "first_t": 301,
+          "last_t": 301
+        },
+        "P99.G_P1": {
+          "count": 2,
+          "first_t": 255,
+          "last_t": 301
+        },
+        "P99.LTM": {
+          "count": 278,
+          "first_t": 302,
+          "last_t": 579
+        },
+        "P99.P1": {
+          "count": 108,
+          "first_t": 256,
+          "last_t": 363
+        },
+        "P99.REV": {
+          "count": 3,
+          "first_t": 146,
+          "last_t": 300
+        },
+        "P99.STM": {
+          "count": 120,
+          "first_t": 244,
+          "last_t": 363
+        },
+        "P99.SelM_S": {
+          "count": 12,
+          "first_t": 238,
+          "last_t": 249
+        },
+        "P99.T1": {
+          "count": 39,
+          "first_t": 291,
+          "last_t": 363
+        },
+        "P99.T2": {
+          "count": 13,
+          "first_t": 351,
+          "last_t": 363
+        },
+        "P99.T3": {
+          "count": 1,
+          "first_t": 363,
+          "last_t": 363
+        }
+      }
+    }
+  }
+}
