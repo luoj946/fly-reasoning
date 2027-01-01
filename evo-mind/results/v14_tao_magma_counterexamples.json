@@ -1,0 +1,427 @@
+{
+  "version": "evo-mind v1.4 (Tao Equational Theories Magma Counterexample Arena, Pure Zero-Shot)",
+  "device": "cuda",
+  "mutation_audit_passed": true,
+  "tasks": {
+    "Eq43_not_Eq4512_n3": {
+      "n": 3,
+      "search_space": 19683,
+      "eq_premise": 43,
+      "eq_conclusion": 4512,
+      "max_steps": 200,
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 1.9
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 1.7
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 1.7
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 1.9
+      },
+      "SimAnnealing": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 6.7
+      },
+      "RandomWalk": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 43.7
+      }
+    },
+    "Eq4512_not_Eq43_n3": {
+      "n": 3,
+      "search_space": 19683,
+      "eq_premise": 4512,
+      "eq_conclusion": 43,
+      "max_steps": 250,
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 11.9
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 6.6
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 5.3
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 17.2
+      },
+      "SimAnnealing": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 10.7
+      },
+      "RandomWalk": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 1.47,
+        "mean_steps_solved": 92.5
+      }
+    },
+    "Eq14_not_Eq4512_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "eq_premise": 14,
+      "eq_conclusion": 4512,
+      "max_steps": 300,
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 96.5
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 60.1
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 46.3
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 0.75,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.44,
+        "mean_steps_solved": 79.0
+      },
+      "SimAnnealing": {
+        "solve_rate": 0.9062,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.19,
+        "mean_steps_solved": 137.9
+      },
+      "RandomWalk": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_energy": 3,
+        "mean_best_energy": 6.97,
+        "mean_steps_solved": 300.0
+      }
+    },
+    "Eq387_not_Eq46_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "eq_premise": 387,
+      "eq_conclusion": 46,
+      "max_steps": 300,
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 24.0
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 19.7
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 11.5
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 10.7
+      },
+      "SimAnnealing": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 94.7
+      },
+      "RandomWalk": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_energy": 2,
+        "mean_best_energy": 5.59,
+        "mean_steps_solved": 300.0
+      }
+    },
+    "Eq381_not_Eq43_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "eq_premise": 381,
+      "eq_conclusion": 43,
+      "max_steps": 300,
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 7.8
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 8.7
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 7.8
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 10.1
+      },
+      "SimAnnealing": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 19.2
+      },
+      "RandomWalk": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_energy": 6,
+        "mean_best_energy": 16.84,
+        "mean_steps_solved": 300.0
+      }
+    },
+    "Eq168_not_Eq43_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "eq_premise": 168,
+      "eq_conclusion": 43,
+      "max_steps": 400,
+      "v09_Universal_48": {
+        "solve_rate": 0.8438,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 1.25,
+        "mean_steps_solved": 52.0
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 38.2
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 23.2
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 0.5938,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 3.25,
+        "mean_steps_solved": 42.1
+      },
+      "SimAnnealing": {
+        "solve_rate": 0.9062,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.75,
+        "mean_steps_solved": 70.7
+      },
+      "RandomWalk": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_energy": 23,
+        "mean_best_energy": 28.0,
+        "mean_steps_solved": 400.0
+      }
+    },
+    "Eq543_not_Eq43_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "eq_premise": 543,
+      "eq_conclusion": 43,
+      "max_steps": 400,
+      "v09_Universal_48": {
+        "solve_rate": 0.625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 5.31,
+        "mean_steps_solved": 39.1
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.5625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 4.88,
+        "mean_steps_solved": 30.6
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.5625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 4.38,
+        "mean_steps_solved": 16.5
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 0.625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 5.0,
+        "mean_steps_solved": 108.1
+      },
+      "SimAnnealing": {
+        "solve_rate": 0.5625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 4.38,
+        "mean_steps_solved": 61.2
+      },
+      "RandomWalk": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_energy": 29,
+        "mean_best_energy": 35.41,
+        "mean_steps_solved": 400.0
+      }
+    },
+    "Eq1571_not_Eq46_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "eq_premise": 1571,
+      "eq_conclusion": 46,
+      "max_steps": 400,
+      "v09_Universal_48": {
+        "solve_rate": 0.5938,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 7.72,
+        "mean_steps_solved": 16.4
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.4688,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 10.25,
+        "mean_steps_solved": 16.7
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.5625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 8.62,
+        "mean_steps_solved": 12.5
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 0.5625,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 8.56,
+        "mean_steps_solved": 66.6
+      },
+      "SimAnnealing": {
+        "solve_rate": 0.4688,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 10.09,
+        "mean_steps_solved": 40.3
+      },
+      "RandomWalk": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_energy": 29,
+        "mean_best_energy": 35.03,
+        "mean_steps_solved": 400.0
+      }
+    }
+  },
+  "summary": {
+    "v09_Universal_48": {
+      "tasks_solved": "8/8",
+      "mean_solve_rate": 0.8828
+    },
+    "v13a_StaticGraph_48": {
+      "tasks_solved": "8/8",
+      "mean_solve_rate": 0.8789
+    },
+    "v13b_ActiveCortical_96": {
+      "tasks_solved": "8/8",
+      "mean_solve_rate": 0.8906
+    },
+    "MinConflicts_p020": {
+      "tasks_solved": "8/8",
+      "mean_solve_rate": 0.8164
+    },
+    "SimAnnealing": {
+      "tasks_solved": "8/8",
+      "mean_solve_rate": 0.8555
+    },
+    "RandomWalk": {
+      "tasks_solved": "2/8",
+      "mean_solve_rate": 0.1562
+    }
+  },
+  "total_time_s": 113.34,
+  "lean4_witnesses_exported": 8
+}
