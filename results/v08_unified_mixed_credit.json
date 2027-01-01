@@ -1,0 +1,4321 @@
+{
+  "version": "v0.8",
+  "u0_integrity": {
+    "passed": true,
+    "md5_before": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_after": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "nnz": 25583459,
+    "n_edges": 12,
+    "no_dual_rules": true,
+    "repair_prios": {
+      "CL_REPAIR_A": 20,
+      "CL_REPAIR_B": 20,
+      "CL_REPAIR_C": 20
+    },
+    "esc_prios": {
+      "CL_ESC_A": 60,
+      "CL_ESC_B": 60,
+      "CL_ESC_C": 60
+    }
+  },
+  "u1_three_pairs_clean": {
+    "passed": true,
+    "pass_count": 3,
+    "total": 3,
+    "runs": [
+      {
+        "pair": "AB",
+        "compound": false,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 12.84,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 195,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 359,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 574,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 737,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 0,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": false,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.27,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 195,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 359,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 586,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 761,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 0,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "BC",
+        "compound": false,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.29,
+        "per_order": [
+          {
+            "order_id": "O1_BC",
+            "solved": true,
+            "t_solved": 194,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O2_BC",
+            "solved": true,
+            "t_solved": 357,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CB",
+            "solved": true,
+            "t_solved": 584,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CB",
+            "solved": true,
+            "t_solved": 759,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 0,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.6,
+                "P92.SA->P93.SetC(BC)": 0.0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "u2_compound_three_pairs_clean": {
+    "passed": true,
+    "pass_count": 3,
+    "total": 3,
+    "runs": [
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.36,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 251,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 413,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 628,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 791,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.56,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 251,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 413,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 640,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 815,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "BC",
+        "compound": true,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.63,
+        "per_order": [
+          {
+            "order_id": "O1_BC",
+            "solved": true,
+            "t_solved": 251,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_BC",
+            "solved": true,
+            "t_solved": 413,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CB",
+            "solved": true,
+            "t_solved": 640,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CB",
+            "solved": true,
+            "t_solved": 815,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.6,
+                "P92.SA->P93.SetC(BC)": 0.0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "u3_double_dissociation_ablations": {
+    "passed": true,
+    "u3a_no_causal": {
+      "ablation_ok": true,
+      "run": {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": false,
+        "lr_ltd": 2.6,
+        "solved_orders": 0,
+        "total_orders": 4,
+        "o2_optimal": false,
+        "o4_optimal": false,
+        "rpe_l1_final": 0.0,
+        "passed": false,
+        "wall_s": 9.92,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": false,
+            "t_solved": null,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A"
+            ],
+            "prereq_fails": 21,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 7.5,
+          "dale_violations": 0,
+          "total_plastic_updates": 0,
+          "total_ltd_updates": 0,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 0,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": false,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 7.5,
+              "dale_violations": 0,
+              "total_inject_events": 84,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "u3b_no_ltm": {
+      "ablation_ok": true,
+      "run": {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": false,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": false,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": false,
+        "wall_s": 10.13,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 251,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 471,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 686,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 849,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 2,
+          "total_ltd_updates": 2,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": false,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 0,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "u3c_no_ltd": {
+      "ablation_ok": true,
+      "run": {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "CLEAN",
+        "seed": 0,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 0.0,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 4.8,
+        "passed": false,
+        "wall_s": 9.69,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 251,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 413,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 628,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 791,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 11.4,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 2,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 0.0,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 4.8,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 2.4,
+                "P92.F1->P91.SetB": 2.4,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "u4_heldout_noise": {
+    "amp004_pass": 6,
+    "amp004_total": 6,
+    "amp006_pass": 3,
+    "amp006_total": 6,
+    "amp004_runs": [
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP004",
+        "seed": 11,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 8.87,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 246,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 397,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 604,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 766,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP004",
+        "seed": 22,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.29,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 246,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 409,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 636,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 807,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 11,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 9,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP004",
+        "seed": 33,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.39,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 255,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 412,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 636,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 791,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 14,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 4,
+              "total_plastic_updates": 12,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP004",
+        "seed": 11,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.32,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 246,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 397,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 597,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 766,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP004",
+        "seed": 22,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.26,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 250,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 409,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 632,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 805,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 12,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 10,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP004",
+        "seed": 33,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.31,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 257,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 415,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 638,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 785,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "amp006_runs": [
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 11,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 2,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": false,
+        "rpe_l1_final": 0.0,
+        "passed": false,
+        "wall_s": 8.95,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 248,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 395,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": false,
+            "t_solved": null,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_A"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 12,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 22,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": false,
+        "o4_optimal": true,
+        "rpe_l1_final": 4.8,
+        "passed": false,
+        "wall_s": 9.31,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 195,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 405,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 605,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 777,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 11.4,
+          "dale_violations": 0,
+          "total_plastic_updates": 17,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 4.8,
+              "dale_violations": 0,
+              "total_inject_events": 8,
+              "total_plastic_updates": 15,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 2.4,
+                "P92.F1->P91.SetB": 2.4,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 33,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.52,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 251,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 406,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 633,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 785,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 14,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 4,
+              "total_plastic_updates": 12,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 11,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.31,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 248,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 397,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 594,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 757,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 22,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.34,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 231,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 392,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 599,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 753,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 12,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 10,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 33,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": false,
+        "rpe_l1_final": 0.0,
+        "passed": false,
+        "wall_s": 9.28,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 229,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 392,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 608,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 792,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 14,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 4,
+              "total_plastic_updates": 12,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "u5_unseen_amp006": {
+    "pass_count": 8,
+    "total": 10,
+    "runs": [
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 44,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.31,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 225,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 394,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 647,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 805,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 35,
+          "total_ltd_updates": 4,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 10,
+              "total_plastic_updates": 33,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 55,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.24,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 230,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 383,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 550,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 696,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 16,
+          "total_ltd_updates": 4,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 14,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 66,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 0,
+        "total_orders": 4,
+        "o2_optimal": false,
+        "o4_optimal": false,
+        "rpe_l1_final": 4.8,
+        "passed": false,
+        "wall_s": 9.33,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": false,
+            "t_solved": null,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET",
+              "ACT_HARD_RESET"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 12.3,
+          "dale_violations": 0,
+          "total_plastic_updates": 19,
+          "total_ltd_updates": 0,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 4.8,
+              "dale_violations": 0,
+              "total_inject_events": 34,
+              "total_plastic_updates": 19,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.F1->P91.SetA": 2.4,
+                "P92.F1->P91.SetB": 2.4,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 7.5,
+              "dale_violations": 0,
+              "total_inject_events": 4,
+              "total_plastic_updates": 0,
+              "total_ltd_updates": 0,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 77,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.1,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 241,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 400,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 621,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 780,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 14,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 4,
+              "total_plastic_updates": 12,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 13,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AB",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 88,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.08,
+        "per_order": [
+          {
+            "order_id": "O1_AB",
+            "solved": true,
+            "t_solved": 230,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AB",
+            "solved": true,
+            "t_solved": 393,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_BA",
+            "solved": true,
+            "t_solved": 598,
+            "actions": [
+              "ACT_REPAIR_B",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_BA",
+            "solved": true,
+            "t_solved": 751,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_B",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 14,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 4,
+              "total_plastic_updates": 12,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.6,
+                "P92.SC->P93.SetB(AB)": 0.0,
+                "P92.SB->P93.SetA(AC)": 1.5,
+                "P92.SB->P93.SetC(AC)": 1.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 44,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 3,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": false,
+        "rpe_l1_final": 0.0,
+        "passed": false,
+        "wall_s": 9.71,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 260,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 406,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 621,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": false,
+            "t_solved": null,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_C"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 12,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 10,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 55,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.24,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 241,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 396,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 584,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 752,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 17,
+          "total_ltd_updates": 4,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 8,
+              "total_plastic_updates": 15,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 66,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.2,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 236,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 385,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 601,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 769,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 77,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.24,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 242,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 400,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 620,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 776,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 28,
+          "total_ltd_updates": 5,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 12,
+              "total_plastic_updates": 26,
+              "total_ltd_updates": 3,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 13,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "pair": "AC",
+        "compound": true,
+        "amp_code": "AMP006",
+        "seed": 88,
+        "ltm_enabled": true,
+        "causal_enabled": true,
+        "lr_ltd": 2.6,
+        "solved_orders": 4,
+        "total_orders": 4,
+        "o2_optimal": true,
+        "o4_optimal": true,
+        "rpe_l1_final": 0.0,
+        "passed": true,
+        "wall_s": 9.23,
+        "per_order": [
+          {
+            "order_id": "O1_AC",
+            "solved": true,
+            "t_solved": 239,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 1
+          },
+          {
+            "order_id": "O2_AC",
+            "solved": true,
+            "t_solved": 392,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_HARD_RESET",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O3_CA",
+            "solved": true,
+            "t_solved": 607,
+            "actions": [
+              "ACT_REPAIR_C",
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 1,
+            "stub_fails": 0
+          },
+          {
+            "order_id": "O4_CA",
+            "solved": true,
+            "t_solved": 756,
+            "actions": [
+              "ACT_REPAIR_A",
+              "ACT_REPAIR_C",
+              "ACT_COMMIT"
+            ],
+            "prereq_fails": 0,
+            "stub_fails": 0
+          }
+        ],
+        "overlay": {
+          "composite": true,
+          "n_edges": 12,
+          "continuous_traces_only": true,
+          "l1_norm": 6.6,
+          "dale_violations": 0,
+          "total_plastic_updates": 13,
+          "total_ltd_updates": 3,
+          "sub_overlays": {
+            "rpe_ltm": {
+              "mode": "rpe_ltm",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.2,
+              "lr_ltd": 2.6,
+              "lr_punish": 0.0,
+              "lr_rebound": 0.0,
+              "lr_reward": 0.0,
+              "lateral_beta": 0.0,
+              "tau_e": 50.0,
+              "w_max": 2.4,
+              "e_gate": 1.05,
+              "inhib_win": 45,
+              "l1_norm": 0.0,
+              "dale_violations": 0,
+              "total_inject_events": 6,
+              "total_plastic_updates": 11,
+              "total_ltd_updates": 1,
+              "final_weights": {
+                "P92.F1->P91.SetA": 0.0,
+                "P92.F1->P91.SetB": 0.0,
+                "P92.F2->P91.SetA": 0.0,
+                "P92.F2->P91.SetB": 0.0,
+                "P92.F3->P91.SetA": 0.0,
+                "P92.F3->P91.SetB": 0.0
+              }
+            },
+            "causal_wta": {
+              "mode": "causal_wta",
+              "n_edges": 6,
+              "plasticity_enabled": true,
+              "continuous_traces_only": true,
+              "lr": 0.0,
+              "lr_ltd": 0.0,
+              "lr_punish": 2.0,
+              "lr_rebound": 1.6,
+              "lr_reward": 0.0,
+              "lateral_beta": 1.0,
+              "tau_e": 45.0,
+              "w_max": 2.0,
+              "e_gate": 0.5,
+              "inhib_win": 30,
+              "l1_norm": 6.6,
+              "dale_violations": 0,
+              "total_inject_events": 14,
+              "total_plastic_updates": 2,
+              "total_ltd_updates": 2,
+              "final_weights": {
+                "P92.SC->P93.SetA(AB)": 1.5,
+                "P92.SC->P93.SetB(AB)": 1.0,
+                "P92.SB->P93.SetA(AC)": 1.6,
+                "P92.SB->P93.SetC(AC)": 0.0,
+                "P92.SA->P93.SetB(BC)": 1.5,
+                "P92.SA->P93.SetC(BC)": 1.0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "u6_single_fault_in_unified": {
+    "selective_ltm_in_v08": {
+      "passed": true,
+      "o2_acts": [
+        "ACT_REPAIR_B",
+        "ACT_COMMIT"
+      ],
+      "o3_acts": [
+        "ACT_HARD_RESET",
+        "ACT_COMMIT"
+      ],
+      "causal_updates": 0
+    },
+    "damb_reversal_in_v08": {
+      "passed": true,
+      "o2_first": "ACT_HARD_RESET",
+      "o4_first": "ACT_REPAIR_A",
+      "rpe_l1": 0.0,
+      "causal_updates": 0
+    },
+    "passed": true
+  }
+}

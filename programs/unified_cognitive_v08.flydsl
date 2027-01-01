@@ -1,0 +1,55 @@
+# v0.8: 统一混合信用分配工作流（3 对双故障因果发现 + 单故障顽固升级与双向反转）
+# - 零静态双故障规则（无 CL_DUAL_*），单故障修复（prio=20）与单故障惊讶升级（prio=60）均对 A/B/C 完全对称
+# - 关键物理分流：双故障时 P92.F1/F2/F3 全静默，因此 P95 盲惊讶不会误触发 CL_ESC_A/B/C（硬重置），
+#   而是由 causal_wta（6 条 E->E 边）完成换序学习；单故障时 P92.F* 激活，P95 盲惊讶触发 CL_ESC_* 并由
+#   rpe_ltm（6 条 E->E 边）固化选择性 LTM 及 DAMB 主动遗忘。
+
+program UNIFIED_COGNITIVE_V08 v1.0 steps=1100 {
+  description "v0.8 统一混合信用分配：同一只读 166k 大脑自主区分双故障因果前置违例（换序）与单故障顽固失败（升级重置+选择性 LTM+遗忘反转）"
+
+  rule CL_COMMIT prio=100 mutex=ACTUATOR(20) max=14 cd=35 min_t=15 {
+    when P92.Fall >= 2/35
+    forbid P90.S0 >= 3/12[off=1]
+    do write V1 -> P90.Sel0_S +1
+  }
+
+  rule CL_ESC_A prio=60 mutex=ACTUATOR(20) max=6 cd=55 min_t=20 {
+    when P95.W >= 3/12[off=1] & P95.S1 >= 2/12[off=1] & P92.F1 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SA >= 3/12[off=1] | P91.Z >= 1/36 | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P91.SelA_S, P91.SelB_S +1
+  }
+
+  rule CL_ESC_B prio=60 mutex=ACTUATOR(20) max=6 cd=55 min_t=20 {
+    when P95.W >= 3/12[off=1] & P95.S1 >= 2/12[off=1] & P92.F2 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SB >= 3/12[off=1] | P91.Z >= 1/36 | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P91.SelA_S, P91.SelB_S +1
+  }
+
+  rule CL_ESC_C prio=60 mutex=ACTUATOR(20) max=6 cd=55 min_t=20 {
+    when P95.W >= 3/12[off=1] & P95.S1 >= 2/12[off=1] & P92.F3 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SC >= 3/12[off=1] | P91.Z >= 1/36 | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P91.SelA_S, P91.SelB_S +1
+  }
+
+  rule CL_REPAIR_A prio=20 mutex=ACTUATOR(20) max=12 cd=50 min_t=15 {
+    when P92.F1 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SA >= 3/12[off=1] | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30 | P93.SA >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelA_S +1
+  }
+
+  rule CL_REPAIR_B prio=20 mutex=ACTUATOR(20) max=12 cd=50 min_t=15 {
+    when P92.F2 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SB >= 3/12[off=1] | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30 | P93.SB >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelB_S +1
+  }
+
+  rule CL_REPAIR_C prio=20 mutex=ACTUATOR(20) max=12 cd=50 min_t=15 {
+    when P92.F3 >= 2/35
+    forbid P92.Fall >= 1/30 | P92.SC >= 3/12[off=1] | P95.S1 >= 3/12[off=1] | P91.Z >= 1/30 | P93.SC >= 3/12[off=1] | P90.S0 >= 3/12[off=1,cd=20]
+    do write V1 -> P93.SelC_S +1
+  }
+
+  watchdog WD_COMMIT on CL_COMMIT timeout=34 expect P90.S0 >= 2/34 mode=event max=2 cd=35 {
+    do write V1 -> P90.Sel0_S +1
+  }
+}

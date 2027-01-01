@@ -241,10 +241,15 @@ class SparsePlasticOverlay:
                 if pre_active:
                     self.e[k] = min(self.e_max, self.e[k] + 1.0)
             else:
-                # causal_wta: 动作门控 Hebbian 资格迹（仅在双故障语境活跃且对应运动核实际发放时累积）
-                pm_id = int(self.post_monitor_ids[k])
-                if pm_id >= 0 and (pm_id in fired_set) and self.pre_trace[k] > 0.2:
-                    self.e[k] = min(self.e_max, self.e[k] + 1.0)
+                # causal_wta: 动作门控 Hebbian 资格迹（仅在双故障语境活跃且对应运动核实际发放时累积；
+                # 一旦局域健康锁存器分流抑制激活——即双故障已成功坍缩为单故障——立即分流清零资格迹，
+                # 彻底杜绝后续单故障顽固惊讶反向误惩罚已成功的双故障通路！）
+                if shunted:
+                    self.e[k] = 0.0
+                else:
+                    pm_id = int(self.post_monitor_ids[k])
+                    if pm_id >= 0 and (pm_id in fired_set) and self.pre_trace[k] > 0.2:
+                        self.e[k] = min(self.e_max, self.e[k] + 1.0)
 
         # 2. 戴尔定律实时审计
         if np.any(self.w < 0.0):
@@ -358,7 +363,12 @@ class SparsePlasticOverlay:
 def _find_unique_set_node(W_csr: Any, isa: Any, slot_sym: str) -> int:
     slot_nid = isa.node(slot_sym)
     a, b = int(W_csr.indptr[slot_nid]), int(W_csr.indptr[slot_nid + 1])
-    cands = [int(W_csr.indices[k]) for k in range(a, b) if abs(float(W_csr.data[k]) - 60.0) < 1e-6]
+    p97_d3 = isa.node("P97.D3")
+    cands = [
+        int(W_csr.indices[k])
+        for k in range(a, b)
+        if abs(float(W_csr.data[k]) - 60.0) < 1e-6 and int(W_csr.indices[k]) != p97_d3
+    ]
     if len(cands) != 1:
         raise RuntimeError(f"Expected 1 Set node for {slot_sym}, got {cands}")
     return cands[0]
@@ -471,3 +481,140 @@ def build_causal_dual_fault_overlay(
         mode="causal_wta",
         plasticity_enabled=plasticity_enabled,
     )
+
+
+class CompositePlasticOverlay:
+    """v0.8 复合稀疏三因子覆盖层：在同一只读 166k 连接组上正交挂载多个 Dale-safe E→E 子覆盖层。
+
+    总边数严格受限于 MAX_EDGES=256（v0.8 仅用 6 + 6 = 12 条边），所有子覆盖层均使用连续神经化学衰减迹。
+    """
+
+    MAX_EDGES = 256
+
+    def __init__(self, overlays: Sequence[Tuple[str, SparsePlasticOverlay]]):
+        self.overlays: Tuple[Tuple[str, SparsePlasticOverlay], ...] = tuple(overlays)
+        total_edges = sum(ov.n_edges for _, ov in self.overlays)
+        if total_edges > self.MAX_EDGES:
+            raise ValueError(f"Composite overlay edge count {total_edges} exceeds MAX_EDGES={self.MAX_EDGES}")
+        self.n_edges = total_edges
+
+    @property
+    def dale_violations(self) -> int:
+        return sum(ov.dale_violations for _, ov in self.overlays)
+
+    @property
+    def total_plastic_updates(self) -> int:
+        return sum(ov.total_plastic_updates for _, ov in self.overlays)
+
+    @property
+    def total_ltd_updates(self) -> int:
+        return sum(ov.total_ltd_updates for _, ov in self.overlays)
+
+    def reset(self, isa: Any) -> None:
+        for _, ov in self.overlays:
+            ov.reset(isa)
+
+    def inject_before_step(self, t: int, fb: Any, gain: float) -> None:
+        for _, ov in self.overlays:
+            ov.inject_before_step(t, fb, gain)
+
+    def on_step(self, t: int, fired_ids: np.ndarray) -> None:
+        for _, ov in self.overlays:
+            ov.on_step(t, fired_ids)
+
+    def l1_norm(self) -> float:
+        return float(sum(ov.l1_norm() for _, ov in self.overlays))
+
+    def get(self, name: str) -> SparsePlasticOverlay:
+        for n, ov in self.overlays:
+            if n == name:
+                return ov
+        raise KeyError(name)
+
+    def summary(self) -> Dict[str, Any]:
+        return {
+            "composite": True,
+            "n_edges": self.n_edges,
+            "continuous_traces_only": True,
+            "l1_norm": round(self.l1_norm(), 4),
+            "dale_violations": self.dale_violations,
+            "total_plastic_updates": self.total_plastic_updates,
+            "total_ltd_updates": self.total_ltd_updates,
+            "sub_overlays": {name: ov.summary() for name, ov in self.overlays},
+        }
+
+
+def build_unified_v08_overlay(
+    W_csr: Any,
+    isa: Any,
+    w_init_ab: Tuple[float, float] = (1.50, 1.00),
+    w_init_ac: Tuple[float, float] = (1.50, 1.00),
+    w_init_bc: Tuple[float, float] = (1.50, 1.00),
+    lr_ltm: float = 0.20,
+    lr_ltd: float = 2.60,
+    lr_punish: float = 2.00,
+    lr_rebound: float = 1.60,
+    lateral_beta: float = 1.00,
+    ltm_enabled: bool = True,
+    causal_enabled: bool = True,
+) -> CompositePlasticOverlay:
+    """构建 v0.8 统一 12 边 Dale-safe 覆盖层（6 边单故障选择性 LTM/遗忘 + 6 边全三对双故障因果仲裁）。
+
+    物理正交性：
+    - `rpe_ltm`（6 边）：`P92.F{1,2,3} -> P91.Set{A,B}`，仅在单故障态活跃（双故障态 P92.F* 全静默）。
+    - `causal_wta`（6 边，3 竞争组）：
+        * Group 0 (AB 双故障): `P92.SC [shunted by SA|SB] -> P93.SetA / P93.SetB`
+        * Group 1 (AC 双故障): `P92.SB [shunted by SA|SC] -> P93.SetA / P93.SetC`
+        * Group 2 (BC 双故障): `P92.SA [shunted by SB|SC] -> P93.SetB / P93.SetC`
+      仅在对应双故障态活跃（单故障或全健康态被局域分流抑制关闭）。
+    """
+    rpe_ltm = build_p92_to_p91_overlay(
+        W_csr,
+        isa,
+        lr=lr_ltm,
+        lr_ltd=lr_ltd,
+        plasticity_enabled=ltm_enabled,
+    )
+
+    set_a = _find_unique_set_node(W_csr, isa, "P93.SA")
+    set_b = _find_unique_set_node(W_csr, isa, "P93.SB")
+    set_c = _find_unique_set_node(W_csr, isa, "P93.SC")
+
+    causal_specs = [
+        # Group 0: AB dual fault (A=0, B=0, C=1)
+        PlasticEdgeSpec("P92.SC", set_a, "P93.SetA(AB)", w_init=float(w_init_ab[0]), pre_inhib_syms=("P92.SA", "P92.SB"), post_monitor_sym="P93.SA", group_id=0),
+        PlasticEdgeSpec("P92.SC", set_b, "P93.SetB(AB)", w_init=float(w_init_ab[1]), pre_inhib_syms=("P92.SA", "P92.SB"), post_monitor_sym="P93.SB", group_id=0),
+        # Group 1: AC dual fault (A=0, C=0, B=1)
+        PlasticEdgeSpec("P92.SB", set_a, "P93.SetA(AC)", w_init=float(w_init_ac[0]), pre_inhib_syms=("P92.SA", "P92.SC"), post_monitor_sym="P93.SA", group_id=1),
+        PlasticEdgeSpec("P92.SB", set_c, "P93.SetC(AC)", w_init=float(w_init_ac[1]), pre_inhib_syms=("P92.SA", "P92.SC"), post_monitor_sym="P93.SC", group_id=1),
+        # Group 2: BC dual fault (B=0, C=0, A=1)
+        PlasticEdgeSpec("P92.SA", set_b, "P93.SetB(BC)", w_init=float(w_init_bc[0]), pre_inhib_syms=("P92.SB", "P92.SC"), post_monitor_sym="P93.SB", group_id=2),
+        PlasticEdgeSpec("P92.SA", set_c, "P93.SetC(BC)", w_init=float(w_init_bc[1]), pre_inhib_syms=("P92.SB", "P92.SC"), post_monitor_sym="P93.SC", group_id=2),
+    ]
+    causal_wta = SparsePlasticOverlay(
+        edge_specs=causal_specs,
+        da_neg_sym="P95.W",
+        da_gate_sym="P95.S1",
+        da_pos_sym="P92.Fall",
+        da_inhib_syms=("P92.Fall", "P90.S0"),
+        inhib_win=30,
+        inject_inhib_syms=("P93.SA", "P93.SB", "P93.SC", "P91.Z", "P90.S0"),
+        inject_inhib_win=34,
+        surprise_win=40,
+        tau_e=45.0,
+        tau_pre=25.0,
+        lr=0.0,
+        lr_ltd=0.0,
+        lr_punish=lr_punish,
+        lr_rebound=lr_rebound,
+        lr_reward=0.0,
+        lateral_beta=lateral_beta,
+        da_adapt_win=36,
+        w_max=2.0,
+        e_gate=0.50,
+        e_max=3.0,
+        mode="causal_wta",
+        plasticity_enabled=causal_enabled,
+    )
+    return CompositePlasticOverlay([("rpe_ltm", rpe_ltm), ("causal_wta", causal_wta)])
+
