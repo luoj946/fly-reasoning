@@ -1,0 +1,804 @@
+{
+  "version": "v0.13_hrm_ctm_166k_connectome",
+  "elapsed_s": 1205.92,
+  "V0": {
+    "weights_md5": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_unchanged": true,
+    "nnz": 25583459,
+    "nnz_unchanged": true,
+    "rules_count": 0,
+    "watchdogs_count": 0,
+    "biological_overlay_edges": 28,
+    "edges_within_256": true,
+    "dale_violations": 0,
+    "continuous_traces_only": true,
+    "passed": true
+  },
+  "V1_diag": [
+    {
+      "pair": "AB",
+      "wall_s": 13.1,
+      "solved_orders": 4,
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_fast_drift_l1": 0.0,
+      "prl3_slow_drift_l1": 0.0,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    },
+    {
+      "pair": "AC",
+      "wall_s": 9.88,
+      "solved_orders": 4,
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_fast_drift_l1": 0.0,
+      "prl3_slow_drift_l1": 0.0,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    },
+    {
+      "pair": "BC",
+      "wall_s": 9.88,
+      "solved_orders": 4,
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_fast_drift_l1": 0.0,
+      "prl3_slow_drift_l1": 0.0,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    }
+  ],
+  "V2_prl_hrm_ctm_and_ablations": [
+    {
+      "label": "seen_S11_SV",
+      "seed": 11,
+      "mode": "SV",
+      "v13_HRM_CTM": {
+        "tag": "seen_S11_SV_v13_HRM_CTM",
+        "seed": 11,
+        "mode": "SV",
+        "enable_slow_hrm": true,
+        "enable_ctm_sync": true,
+        "biological_edges": 28,
+        "wall_s": 83.87,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.72,
+          "stable_opt": 0.9333,
+          "volatile_opt": 0.5778,
+          "reward_rate": 0.6,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.4933,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4222,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.58,
+            "stable_opt": 0.85,
+            "volatile_opt": 0.4,
+            "noise_switch_rate": 0.35
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.56,
+            "stable_opt": 0.8333,
+            "volatile_opt": 0.3778,
+            "noise_switch_rate": 0.5
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.5,
+            "noise_switch_rate": 0.3333
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.74,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.5889,
+            "noise_switch_rate": 0.1071
+          }
+        },
+        "meta_u_stable": 0.3349,
+        "meta_u_volatile": 0.69,
+        "slow_updates": 92,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      },
+      "Abl_NoSlowHRM_v12": {
+        "tag": "seen_S11_SV_Abl_NoSlowHRM_v12",
+        "seed": 11,
+        "mode": "SV",
+        "enable_slow_hrm": false,
+        "enable_ctm_sync": true,
+        "biological_edges": 25,
+        "wall_s": 83.02,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.72,
+          "stable_opt": 0.95,
+          "volatile_opt": 0.5667,
+          "reward_rate": 0.6,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.4933,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4222,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.58,
+            "stable_opt": 0.85,
+            "volatile_opt": 0.4,
+            "noise_switch_rate": 0.35
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.56,
+            "stable_opt": 0.8333,
+            "volatile_opt": 0.3778,
+            "noise_switch_rate": 0.5
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.5,
+            "noise_switch_rate": 0.3333
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.74,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.5889,
+            "noise_switch_rate": 0.1071
+          }
+        },
+        "meta_u_stable": 0.3235,
+        "meta_u_volatile": 0.6922,
+        "slow_updates": 0,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      },
+      "Abl_NoCTMSync": {
+        "tag": "seen_S11_SV_Abl_NoCTMSync",
+        "seed": 11,
+        "mode": "SV",
+        "enable_slow_hrm": true,
+        "enable_ctm_sync": false,
+        "biological_edges": 28,
+        "wall_s": 84.47,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.72,
+          "stable_opt": 0.95,
+          "volatile_opt": 0.5667,
+          "reward_rate": 0.6,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.4933,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4222,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.58,
+            "stable_opt": 0.85,
+            "volatile_opt": 0.4,
+            "noise_switch_rate": 0.35
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.56,
+            "stable_opt": 0.8333,
+            "volatile_opt": 0.3778,
+            "noise_switch_rate": 0.5
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.5,
+            "noise_switch_rate": 0.3333
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.74,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.5889,
+            "noise_switch_rate": 0.1071
+          }
+        },
+        "meta_u_stable": 0.3235,
+        "meta_u_volatile": 0.6922,
+        "slow_updates": 130,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      }
+    },
+    {
+      "label": "seen_S22_VS",
+      "seed": 22,
+      "mode": "VS",
+      "v13_HRM_CTM": {
+        "tag": "seen_S22_VS_v13_HRM_CTM",
+        "seed": 22,
+        "mode": "VS",
+        "enable_slow_hrm": true,
+        "enable_ctm_sync": true,
+        "biological_edges": 28,
+        "wall_s": 84.34,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.76,
+          "stable_opt": 0.9667,
+          "volatile_opt": 0.6222,
+          "reward_rate": 0.6867,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6867,
+            "stable_opt": 0.8,
+            "volatile_opt": 0.6111,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.6333,
+            "stable_opt": 0.8833,
+            "volatile_opt": 0.4667,
+            "noise_switch_rate": 0.2353
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5733,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.3111,
+            "noise_switch_rate": 0.2143
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.7067,
+            "stable_opt": 0.9333,
+            "volatile_opt": 0.5556,
+            "noise_switch_rate": 0.35
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.6867,
+            "stable_opt": 0.95,
+            "volatile_opt": 0.5111,
+            "noise_switch_rate": 0.1875
+          }
+        },
+        "meta_u_stable": 0.249,
+        "meta_u_volatile": 0.5422,
+        "slow_updates": 101,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      },
+      "Abl_NoSlowHRM_v12": {
+        "tag": "seen_S22_VS_Abl_NoSlowHRM_v12",
+        "seed": 22,
+        "mode": "VS",
+        "enable_slow_hrm": false,
+        "enable_ctm_sync": true,
+        "biological_edges": 25,
+        "wall_s": 86.29,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.76,
+          "stable_opt": 0.9667,
+          "volatile_opt": 0.6222,
+          "reward_rate": 0.6867,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6867,
+            "stable_opt": 0.8,
+            "volatile_opt": 0.6111,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.6333,
+            "stable_opt": 0.8833,
+            "volatile_opt": 0.4667,
+            "noise_switch_rate": 0.2353
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5733,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.3111,
+            "noise_switch_rate": 0.2143
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.7067,
+            "stable_opt": 0.9333,
+            "volatile_opt": 0.5556,
+            "noise_switch_rate": 0.35
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.6867,
+            "stable_opt": 0.95,
+            "volatile_opt": 0.5111,
+            "noise_switch_rate": 0.1875
+          }
+        },
+        "meta_u_stable": 0.249,
+        "meta_u_volatile": 0.5422,
+        "slow_updates": 0,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      }
+    },
+    {
+      "label": "blind_S33_SV",
+      "seed": 33,
+      "mode": "SV",
+      "v13_HRM_CTM": {
+        "tag": "blind_S33_SV_v13_HRM_CTM",
+        "seed": 33,
+        "mode": "SV",
+        "enable_slow_hrm": true,
+        "enable_ctm_sync": true,
+        "biological_edges": 28,
+        "wall_s": 87.02,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.7267,
+          "stable_opt": 0.9833,
+          "volatile_opt": 0.5556,
+          "reward_rate": 0.6467,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6667,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.6222,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.5133,
+            "stable_opt": 0.8,
+            "volatile_opt": 0.3222,
+            "noise_switch_rate": 0.3077
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5867,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.4333,
+            "noise_switch_rate": 0.4286
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.6067,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.4667,
+            "noise_switch_rate": 0.5
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7333,
+            "stable_opt": 0.9833,
+            "volatile_opt": 0.5667,
+            "noise_switch_rate": 0.2353
+          }
+        },
+        "meta_u_stable": 0.1953,
+        "meta_u_volatile": 0.6267,
+        "slow_updates": 92,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      },
+      "Abl_NoSlowHRM_v12": {
+        "tag": "blind_S33_SV_Abl_NoSlowHRM_v12",
+        "seed": 33,
+        "mode": "SV",
+        "enable_slow_hrm": false,
+        "enable_ctm_sync": true,
+        "biological_edges": 25,
+        "wall_s": 86.84,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.6867,
+          "stable_opt": 0.9,
+          "volatile_opt": 0.5444,
+          "reward_rate": 0.62,
+          "noise_switch_rate": 0.3
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6667,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.6222,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.5133,
+            "stable_opt": 0.8,
+            "volatile_opt": 0.3222,
+            "noise_switch_rate": 0.3077
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5867,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.4333,
+            "noise_switch_rate": 0.4286
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.6067,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.4667,
+            "noise_switch_rate": 0.5
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7333,
+            "stable_opt": 0.9833,
+            "volatile_opt": 0.5667,
+            "noise_switch_rate": 0.2353
+          }
+        },
+        "meta_u_stable": 0.2938,
+        "meta_u_volatile": 0.6268,
+        "slow_updates": 0,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      },
+      "Abl_NoCTMSync": {
+        "tag": "blind_S33_SV_Abl_NoCTMSync",
+        "seed": 33,
+        "mode": "SV",
+        "enable_slow_hrm": true,
+        "enable_ctm_sync": false,
+        "biological_edges": 28,
+        "wall_s": 86.36,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.7267,
+          "stable_opt": 0.9833,
+          "volatile_opt": 0.5556,
+          "reward_rate": 0.6467,
+          "noise_switch_rate": 0.3
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6667,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.6222,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.5133,
+            "stable_opt": 0.8,
+            "volatile_opt": 0.3222,
+            "noise_switch_rate": 0.3077
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5867,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.4333,
+            "noise_switch_rate": 0.4286
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.6067,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.4667,
+            "noise_switch_rate": 0.5
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7333,
+            "stable_opt": 0.9833,
+            "volatile_opt": 0.5667,
+            "noise_switch_rate": 0.2353
+          }
+        },
+        "meta_u_stable": 0.1953,
+        "meta_u_volatile": 0.6245,
+        "slow_updates": 128,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      }
+    },
+    {
+      "label": "blind_S66_VS",
+      "seed": 66,
+      "mode": "VS",
+      "v13_HRM_CTM": {
+        "tag": "blind_S66_VS_v13_HRM_CTM",
+        "seed": 66,
+        "mode": "VS",
+        "enable_slow_hrm": true,
+        "enable_ctm_sync": true,
+        "biological_edges": 28,
+        "wall_s": 86.43,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.6933,
+          "stable_opt": 0.7,
+          "volatile_opt": 0.6889,
+          "reward_rate": 0.6067,
+          "noise_switch_rate": 0.1739
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.7133,
+            "stable_opt": 0.7167,
+            "volatile_opt": 0.7111,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.4667,
+            "stable_opt": 0.4833,
+            "volatile_opt": 0.4556,
+            "noise_switch_rate": 0.4167
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5667,
+            "stable_opt": 0.55,
+            "volatile_opt": 0.5778,
+            "noise_switch_rate": 0.375
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.6533,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.5778,
+            "noise_switch_rate": 0.4
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7467,
+            "stable_opt": 0.7833,
+            "volatile_opt": 0.7222,
+            "noise_switch_rate": 0.1364
+          }
+        },
+        "meta_u_stable": 0.4862,
+        "meta_u_volatile": 0.5948,
+        "slow_updates": 94,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      },
+      "Abl_NoSlowHRM_v12": {
+        "tag": "blind_S66_VS_Abl_NoSlowHRM_v12",
+        "seed": 66,
+        "mode": "VS",
+        "enable_slow_hrm": false,
+        "enable_ctm_sync": true,
+        "biological_edges": 25,
+        "wall_s": 86.13,
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.7667,
+          "stable_opt": 0.9167,
+          "volatile_opt": 0.6667,
+          "reward_rate": 0.6467,
+          "noise_switch_rate": 0.1923
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.7133,
+            "stable_opt": 0.7167,
+            "volatile_opt": 0.7111,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.4667,
+            "stable_opt": 0.4833,
+            "volatile_opt": 0.4556,
+            "noise_switch_rate": 0.4167
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5667,
+            "stable_opt": 0.55,
+            "volatile_opt": 0.5778,
+            "noise_switch_rate": 0.375
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.6533,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.5778,
+            "noise_switch_rate": 0.4
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7467,
+            "stable_opt": 0.7833,
+            "volatile_opt": 0.7222,
+            "noise_switch_rate": 0.1364
+          }
+        },
+        "meta_u_stable": 0.3755,
+        "meta_u_volatile": 0.5947,
+        "slow_updates": 0,
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "dale_violations": 0
+      }
+    }
+  ],
+  "V3_continuous_lifelong": [
+    {
+      "tag": "U3_clean_S11_SV",
+      "seed": 11,
+      "mode": "SV",
+      "noise_amp": 0.0,
+      "wall_s": 103.42,
+      "phase1_ok": true,
+      "phase2_prl_vol": {
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.6067,
+          "stable_opt": 0.8167,
+          "volatile_opt": 0.4667,
+          "reward_rate": 0.54,
+          "noise_switch_rate": 0.3077
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.4933,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4222
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.58,
+            "stable_opt": 0.85,
+            "volatile_opt": 0.4
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.56,
+            "stable_opt": 0.8333,
+            "volatile_opt": 0.3778
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.5
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.74,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.5889
+          }
+        },
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0
+      },
+      "phase3_recall_ok": true,
+      "phase3_dual_rev_ok": true,
+      "dale_violations": 0
+    },
+    {
+      "tag": "U3_blind_amp004_S44_SV",
+      "seed": 44,
+      "mode": "SV",
+      "noise_amp": 0.04,
+      "wall_s": 103.24,
+      "phase1_ok": true,
+      "phase2_prl_vol": {
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.74,
+          "stable_opt": 0.65,
+          "volatile_opt": 0.8,
+          "reward_rate": 0.5533,
+          "noise_switch_rate": 0.25
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.5067,
+            "stable_opt": 0.4,
+            "volatile_opt": 0.5778
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.5333,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4889
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5267,
+            "stable_opt": 0.5,
+            "volatile_opt": 0.5444
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.4833,
+            "volatile_opt": 0.6667
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7933,
+            "stable_opt": 0.7833,
+            "volatile_opt": 0.8
+          }
+        },
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0
+      },
+      "phase3_recall_ok": true,
+      "phase3_dual_rev_ok": true,
+      "dale_violations": 0
+    },
+    {
+      "tag": "U3_blind_amp004_S55_VS",
+      "seed": 55,
+      "mode": "VS",
+      "noise_amp": 0.04,
+      "wall_s": 103.2,
+      "phase1_ok": true,
+      "phase2_prl_vol": {
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.86,
+          "stable_opt": 0.9667,
+          "volatile_opt": 0.7889,
+          "reward_rate": 0.6933,
+          "noise_switch_rate": 0.1154
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.5
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.5333
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.75,
+            "volatile_opt": 0.5444
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.68,
+            "stable_opt": 0.7,
+            "volatile_opt": 0.6667
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7333,
+            "stable_opt": 0.8833,
+            "volatile_opt": 0.6333
+          }
+        },
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0
+      },
+      "phase3_recall_ok": true,
+      "phase3_dual_rev_ok": true,
+      "dale_violations": 0
+    }
+  ],
+  "summary": {
+    "v2_4seed_mean_v13_opt": 0.725,
+    "v2_4seed_mean_v12_opt": 0.7334,
+    "v2_4seed_opt_gain": -0.0083,
+    "v2_4seed_mean_v13_stable": 0.8958,
+    "v2_4seed_mean_v12_stable": 0.9334,
+    "v2_4seed_mean_v13_volatile": 0.6111,
+    "v2_4seed_mean_v12_volatile": 0.6,
+    "v2_4seed_mean_v13_nsw": 0.231,
+    "v2_4seed_mean_v12_nsw": 0.2481,
+    "v3_3seed_mean_v13_opt": 0.7356
+  }
+}

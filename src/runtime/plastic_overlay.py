@@ -423,6 +423,8 @@ class SparsePlasticOverlay:
                     if self.meta_gain > 0.0:
                         self.meta_u_history.append((int(t), round(float(self.meta_u), 4)))
                         self.meta_u = min(1.0, self.meta_u + self.meta_u_inc)
+                    fired_ks = [k for k in range(self.n_edges) if int(self.group_ids[k]) in active_groups and self.e[k] > self.e_gate]
+                    self._on_plastic_event(t, "da_neg", fired_ks, meta_mult)
                     # 相位多巴胺爆发消耗已归因资格迹
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) in active_groups:
@@ -465,6 +467,8 @@ class SparsePlasticOverlay:
                     if self.meta_gain > 0.0:
                         self.meta_u_history.append((int(t), round(float(self.meta_u), 4)))
                         self.meta_u *= self.meta_u_rew_decay
+                    fired_ks = [k for k in range(self.n_edges) if int(self.group_ids[k]) in active_groups and self.e[k] > self.e_gate]
+                    self._on_plastic_event(t, "da_pos", fired_ks, meta_mult)
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) in active_groups:
                             self.e[k] = 0.0
@@ -473,6 +477,10 @@ class SparsePlasticOverlay:
                         self.w_history.append((int(t), [round(float(x), 4) for x in self.w]))
             if da_pos_active:
                 self.da_pos_adapt_trace = 1.0
+
+    def _on_plastic_event(self, t: int, kind: str, active_ks: Sequence[int], meta_mult: float) -> None:
+        """子类扩展钩子（v0.13 HRM+CTM 慢层同步巩固使用，基类为空操作）。"""
+        return
 
     def l1_norm(self) -> float:
         return float(np.sum(np.abs(self.w)))
@@ -693,6 +701,238 @@ def build_prl3_vol_v11_overlay(
         mode="causal_wta",
         plasticity_enabled=plasticity_enabled,
     )
+
+
+class HRMCTMPlasticOverlay(SparsePlasticOverlay):
+    """v0.13 HRM 双时间尺度层级（f_L 快 γ-lobe + f_H 慢 α/β-lobe）+ CTM 连续共发放同步覆盖层。
+
+    生物学同构（移植自 evo-mind v0.6–v1.0）：
+    - 快通路 `w` (f_L, 3 条 E→E 边): 高学习率 + 章鱼胺波动率调制，负责快速试错与易变期敏捷切换。
+    - 慢通路 `w_slow` (f_H, 3 条平行 E→E 边, 严格 >= 0 符合 Dale 定律): ~5x 慢速巩固先验，
+      仅由 CTM 连续共发放同步迹 `sync_pos` / `sync_neg`（连续指数 ODE，τ_sync=240 ticks ≈ 4 试次，
+      零离散时钟）门控：
+        * 单次 25% 噪声误惩罚仅产生 `sync_neg ≈ 1.0 < 1.35`，不破坏慢层先验 → 大幅压低噪声误切率；
+        * 真实反转期连续 ≥2 次惩罚使 `sync_neg ≈ 1.78 >= 1.35`，快速清空旧慢先验；
+        * 稳定期连续 ≥2 次奖赏使 `sync_pos ≈ 1.78 >= 1.35`，锁固真实最优臂；
+        * 易变期高章鱼胺 `meta_u` 生理性衰减慢先验相对权重 `1/(1 + slow_vol_attenuation * excess)`，
+          将控制权无缝交还快层 f_L。
+    """
+
+    def __init__(
+        self,
+        *args: Any,
+        enable_slow_hrm: bool = True,
+        enable_ctm_sync: bool = True,
+        tau_sync: float = 240.0,
+        sync_pos_thresh: float = 1.35,
+        sync_neg_thresh: float = 1.35,
+        lr_slow_pos: float = 1.20,
+        lr_slow_neg: float = 1.60,
+        lr_slow_other_decay: float = 0.65,
+        w_slow_max: float = 2.40,
+        slow_vol_attenuation: float = 4.0,
+        tau_w_slow: float = 4000.0,
+        damb_vol_gain: float = 10.0,
+        **kwargs: Any,
+    ):
+        super().__init__(*args, **kwargs)
+        self.enable_slow_hrm = bool(enable_slow_hrm)
+        self.enable_ctm_sync = bool(enable_ctm_sync)
+        self.tau_sync = float(tau_sync)
+        self.decay_sync = math.exp(-1.0 / max(1.0, self.tau_sync))
+        self.sync_pos_thresh = float(sync_pos_thresh)
+        self.sync_neg_thresh = float(sync_neg_thresh)
+        self.lr_slow_pos = float(lr_slow_pos)
+        self.lr_slow_neg = float(lr_slow_neg)
+        self.lr_slow_other_decay = float(lr_slow_other_decay)
+        self.w_slow_max = float(w_slow_max)
+        self.slow_vol_attenuation = float(slow_vol_attenuation)
+        self.tau_w_slow = float(tau_w_slow)
+        self.damb_vol_gain = float(damb_vol_gain)
+
+        self.w_slow = np.zeros(self.n_edges, dtype=np.float64)
+        self.sync_pos = np.zeros(self.n_edges, dtype=np.float64)
+        self.sync_neg = np.zeros(self.n_edges, dtype=np.float64)
+        self.total_slow_updates = 0
+
+    @property
+    def biological_n_edges(self) -> int:
+        return self.n_edges * 2 if self.enable_slow_hrm else self.n_edges
+
+    def reset(self, isa: Any) -> None:
+        super().reset(isa)
+        self.w_slow = np.zeros(self.n_edges, dtype=np.float64)
+        self.sync_pos = np.zeros(self.n_edges, dtype=np.float64)
+        self.sync_neg = np.zeros(self.n_edges, dtype=np.float64)
+        self.total_slow_updates = 0
+
+    def _effective_weights(self) -> np.ndarray:
+        base = self.w.copy()
+        if self.enable_slow_hrm:
+            vol_excess = max(0.0, self.meta_u - self.meta_u_thresh) if self.meta_gain > 0.0 else 0.0
+            slow_gate = 1.0 / (1.0 + self.slow_vol_attenuation * vol_excess)
+            base = base + slow_gate * self.w_slow
+        if self.syn_noise_std > 0.0:
+            self.ou_noise = (
+                self.ou_decay * self.ou_noise
+                + self.ou_scale * self._syn_rng.normal(0.0, self.syn_noise_std, size=self.n_edges)
+            )
+            base = np.maximum(0.0, base + self.ou_noise)
+        if self.lateral_beta <= 0.0 or self.n_edges <= 1:
+            return base
+        w_eff = base.copy()
+        for k in range(self.n_edges):
+            g = self.group_ids[k]
+            others = [base[j] for j in range(self.n_edges) if j != k and self.group_ids[j] == g]
+            if others:
+                w_eff[k] = max(0.0, base[k] - self.lateral_beta * max(others))
+        return w_eff
+
+    def on_step(self, t: int, fired_ids: np.ndarray) -> None:
+        self.sync_pos *= self.decay_sync
+        self.sync_neg *= self.decay_sync
+        if self.enable_slow_hrm and np.any(self.w_slow > 0.0):
+            # 连续 DAMB/章鱼胺主动遗忘 ODE：稳定期极慢保持（τ=4000 ticks），易变期加速清除陈旧慢先验，防止跨阶段僵尸复活
+            vol_excess = max(0.0, self.meta_u - self.meta_u_thresh) if self.meta_gain > 0.0 else 0.0
+            decay_slow = math.exp(-(1.0 + self.damb_vol_gain * vol_excess) / max(1.0, self.tau_w_slow))
+            self.w_slow *= decay_slow
+        super().on_step(t, fired_ids)
+        if np.any(self.w_slow < 0.0):
+            self.dale_violations += int(np.sum(self.w_slow < 0.0))
+
+    def _on_plastic_event(self, t: int, kind: str, active_ks: Sequence[int], meta_mult: float) -> None:
+        if not active_ks:
+            return
+        w_slow_before = self.w_slow.copy()
+        vol_excess = max(0.0, self.meta_u - self.meta_u_thresh) if self.meta_gain > 0.0 else 0.0
+        slow_gate = 1.0 / (1.0 + self.slow_vol_attenuation * vol_excess)
+        if kind == "da_pos":
+            for k in active_ks:
+                self.sync_pos[k] = min(3.0, self.sync_pos[k] + 1.0)
+                self.sync_neg[k] *= 0.35
+                if self.enable_slow_hrm:
+                    raw_drive = (self.sync_pos[k] - self.sync_pos_thresh) if self.enable_ctm_sync else 0.70
+                    pos_drive = raw_drive * slow_gate
+                    if pos_drive > 0.0:
+                        self.w_slow[k] = float(np.clip(self.w_slow[k] + self.lr_slow_pos * pos_drive, 0.0, self.w_slow_max))
+                        g = int(self.group_ids[k])
+                        for j in range(self.n_edges):
+                            if j != k and int(self.group_ids[j]) == g:
+                                self.w_slow[j] = float(
+                                    np.clip(self.w_slow[j] - self.lr_slow_other_decay * pos_drive, 0.0, self.w_slow_max)
+                                )
+        elif kind == "da_neg":
+            for k in active_ks:
+                self.sync_neg[k] = min(3.0, self.sync_neg[k] + 1.0)
+                self.sync_pos[k] *= 0.65
+                if self.enable_slow_hrm:
+                    neg_drive = (self.sync_neg[k] - self.sync_neg_thresh) if self.enable_ctm_sync else 0.70
+                    if neg_drive > 0.0:
+                        self.w_slow[k] = float(
+                            np.clip(self.w_slow[k] - self.lr_slow_neg * meta_mult * neg_drive, 0.0, self.w_slow_max)
+                        )
+        if not np.allclose(self.w_slow, w_slow_before):
+            self.total_slow_updates += 1
+
+    def l1_norm(self) -> float:
+        return float(np.sum(np.abs(self.w)) + np.sum(np.abs(self.w_slow)))
+
+    def summary(self) -> Dict[str, Any]:
+        s = super().summary()
+        s.update({
+            "hrm_ctm": True,
+            "enable_slow_hrm": self.enable_slow_hrm,
+            "enable_ctm_sync": self.enable_ctm_sync,
+            "biological_n_edges": self.biological_n_edges,
+            "total_slow_updates": self.total_slow_updates,
+            "final_w_slow": {
+                f"{e.pre_sym}->{e.post_label}[HRM_Slow]": round(float(wv), 4)
+                for e, wv in zip(self.edge_specs, self.w_slow)
+            },
+        })
+        return s
+
+
+def build_unified_v13_hrm_ctm_overlay(
+    W_csr: Any,
+    isa: Any,
+    syn_noise_seed: int = 0,
+    enable_slow_hrm: bool = True,
+    enable_ctm_sync: bool = True,
+    enable_commit_context_gate: bool = True,
+    enable_prl_fault_shunt: bool = True,
+    ltm_enabled: bool = True,
+    causal_enabled: bool = True,
+    prl_plasticity_enabled: bool = True,
+) -> CompositePlasticOverlay:
+    """构建 v0.13 统一多任务 HRM+CTM 28 边纯神经覆盖层（22 边 Diag + 3 边快 f_L + 3 边慢 f_H）。"""
+    v12 = build_unified_v12_multitask_overlay(
+        W_csr,
+        isa,
+        syn_noise_seed=syn_noise_seed,
+        enable_commit_context_gate=enable_commit_context_gate,
+        enable_prl_fault_shunt=enable_prl_fault_shunt,
+        ltm_enabled=ltm_enabled,
+        causal_enabled=causal_enabled,
+        prl_plasticity_enabled=prl_plasticity_enabled,
+    )
+    set_a = _find_unique_set_node(W_csr, isa, "P93.SA")
+    set_b = _find_unique_set_node(W_csr, isa, "P93.SB")
+    set_c = _find_unique_set_node(W_csr, isa, "P93.SC")
+    fault_shunts = ("P92.F1", "P92.F2", "P92.F3") if enable_prl_fault_shunt else ()
+    inject_shunts = ("P93.SA", "P93.SB", "P93.SC", "P92.Fall")
+    prl_specs = [
+        PlasticEdgeSpec("P90.S0", set_a, "P93.SetA(PRL)", w_init=5.00, pre_inhib_syms=fault_shunts, post_monitor_sym="P93.SA", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_b, "P93.SetB(PRL)", w_init=5.00, pre_inhib_syms=fault_shunts, post_monitor_sym="P93.SB", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_c, "P93.SetC(PRL)", w_init=5.00, pre_inhib_syms=fault_shunts, post_monitor_sym="P93.SC", group_id=0),
+    ]
+    prl3_hrm = HRMCTMPlasticOverlay(
+        edge_specs=prl_specs,
+        da_neg_sym="P95.W",
+        da_gate_sym="P95.S1",
+        da_pos_sym="P92.Fall",
+        da_inhib_syms=("P92.Fall",),
+        inhib_win=22,
+        inject_inhib_syms=inject_shunts,
+        inject_inhib_win=34,
+        surprise_win=24,
+        tau_e=45.0,
+        tau_pre=25.0,
+        lr=0.0,
+        lr_ltd=0.0,
+        lr_punish=0.42,
+        lr_rebound=0.08,
+        lr_reward=0.35,
+        lateral_beta=0.90,
+        da_adapt_win=26,
+        w_min=1.50,
+        w_max=8.50,
+        w_decay=0.04,
+        w_homeo=4.50,
+        syn_noise_std=0.65,
+        syn_noise_seed=syn_noise_seed,
+        meta_gain=6.0,
+        tau_meta_u=1500.0,
+        meta_u_inc=0.45,
+        meta_u_rew_decay=0.70,
+        meta_u_thresh=0.30,
+        e_gate=0.45,
+        e_max=3.0,
+        tau_pre_inhib=60.0 if enable_prl_fault_shunt else 0.0,
+        mode="causal_wta",
+        plasticity_enabled=prl_plasticity_enabled,
+        enable_slow_hrm=enable_slow_hrm,
+        enable_ctm_sync=enable_ctm_sync,
+    )
+    return CompositePlasticOverlay([
+        ("reflex_commit", v12.get("reflex_commit")),
+        ("reflex_repair", v12.get("reflex_repair")),
+        ("reflex_escalate", v12.get("reflex_escalate")),
+        ("rpe_ltm", v12.get("rpe_ltm")),
+        ("causal_wta", v12.get("causal_wta")),
+        ("prl3_meta", prl3_hrm),
+    ])
+
 
 
 def build_unified_v12_multitask_overlay(
