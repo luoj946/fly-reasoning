@@ -1,0 +1,325 @@
+{
+  "version": "evo-mind v1.3a (48-neuron Graph-Coupled Causal Probe)",
+  "device": "cuda",
+  "weights_bytes": 29302,
+  "dale_violations": 0,
+  "mutation_audit_passed": true,
+  "train_info": {
+    "loaded_checkpoint": "results/v13a_graph_coupled_48_weights.pt",
+    "best_val_sr": 0.7969,
+    "train_time_s": 611.4
+  },
+  "satlib": {
+    "uf50-218": {
+      "v13a_GraphCoupled_48": 0.67,
+      "v13a_Abl_NoGraphCoupling": 0.695,
+      "v06_SAT_Only_48": 0.7,
+      "v09_Universal_48": 0.715,
+      "RandomFlip": 0.0,
+      "GreedyHillClimb": 0.005,
+      "WalkSAT_p040": 0.565,
+      "ProbSAT_cb23": 0.53
+    },
+    "uf100-430": {
+      "v13a_GraphCoupled_48": 0.51,
+      "v13a_Abl_NoGraphCoupling": 0.43,
+      "v06_SAT_Only_48": 0.44,
+      "v09_Universal_48": 0.46,
+      "RandomFlip": 0.0,
+      "GreedyHillClimb": 0.0,
+      "WalkSAT_p040": 0.31,
+      "ProbSAT_cb23": 0.41
+    }
+  },
+  "dimacs": {
+    "myciel5.col": {
+      "chi": 6,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      }
+    },
+    "queen5_5.col": {
+      "chi": 5,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.9688,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.125
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.5
+      }
+    },
+    "queen6_6.col": {
+      "chi": 7,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.2812,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.719
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.3125,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.781
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.781
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.375,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.656
+      }
+    },
+    "queen7_7.col": {
+      "chi": 7,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 4.125
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.2812,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 4.438
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.0938,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 6.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 5.469
+      }
+    },
+    "queen8_8.col": {
+      "chi": 9,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.0625,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.469
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.1875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.375
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.0312,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 2.156
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.2188,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.0
+      }
+    },
+    "games120.col": {
+      "chi": 9,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      }
+    },
+    "miles250.col": {
+      "chi": 8,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      }
+    },
+    "le450_5a.col": {
+      "chi": 5,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 32,
+        "mean_best_conflicts": 138.75
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 41,
+        "mean_best_conflicts": 143.75
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 60,
+        "mean_best_conflicts": 222.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 51,
+        "mean_best_conflicts": 284.656
+      }
+    },
+    "le450_5b.col": {
+      "chi": 5,
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 45,
+        "mean_best_conflicts": 119.906
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 31,
+        "mean_best_conflicts": 145.75
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 43,
+        "mean_best_conflicts": 209.906
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 64,
+        "mean_best_conflicts": 240.75
+      }
+    }
+  },
+  "xorsat": {
+    "3xorsat_N20_M20": {
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.4844,
+        "mean_best_unsat": 0.594
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.3906,
+        "mean_best_unsat": 0.672
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.5,
+        "mean_best_unsat": 0.625
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.2969,
+        "mean_best_unsat": 0.922
+      },
+      "WalkSAT_p040": {
+        "solve_rate": 0.4375,
+        "mean_best_unsat": 0.609
+      }
+    },
+    "3xorsat_N30_M30": {
+      "v13a_GraphCoupled_48": {
+        "solve_rate": 0.2656,
+        "mean_best_unsat": 1.094
+      },
+      "v13a_Abl_NoGraphCoupling": {
+        "solve_rate": 0.1875,
+        "mean_best_unsat": 1.375
+      },
+      "v06_SAT_Only_48": {
+        "solve_rate": 0.25,
+        "mean_best_unsat": 1.109
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.1562,
+        "mean_best_unsat": 1.516
+      },
+      "WalkSAT_p040": {
+        "solve_rate": 0.2188,
+        "mean_best_unsat": 1.25
+      }
+    }
+  }
+}
