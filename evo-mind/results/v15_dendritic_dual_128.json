@@ -1,0 +1,128 @@
+{
+  "version": "evo-mind v1.5 (128-neuron Dual-Channel Dendritic Shunting + Asymmetric Spectrum + Tri-Domain)",
+  "device": "cuda",
+  "weights_bytes": 214641,
+  "dale_violations": 0,
+  "learned_alpha_l_range": [
+    0.298,
+    0.798
+  ],
+  "learned_alpha_h_range": [
+    0.077,
+    0.229
+  ],
+  "train_info": {
+    "loaded_checkpoint": "results/v15_dendritic_dual_128_weights.pt"
+  },
+  "satlib": {
+    "uf50-218": {
+      "v15_Full_128": 0.665,
+      "v15_Abl_NoDualGraph": 0.675,
+      "v15_Abl_NoShunting": 0.535
+    },
+    "uf100-430": {
+      "v15_Full_128": 0.44,
+      "v15_Abl_NoDualGraph": 0.42,
+      "v15_Abl_NoShunting": 0.26
+    }
+  },
+  "robustness_2pct_noise": {
+    "uf100_clean": 0.44,
+    "uf100_2pct_noise": 0.37,
+    "dale_violations_after_noise": 0
+  },
+  "dimacs": {
+    "queen5_5.col": {
+      "chi": 5,
+      "v15_Full_128": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0
+      }
+    },
+    "queen6_6.col": {
+      "chi": 7,
+      "v15_Full_128": {
+        "solve_rate": 0.1875,
+        "any_solved": true,
+        "min_conflicts": 0
+      }
+    },
+    "queen7_7.col": {
+      "chi": 7,
+      "v15_Full_128": {
+        "solve_rate": 0.0938,
+        "any_solved": true,
+        "min_conflicts": 0
+      }
+    },
+    "queen8_8.col": {
+      "chi": 9,
+      "v15_Full_128": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 1
+      }
+    },
+    "le450_5a.col": {
+      "chi": 5,
+      "v15_Full_128": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 32
+      }
+    },
+    "le450_5b.col": {
+      "chi": 5,
+      "v15_Full_128": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 59
+      }
+    }
+  },
+  "xorsat": {
+    "3xorsat_N20_M20": {
+      "v15_Full_128": 0.6562,
+      "v15_meanE": 0.359,
+      "v15_Abl_NoDualGraph": 0.6562
+    },
+    "3xorsat_N30_M30": {
+      "v15_Full_128": 0.3125,
+      "v15_meanE": 1.031,
+      "v15_Abl_NoDualGraph": 0.2812
+    }
+  },
+  "tao_magma": {
+    "Eq168_not_Eq43_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "solve_rate": 1.0,
+      "min_energy": 0
+    },
+    "Eq543_not_Eq43_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "solve_rate": 0.7812,
+      "min_energy": 0
+    },
+    "Eq1571_not_Eq46_n4": {
+      "n": 4,
+      "search_space": 4294967296,
+      "solve_rate": 0.6562,
+      "min_energy": 0
+    },
+    "Eq14_not_Eq4512_n5": {
+      "n": 5,
+      "search_space": 298023223876953125,
+      "solve_rate": 0.5312,
+      "min_energy": 0
+    },
+    "Eq387_not_Eq46_n5": {
+      "n": 5,
+      "search_space": 298023223876953125,
+      "solve_rate": 1.0,
+      "min_energy": 0
+    }
+  }
+}
