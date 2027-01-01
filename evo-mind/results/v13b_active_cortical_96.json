@@ -1,0 +1,309 @@
+{
+  "version": "evo-mind v1.3b (96-neuron Active-Conflict-Gated + PLSB + RWTA)",
+  "device": "cuda",
+  "weights_bytes": 95552,
+  "dale_violations": 0,
+  "mutation_audit_passed": true,
+  "train_info": {
+    "loaded_checkpoint": "results/v13b_active_cortical_96_weights.pt"
+  },
+  "satlib": {
+    "uf50-218": {
+      "v13b_ActiveCortical_96": 0.695,
+      "v13b_Abl_NoActiveGraph": 0.59,
+      "v13b_Abl_NoPLSB_RWTA": 0.64,
+      "v13a_StaticGraph_48": 0.7,
+      "v09_Universal_48": 0.63
+    },
+    "uf100-430": {
+      "v13b_ActiveCortical_96": 0.47,
+      "v13b_Abl_NoActiveGraph": 0.3,
+      "v13b_Abl_NoPLSB_RWTA": 0.41,
+      "v13a_StaticGraph_48": 0.4,
+      "v09_Universal_48": 0.4
+    }
+  },
+  "dimacs": {
+    "myciel5.col": {
+      "chi": 6,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      }
+    },
+    "queen5_5.col": {
+      "chi": 5,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.5
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.9062,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.375
+      }
+    },
+    "queen6_6.col": {
+      "chi": 7,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.2188,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.844
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.844
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.781
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.2812,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.75
+      }
+    },
+    "queen7_7.col": {
+      "chi": 7,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 4.469
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.1875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 5.219
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.1562,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 4.781
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.0938,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 5.781
+      }
+    },
+    "queen8_8.col": {
+      "chi": 9,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.0625,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.344
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.0312,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.656
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.1875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.156
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.25
+      }
+    },
+    "games120.col": {
+      "chi": 9,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      }
+    },
+    "miles250.col": {
+      "chi": 8,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0
+      }
+    },
+    "le450_5a.col": {
+      "chi": 5,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 47,
+        "mean_best_conflicts": 147.062
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 24,
+        "mean_best_conflicts": 144.844
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 28,
+        "mean_best_conflicts": 134.281
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 47,
+        "mean_best_conflicts": 252.5
+      }
+    },
+    "le450_5b.col": {
+      "chi": 5,
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 42,
+        "mean_best_conflicts": 173.031
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 35,
+        "mean_best_conflicts": 157.344
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 34,
+        "mean_best_conflicts": 131.688
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 51,
+        "mean_best_conflicts": 247.156
+      }
+    }
+  },
+  "xorsat": {
+    "3xorsat_N20_M20": {
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.4375,
+        "mean_best_unsat": 0.734
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.4062,
+        "mean_best_unsat": 0.781
+      },
+      "v13b_Abl_NoPLSB_RWTA": {
+        "solve_rate": 0.4062,
+        "mean_best_unsat": 0.734
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.5781,
+        "mean_best_unsat": 0.453
+      }
+    },
+    "3xorsat_N30_M30": {
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.1719,
+        "mean_best_unsat": 1.281
+      },
+      "v13b_Abl_NoActiveGraph": {
+        "solve_rate": 0.0938,
+        "mean_best_unsat": 1.656
+      },
+      "v13b_Abl_NoPLSB_RWTA": {
+        "solve_rate": 0.1875,
+        "mean_best_unsat": 1.328
+      },
+      "v13a_StaticGraph_48": {
+        "solve_rate": 0.2188,
+        "mean_best_unsat": 1.172
+      }
+    }
+  }
+}
