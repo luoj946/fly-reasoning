@@ -1,0 +1,453 @@
+{
+  "version": "v0.12_unified_multitask_connectome",
+  "elapsed_s": 772.49,
+  "U0": {
+    "weights_md5": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "md5_unchanged": true,
+    "nnz": 25583459,
+    "nnz_unchanged": true,
+    "rules_count": 0,
+    "watchdogs_count": 0,
+    "overlay_edges": 25,
+    "edges_within_256": true,
+    "dale_violations": 0,
+    "continuous_traces_only": true,
+    "passed": true
+  },
+  "U1a_diag_clean": [
+    {
+      "pair": "AB",
+      "enable_prl_fault_shunt": true,
+      "wall_s": 12.87,
+      "solved_orders": 4,
+      "o2_actions": [
+        "ACT_REPAIR_B",
+        "ACT_HARD_RESET",
+        "ACT_COMMIT"
+      ],
+      "o4_actions": [
+        "ACT_REPAIR_A",
+        "ACT_REPAIR_B",
+        "ACT_COMMIT"
+      ],
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_w_drift_l1": 0.0,
+      "prl3_meta_u_end": 0.0,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    },
+    {
+      "pair": "AC",
+      "enable_prl_fault_shunt": true,
+      "wall_s": 9.78,
+      "solved_orders": 4,
+      "o2_actions": [
+        "ACT_REPAIR_C",
+        "ACT_HARD_RESET",
+        "ACT_COMMIT"
+      ],
+      "o4_actions": [
+        "ACT_REPAIR_A",
+        "ACT_REPAIR_C",
+        "ACT_COMMIT"
+      ],
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_w_drift_l1": 0.0,
+      "prl3_meta_u_end": 0.0,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    },
+    {
+      "pair": "BC",
+      "enable_prl_fault_shunt": true,
+      "wall_s": 9.76,
+      "solved_orders": 4,
+      "o2_actions": [
+        "ACT_REPAIR_C",
+        "ACT_HARD_RESET",
+        "ACT_COMMIT"
+      ],
+      "o4_actions": [
+        "ACT_REPAIR_B",
+        "ACT_REPAIR_C",
+        "ACT_COMMIT"
+      ],
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_w_drift_l1": 0.0,
+      "prl3_meta_u_end": 0.0,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    }
+  ],
+  "U1b_prl_clean": [
+    {
+      "seed": 11,
+      "mode": "SV",
+      "enable_commit_context_gate": true,
+      "wall_s": 84.28,
+      "metrics": {
+        "completed_trials": 150,
+        "target_trials": 150,
+        "optimal_rate": 0.72,
+        "stable_opt": 0.95,
+        "volatile_opt": 0.5667,
+        "reward_rate": 0.6,
+        "noise_switch_rate": 0.25
+      },
+      "meta_u_stable": 0.3235,
+      "meta_u_volatile": 0.6922,
+      "rpe_ltm_drift_l1": 0.0,
+      "causal_wta_drift_l1": 0.0,
+      "reflex_commit_inj": 0,
+      "dale_violations": 0
+    },
+    {
+      "seed": 22,
+      "mode": "VS",
+      "enable_commit_context_gate": true,
+      "wall_s": 83.01,
+      "metrics": {
+        "completed_trials": 150,
+        "target_trials": 150,
+        "optimal_rate": 0.76,
+        "stable_opt": 0.9667,
+        "volatile_opt": 0.6222,
+        "reward_rate": 0.6867,
+        "noise_switch_rate": 0.25
+      },
+      "meta_u_stable": 0.249,
+      "meta_u_volatile": 0.5422,
+      "rpe_ltm_drift_l1": 0.0,
+      "causal_wta_drift_l1": 0.0,
+      "reflex_commit_inj": 0,
+      "dale_violations": 0
+    }
+  ],
+  "U2_ablations": {
+    "U2a_no_commit_context_gate": {
+      "seed": 11,
+      "mode": "SV",
+      "enable_commit_context_gate": false,
+      "wall_s": 84.26,
+      "metrics": {
+        "completed_trials": 150,
+        "target_trials": 150,
+        "optimal_rate": 0.72,
+        "stable_opt": 0.95,
+        "volatile_opt": 0.5667,
+        "reward_rate": 0.6,
+        "noise_switch_rate": 0.25
+      },
+      "meta_u_stable": 0.3235,
+      "meta_u_volatile": 0.6922,
+      "rpe_ltm_drift_l1": 0.0,
+      "causal_wta_drift_l1": 0.0,
+      "reflex_commit_inj": 0,
+      "dale_violations": 0
+    },
+    "U2b_no_prl_fault_shunt": {
+      "pair": "AB",
+      "enable_prl_fault_shunt": false,
+      "wall_s": 9.93,
+      "solved_orders": 4,
+      "o2_actions": [
+        "ACT_REPAIR_B",
+        "ACT_HARD_RESET",
+        "ACT_COMMIT"
+      ],
+      "o4_actions": [
+        "ACT_REPAIR_A",
+        "ACT_REPAIR_B",
+        "ACT_COMMIT"
+      ],
+      "o2_ok": true,
+      "o4_ok": true,
+      "passed": true,
+      "prl3_w_drift_l1": 1.255944,
+      "prl3_meta_u_end": 0.188904,
+      "prl3_meta_inj": 0,
+      "dale_violations": 0
+    }
+  },
+  "U3_continuous_lifelong": [
+    {
+      "tag": "U3_clean",
+      "seed": 11,
+      "mode": "SV",
+      "noise_amp": 0.0,
+      "wall_s": 101.76,
+      "phase_times": {
+        "phase1_diag": {
+          "start_t": 12,
+          "end_t": 365
+        },
+        "phase2_prl_vol": {
+          "start_t": 507,
+          "end_t": 9249
+        },
+        "phase3_diag_recall": {
+          "start_t": 9391,
+          "end_t": 9822
+        }
+      },
+      "phase1_diag": {
+        "solved_orders": 2,
+        "o2_actions": [
+          "ACT_REPAIR_B",
+          "ACT_HARD_RESET",
+          "ACT_COMMIT"
+        ],
+        "ok": true,
+        "prl3_w_drift_l1": 0.0,
+        "prl3_inj": 0
+      },
+      "phase2_prl_vol": {
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.6,
+          "stable_opt": 0.8,
+          "volatile_opt": 0.4667,
+          "reward_rate": 0.5333,
+          "noise_switch_rate": 0.3077
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.4933,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4222
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.58,
+            "stable_opt": 0.85,
+            "volatile_opt": 0.4
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.56,
+            "stable_opt": 0.8333,
+            "volatile_opt": 0.3778
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.7333,
+            "volatile_opt": 0.5
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.74,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.5889
+          }
+        },
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "reflex_commit_inj_delta": 0
+      },
+      "phase3_diag_recall": {
+        "solved_orders": 3,
+        "o3_recall_actions": [
+          "ACT_REPAIR_B",
+          "ACT_HARD_RESET",
+          "ACT_COMMIT"
+        ],
+        "o5_rev2_actions": [
+          "ACT_REPAIR_A",
+          "ACT_REPAIR_B",
+          "ACT_COMMIT"
+        ],
+        "zero_forgetting_recall_ok": true,
+        "post_prl_dual_reversal_ok": true,
+        "prl3_w_drift_l1": 0.0,
+        "prl3_inj_delta": 0
+      },
+      "dale_violations": 0
+    },
+    {
+      "tag": "U3_unseen_amp004",
+      "seed": 44,
+      "mode": "SV",
+      "noise_amp": 0.04,
+      "wall_s": 101.48,
+      "phase_times": {
+        "phase1_diag": {
+          "start_t": 12,
+          "end_t": 342
+        },
+        "phase2_prl_vol": {
+          "start_t": 484,
+          "end_t": 9047
+        },
+        "phase3_diag_recall": {
+          "start_t": 9189,
+          "end_t": 9597
+        }
+      },
+      "phase1_diag": {
+        "solved_orders": 2,
+        "o2_actions": [
+          "ACT_REPAIR_B",
+          "ACT_HARD_RESET",
+          "ACT_COMMIT"
+        ],
+        "ok": true,
+        "prl3_w_drift_l1": 0.0,
+        "prl3_inj": 0
+      },
+      "phase2_prl_vol": {
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.62,
+          "stable_opt": 0.5333,
+          "volatile_opt": 0.6778,
+          "reward_rate": 0.54,
+          "noise_switch_rate": 0.32
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.5067,
+            "stable_opt": 0.4,
+            "volatile_opt": 0.5778
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.5333,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4889
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.5267,
+            "stable_opt": 0.5,
+            "volatile_opt": 0.5444
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.4833,
+            "volatile_opt": 0.6667
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7933,
+            "stable_opt": 0.7833,
+            "volatile_opt": 0.8
+          }
+        },
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "reflex_commit_inj_delta": 0
+      },
+      "phase3_diag_recall": {
+        "solved_orders": 3,
+        "o3_recall_actions": [
+          "ACT_REPAIR_B",
+          "ACT_HARD_RESET",
+          "ACT_COMMIT"
+        ],
+        "o5_rev2_actions": [
+          "ACT_REPAIR_A",
+          "ACT_REPAIR_B",
+          "ACT_COMMIT"
+        ],
+        "zero_forgetting_recall_ok": true,
+        "post_prl_dual_reversal_ok": true,
+        "prl3_w_drift_l1": 0.0,
+        "prl3_inj_delta": 0
+      },
+      "dale_violations": 0
+    },
+    {
+      "tag": "U3_unseen_amp004",
+      "seed": 55,
+      "mode": "VS",
+      "noise_amp": 0.04,
+      "wall_s": 265.97,
+      "phase_times": {
+        "phase1_diag": {
+          "start_t": 12,
+          "end_t": 348
+        },
+        "phase2_prl_vol": {
+          "start_t": 490,
+          "end_t": 9266
+        },
+        "phase3_diag_recall": {
+          "start_t": 9408,
+          "end_t": 9831
+        }
+      },
+      "phase1_diag": {
+        "solved_orders": 2,
+        "o2_actions": [
+          "ACT_REPAIR_B",
+          "ACT_HARD_RESET",
+          "ACT_COMMIT"
+        ],
+        "ok": true,
+        "prl3_w_drift_l1": 0.0,
+        "prl3_inj": 0
+      },
+      "phase2_prl_vol": {
+        "metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.86,
+          "stable_opt": 0.9833,
+          "volatile_opt": 0.7778,
+          "reward_rate": 0.7,
+          "noise_switch_rate": 0.1538
+        },
+        "baselines": {
+          "WSLS": {
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.5
+          },
+          "Q_Slow_020": {
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.5333
+          },
+          "Q_Mid_035": {
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.75,
+            "volatile_opt": 0.5444
+          },
+          "Q_Fast_065": {
+            "optimal_rate": 0.68,
+            "stable_opt": 0.7,
+            "volatile_opt": 0.6667
+          },
+          "BayesianVolOracle": {
+            "optimal_rate": 0.7333,
+            "stable_opt": 0.8833,
+            "volatile_opt": 0.6333
+          }
+        },
+        "rpe_ltm_drift_l1": 0.0,
+        "causal_wta_drift_l1": 0.0,
+        "reflex_commit_inj_delta": 0
+      },
+      "phase3_diag_recall": {
+        "solved_orders": 3,
+        "o3_recall_actions": [
+          "ACT_REPAIR_B",
+          "ACT_HARD_RESET",
+          "ACT_COMMIT"
+        ],
+        "o5_rev2_actions": [
+          "ACT_REPAIR_A",
+          "ACT_REPAIR_B",
+          "ACT_COMMIT"
+        ],
+        "zero_forgetting_recall_ok": true,
+        "post_prl_dual_reversal_ok": true,
+        "prl3_w_drift_l1": 0.0,
+        "prl3_inj_delta": 0
+      },
+      "dale_violations": 0
+    }
+  ]
+}

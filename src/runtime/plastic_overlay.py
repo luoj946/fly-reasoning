@@ -38,6 +38,7 @@ class PlasticEdgeSpec:
     pre_inhib_sym: str = ""
     pre_inhib_syms: Tuple[str, ...] = ()
     pre_gate_syms: Tuple[str, ...] = ()
+    pre_any_gate_syms: Tuple[str, ...] = ()
     post_monitor_sym: str = ""
     group_id: int = 0
 
@@ -81,6 +82,9 @@ class SparsePlasticOverlay:
         e_gate: float = 1.05,
         e_max: float = 3.0,
         pre_trace_gate: float = 0.0,
+        tau_any_gate: float = 55.0,
+        any_gate_thresh: float = 1.10,
+        tau_pre_inhib: float = 0.0,
         mode: str = "rpe_ltm",
         plasticity_enabled: bool = True,
     ):
@@ -136,13 +140,21 @@ class SparsePlasticOverlay:
         self.e_gate = float(e_gate)
         self.e_max = float(e_max)
         self.pre_trace_gate = float(pre_trace_gate)
+        self.tau_any_gate = float(tau_any_gate)
+        self.decay_any_gate = math.exp(-1.0 / max(1.0, self.tau_any_gate))
+        self.any_gate_thresh = float(any_gate_thresh)
+        self.tau_pre_inhib = float(tau_pre_inhib)
+        self.decay_pre_inhib = math.exp(-1.0 / max(1.0, self.tau_pre_inhib)) if self.tau_pre_inhib > 0.0 else 0.0
         self.plasticity_enabled = bool(plasticity_enabled)
 
         self.n_edges = len(self.edge_specs)
         self.pre_ids = np.zeros(self.n_edges, dtype=np.int64)
         self.pre_inhib_id_lists: List[Tuple[int, ...]] = [() for _ in range(self.n_edges)]
         self.pre_gate_id_lists: List[Tuple[int, ...]] = [() for _ in range(self.n_edges)]
+        self.pre_any_gate_id_lists: List[Tuple[int, ...]] = [() for _ in range(self.n_edges)]
         self.gate_traces: Dict[int, float] = {}
+        self.any_gate_traces: Dict[int, float] = {}
+        self.pre_inhib_traces: Dict[int, float] = {}
         self.decay_gate = math.exp(-1.0 / 6.0)
         self.post_monitor_ids = np.full(self.n_edges, -1, dtype=np.int64)
         self.group_ids = np.array([int(e.group_id) for e in self.edge_specs], dtype=np.int64)
@@ -184,16 +196,26 @@ class SparsePlasticOverlay:
         self.pre_ids = np.array([isa.node(e.pre_sym) for e in self.edge_specs], dtype=np.int64)
         self.pre_inhib_id_lists = []
         self.pre_gate_id_lists = []
+        self.pre_any_gate_id_lists = []
         self.gate_traces = {}
+        self.any_gate_traces = {}
+        self.pre_inhib_traces = {}
         for e in self.edge_specs:
             syms = list(e.pre_inhib_syms)
             if e.pre_inhib_sym and e.pre_inhib_sym not in syms:
                 syms.append(e.pre_inhib_sym)
-            self.pre_inhib_id_lists.append(tuple(int(isa.node(s)) for s in syms))
+            pids = tuple(int(isa.node(s)) for s in syms)
+            self.pre_inhib_id_lists.append(pids)
+            for pid in pids:
+                self.pre_inhib_traces[pid] = 0.0
             gids = tuple(int(isa.node(s)) for s in e.pre_gate_syms)
             self.pre_gate_id_lists.append(gids)
             for gid in gids:
                 self.gate_traces[gid] = 0.0
+            agids = tuple(int(isa.node(s)) for s in e.pre_any_gate_syms)
+            self.pre_any_gate_id_lists.append(agids)
+            for agid in agids:
+                self.any_gate_traces[agid] = 0.0
         self.post_monitor_ids = np.array(
             [isa.node(e.post_monitor_sym) if e.post_monitor_sym else -1 for e in self.edge_specs],
             dtype=np.int64,
@@ -285,19 +307,35 @@ class SparsePlasticOverlay:
         if self.da_gate_id in fired_set:
             self.surprise_trace = 1.0
 
-        # 0.5 更新突触前易化门控连续衰减迹（用于零规则纯神经 NMDA 巧合检测）
+        # 0.5 更新突触前易化门控连续衰减迹（用于零规则纯神经 NMDA 巧合检测与慢速语境易化）
         for gid in self.gate_traces:
             self.gate_traces[gid] *= self.decay_gate
             if gid in fired_set:
                 self.gate_traces[gid] = 1.0
+        for agid in self.any_gate_traces:
+            self.any_gate_traces[agid] *= self.decay_any_gate
+            if agid in fired_set:
+                self.any_gate_traces[agid] = min(3.0, self.any_gate_traces[agid] + 1.0)
+        if self.tau_pre_inhib > 0.0:
+            for pid in self.pre_inhib_traces:
+                self.pre_inhib_traces[pid] *= self.decay_pre_inhib
+                if pid in fired_set:
+                    self.pre_inhib_traces[pid] = min(3.0, self.pre_inhib_traces[pid] + 1.0)
 
         # 1. 记录突触前发放（受单源/多源局域健康锁存器分流抑制 + 可选易化门控）并更新资格迹
         self.e *= self.decay_e
         self.pre_trace *= self.decay_pre
         for k in range(self.n_edges):
-            shunted = any(nid in fired_set for nid in self.pre_inhib_id_lists[k])
+            if self.tau_pre_inhib > 0.0:
+                shunted = any(self.pre_inhib_traces.get(nid, 0.0) >= 1.65 for nid in self.pre_inhib_id_lists[k])
+            else:
+                shunted = any(nid in fired_set for nid in self.pre_inhib_id_lists[k])
             gated_ok = all(self.gate_traces.get(gid, 0.0) >= 0.25 for gid in self.pre_gate_id_lists[k])
-            pre_active = (int(self.pre_ids[k]) in fired_set) and (not shunted) and gated_ok
+            any_gated_ok = (not self.pre_any_gate_id_lists[k]) or any(
+                self.any_gate_traces.get(agid, 0.0) >= self.any_gate_thresh
+                for agid in self.pre_any_gate_id_lists[k]
+            )
+            pre_active = (int(self.pre_ids[k]) in fired_set) and (not shunted) and gated_ok and any_gated_ok
             if pre_active:
                 self.prev_pre_fired[k] = 1.0
                 self.pre_trace[k] = min(self.e_max, self.pre_trace[k] + 1.0)
@@ -657,6 +695,110 @@ def build_prl3_vol_v11_overlay(
     )
 
 
+def build_unified_v12_multitask_overlay(
+    W_csr: Any,
+    isa: Any,
+    syn_noise_seed: int = 0,
+    enable_commit_context_gate: bool = True,
+    enable_prl_fault_shunt: bool = True,
+    ltm_enabled: bool = True,
+    causal_enabled: bool = True,
+    prl_plasticity_enabled: bool = True,
+) -> CompositePlasticOverlay:
+    """构建 v0.12 统一多任务纯神经 25 边覆盖层（router=None, rules=[], watchdogs=[]）。
+
+    在同一只读 166k FlyWire 连接组（MD5 锁定不变）上无任务开关、无参数切换地同时挂载：
+      - v0.9 零规则多故障诊断 + 因果发现与双反转通路（22 边）：
+          `reflex_commit` (1 边，慢速故障语境易化门控 `P92.F1|F2|F3`，τ=55ms 漏积分阈值 1.10)
+          `reflex_repair` (3 边) + `reflex_escalate` (6 边) + `rpe_ltm` (6 边) + `causal_wta` (6 边)
+      - v0.11 非平稳波动率自适应章鱼胺元可塑性通路 `prl3_meta`（3 边）：
+          `P90.S0 -> P93.SetA/B/C`，受故障感官 `P92.F1/F2/F3` 与 `P92.Fall` 局域突触前分流抑制。
+    总计 25 条严格 Dale-safe E→E 边（远低于 256 上限），全连续神经化学衰减迹，零离散时钟。
+    """
+    v09 = build_zero_rule_v09_overlay(
+        W_csr,
+        isa,
+        ltm_enabled=ltm_enabled,
+        causal_enabled=causal_enabled,
+    )
+    set_p90 = _find_unique_set_node(W_csr, isa, "P90.S0")
+    if enable_commit_context_gate:
+        reflex_commit = SparsePlasticOverlay(
+            edge_specs=[
+                PlasticEdgeSpec(
+                    "P92.Fall",
+                    set_p90,
+                    "P90.Set0",
+                    w_init=2.0,
+                    pre_inhib_syms=("P90.S0",),
+                    pre_any_gate_syms=("P92.F1", "P92.F2", "P92.F3"),
+                ),
+            ],
+            inject_inhib_syms=("P90.S0",),
+            inject_inhib_win=36,
+            tau_any_gate=55.0,
+            any_gate_thresh=1.10,
+            plasticity_enabled=False,
+        )
+    else:
+        reflex_commit = v09.get("reflex_commit")
+
+    set_a = _find_unique_set_node(W_csr, isa, "P93.SA")
+    set_b = _find_unique_set_node(W_csr, isa, "P93.SB")
+    set_c = _find_unique_set_node(W_csr, isa, "P93.SC")
+    fault_shunts = ("P92.F1", "P92.F2", "P92.F3") if enable_prl_fault_shunt else ()
+    inject_shunts = ("P93.SA", "P93.SB", "P93.SC", "P92.Fall")
+    prl_specs = [
+        PlasticEdgeSpec("P90.S0", set_a, "P93.SetA(PRL)", w_init=5.00, pre_inhib_syms=fault_shunts, post_monitor_sym="P93.SA", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_b, "P93.SetB(PRL)", w_init=5.00, pre_inhib_syms=fault_shunts, post_monitor_sym="P93.SB", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_c, "P93.SetC(PRL)", w_init=5.00, pre_inhib_syms=fault_shunts, post_monitor_sym="P93.SC", group_id=0),
+    ]
+    prl3_meta = SparsePlasticOverlay(
+        edge_specs=prl_specs,
+        da_neg_sym="P95.W",
+        da_gate_sym="P95.S1",
+        da_pos_sym="P92.Fall",
+        da_inhib_syms=("P92.Fall",),
+        inhib_win=22,
+        inject_inhib_syms=inject_shunts,
+        inject_inhib_win=34,
+        surprise_win=24,
+        tau_e=45.0,
+        tau_pre=25.0,
+        lr=0.0,
+        lr_ltd=0.0,
+        lr_punish=0.42,
+        lr_rebound=0.08,
+        lr_reward=0.35,
+        lateral_beta=0.90,
+        da_adapt_win=26,
+        w_min=1.50,
+        w_max=8.50,
+        w_decay=0.04,
+        w_homeo=4.50,
+        syn_noise_std=0.65,
+        syn_noise_seed=syn_noise_seed,
+        meta_gain=6.0,
+        tau_meta_u=1500.0,
+        meta_u_inc=0.45,
+        meta_u_rew_decay=0.70,
+        meta_u_thresh=0.30,
+        e_gate=0.45,
+        e_max=3.0,
+        tau_pre_inhib=60.0 if enable_prl_fault_shunt else 0.0,
+        mode="causal_wta",
+        plasticity_enabled=prl_plasticity_enabled,
+    )
+    return CompositePlasticOverlay([
+        ("reflex_commit", reflex_commit),
+        ("reflex_repair", v09.get("reflex_repair")),
+        ("reflex_escalate", v09.get("reflex_escalate")),
+        ("rpe_ltm", v09.get("rpe_ltm")),
+        ("causal_wta", v09.get("causal_wta")),
+        ("prl3_meta", prl3_meta),
+    ])
+
+
 class CompositePlasticOverlay:
     """v0.8 复合稀疏三因子覆盖层：在同一只读 166k 连接组上正交挂载多个 Dale-safe E→E 子覆盖层。
 
@@ -872,11 +1014,11 @@ def build_zero_rule_v09_overlay(
         causal_enabled=causal_enabled,
     )
     rpe_ltm = v08.get("rpe_ltm")
-    # 零规则模式下用 P90.S0 连续不应期迹屏蔽工单提交后 ~25 ticks 内旧 P92.Fall 与新工单首脉冲的重叠误消退
-    rpe_ltm.inject_inhib_syms = ("P90.S0",)
-    rpe_ltm.inject_inhib_ids = [isa.node("P90.S0")]
-    rpe_ltm.inject_inhib_win = 25
-    rpe_ltm.decay_inject_inhib = float(np.exp(np.log(_TRACE_THRESH) / 25.0))
+    # 零规则模式下用 P90.S0（工单提交不应期）与 P91.Z（强力重置成功不应误触发 DAMB 遗忘）连续抑制迹保护 rpe_ltm
+    rpe_ltm.inject_inhib_syms = ("P90.S0", "P91.Z")
+    rpe_ltm.inject_inhib_ids = (int(isa.node("P90.S0")), int(isa.node("P91.Z")))
+    rpe_ltm.inject_inhib_win = 32
+    rpe_ltm.decay_inject_inhib = float(np.exp(np.log(_TRACE_THRESH) / 32.0))
     return CompositePlasticOverlay([
         ("reflex_commit", reflex_commit),
         ("reflex_repair", reflex_repair),

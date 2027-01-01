@@ -167,6 +167,19 @@ data/               冻结连接组与物理衍生拓扑（大文件不入库）
       - **静态快速基线（`lr_punish = 1.10, lr_reward = 0.70, meta_gain = 0`）**：`Total = 0.6934`（`Stable = 0.8500`, `Volatile = 0.5889`）→ 元可塑性稳定期领先 **`+10.84%`**、动荡期仍高 `+0.55%`、总分领先 **`+4.66%`**，严格打破静态学习率的帕累托边界；
     - **M2 盲测 4 局未见种子 + `AMP004` 背景神经噪声（`S44 SV / S55 VS / S66 SV / S77 VS`，600 试次，零调参）**：**166k 零规则果蝇脑 v0.11 `0.7217`**（`Stable = 0.7958`, `Volatile = 0.6722`, `u(S/V) = 0.501 / 0.555`, Dale 违规 `0`），全面超越 **Q_Slow (`0.5716`, `+15.0%`)**、**WSLS (`0.5834`, `+13.8%`)**、**Q_Mid (`0.6000`, `+12.2%`)** 与 **Q_Fast (`0.6150`, `+10.7%`)**，距离已知精确真实噪声率（`0.75/0.25`）与双层级反转先验（`1/60` 与 `1/15`）的 **Hierarchical Volatile Bayesian Oracle（`0.7416`）仅差 `1.99%`**。
   - 复现脚本：`src/build/v11_volatility_metaplasticity.py`；环境与基线：`src/runtime/prl3_env.py`；实测报告：`results/v11_volatility_metaplasticity.json`。
+- **v0.12（统一多任务纯神经大脑：`Unified Multi-Task Connectome`，25 边，零规则、零任务开关、连续生命周期零遗忘切换）**：
+  - 在同一只读 166k FlyWire `h2` 连接组（MD5 锁定不变）与**零 Python 规则（`rules = []`, `watchdogs = []`）**下，通过 `build_unified_v12_multitask_overlay` 将 v0.9（22 边多故障诊断 + 因果发现与双反转）与 v0.11（3 边非平稳波动率自适应章鱼胺元可塑性）融合为**单一 25 边严格 Dale-safe E→E 覆盖层**，零任务 ID、零参数切换。新增两项纯生物连续衰减语境门控：漏积分故障分流抑制（`P92.F1/F2/F3`, `tau_pre_inhib = 60ms`, 阈值 `1.65`，过滤 PRL 奖赏期瞬态毛刺同时在诊断期完全屏蔽 `prl3_meta`）与慢速故障易化门控（`tau = 55ms`, 阈值 `1.10`）；同时在连续召回测试中定位并修复了 v0.9 中 `rpe_ltm.inject_inhib_syms` 遗漏 `P91.Z` 导致强力重置后误触发 DAMB 遗忘的真实神经回路缺陷：
+    - **U0 完整性门禁**：`PASS`（MD5 不变、`rules = 0`、`watchdogs = 0`、`25 ≤ 256` 边、Dale 违规 `0`、全连续迹无离散时钟）；
+    - **U1 双域独立无退化与严格零漂移**：
+      - **U1a（诊断复合技能 `AB / AC / BC` Clean）**：**`3/3 (100%)`**，且 **`prl_drift = 0.0`、`prl_inj = 0`、`meta_u = 0.0`**；
+      - **U1b（`PRL-3-Vol` `S11 SV + S22 VS`，300 试次 Clean）**：**`0.7400`**（`S11 SV = 0.7200`, `S22 VS = 0.7600`），与独立版 v0.11 **逐位完全一致（`0.0000` 退化）**，且 **`rpe_drift = 0.0`、`causal_drift = 0.0`、`commit_inj = 0`**；
+    - **U2 因果语境消融**：移除 `prl3_meta` 的 `P92.F*` 连续故障分流抑制后，诊断期 `prl_drift` 由 **`0.0`** 飙升至 **`1.2559`**，证实语境分流的因果必要性；
+    - **U3 连续生命周期零复位三阶段跨任务切换（`Phase 1 Diag AB -> 140t 静默期 -> Phase 2 PRL-3-Vol 150t -> 140t 静默期 -> Phase 3 Diag AB 零遗忘召回与同步双反转`，全程零 `overlay.reset()` / 零 `fb.reset()`）**：
+      - 覆盖 `U3_clean (S11 SV)` + 2 局**盲测未见种子 + `AMP004` 背景神经噪声（`S44 SV`, `S55 VS`，零调参）**，**`3/3 (100%)` 全阶段通关**：
+        - **Phase 1（Diag AB 学习）**：`3/3 PASS`（`prl_drift = 0.0`, `prl_inj = 0`）；
+        - **Phase 2（PRL-3-Vol 150 试次）**：`S11 = 0.6000`、`S44 (AMP004) = 0.6200`、`S55 (AMP004) = 0.8600`（均值 **`0.6933`**，全面超越 `Q_Fast` 均值 `0.6222` **`+7.11%`**），且历经约 9,000 拍 PRL 冲刷后 **`rpe_drift = 0.0`、`causal_drift = 0.0`、`commit_inj = 0`**；
+        - **Phase 3（Diag AB 零遗忘召回 + 在线双反转）**：**`3/3 (100%)` 首单即以最优 3 动作（`B -> HARD_RESET -> COMMIT`）零遗忘召回**，且 **`3/3 (100%)` 完成后续同步双反转（`A -> B -> COMMIT`）**，期间 PRL 突触记忆保持 **`prl_drift = 0.0`、`prl_inj = 0`**。
+  - 复现脚本：`src/build/v12_unified_multitask.py`；实测报告：`results/v12_unified_multitask.json`。
 
 ---
 
