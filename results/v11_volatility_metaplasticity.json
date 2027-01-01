@@ -1,0 +1,857 @@
+{
+  "version": "v0.11_volatility_metaplasticity",
+  "elapsed_s": 915.59,
+  "weights_md5_unchanged": true,
+  "M0_integrity": {
+    "weights_md5": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "weights_md5_ok": true,
+    "weights_nnz_ok": true,
+    "n_rules": 0,
+    "n_watchdogs": 0,
+    "n_edges": 3,
+    "symmetric_init": true,
+    "dale_violations": 0,
+    "continuous_traces_only": true,
+    "passed": true
+  },
+  "M1_heldout_ablation": {
+    "meta_OA": {
+      "summary": {
+        "n_sessions": 2,
+        "total_trials": 300,
+        "FlyBrain": {
+          "optimal_rate": 0.74,
+          "stable_opt": 0.9584,
+          "volatile_opt": 0.5944,
+          "noise_switch_rate": 0.25,
+          "meta_u_stable": 0.2863,
+          "meta_u_volatile": 0.6172,
+          "dale_violations": 0
+        },
+        "WSLS": {
+          "optimal_rate": 0.59,
+          "stable_opt": 0.7,
+          "volatile_opt": 0.5167
+        },
+        "Q_Slow_020": {
+          "optimal_rate": 0.6066,
+          "stable_opt": 0.8666,
+          "volatile_opt": 0.4334
+        },
+        "Q_Mid_035": {
+          "optimal_rate": 0.5667,
+          "stable_opt": 0.9,
+          "volatile_opt": 0.3445
+        },
+        "Q_Fast_065": {
+          "optimal_rate": 0.65,
+          "stable_opt": 0.8333,
+          "volatile_opt": 0.5278
+        },
+        "BayesianVolOracle": {
+          "optimal_rate": 0.7133,
+          "stable_opt": 0.9584,
+          "volatile_opt": 0.55
+        }
+      },
+      "sessions": [
+        {
+          "tag": "M1_meta_OA",
+          "seed": 11,
+          "mode": "SV",
+          "noise_amp": 0.0,
+          "wall_s": 122.67,
+          "brain_metrics": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.72,
+            "stable_opt": 0.95,
+            "volatile_opt": 0.5667,
+            "reward_rate": 0.6,
+            "noise_switch_rate": 0.25
+          },
+          "meta_u_stable": 0.3235,
+          "meta_u_volatile": 0.6922,
+          "baselines": {
+            "WSLS": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.4933,
+              "stable_opt": 0.6,
+              "volatile_opt": 0.4222,
+              "reward_rate": 0.5467,
+              "noise_switch_rate": 1.0
+            },
+            "Q_Slow_020": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.58,
+              "stable_opt": 0.85,
+              "volatile_opt": 0.4,
+              "reward_rate": 0.5333,
+              "noise_switch_rate": 0.35
+            },
+            "Q_Mid_035": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.56,
+              "stable_opt": 0.8333,
+              "volatile_opt": 0.3778,
+              "reward_rate": 0.5133,
+              "noise_switch_rate": 0.5
+            },
+            "Q_Fast_065": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.5933,
+              "stable_opt": 0.7333,
+              "volatile_opt": 0.5,
+              "reward_rate": 0.5267,
+              "noise_switch_rate": 0.3333
+            },
+            "BayesianVolOracle": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.74,
+              "stable_opt": 0.9667,
+              "volatile_opt": 0.5889,
+              "reward_rate": 0.6067,
+              "noise_switch_rate": 0.1071
+            }
+          },
+          "dale_violations": 0,
+          "total_plastic_updates": 150
+        },
+        {
+          "tag": "M1_meta_OA",
+          "seed": 22,
+          "mode": "VS",
+          "noise_amp": 0.0,
+          "wall_s": 119.92,
+          "brain_metrics": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.76,
+            "stable_opt": 0.9667,
+            "volatile_opt": 0.6222,
+            "reward_rate": 0.6867,
+            "noise_switch_rate": 0.25
+          },
+          "meta_u_stable": 0.249,
+          "meta_u_volatile": 0.5422,
+          "baselines": {
+            "WSLS": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6867,
+              "stable_opt": 0.8,
+              "volatile_opt": 0.6111,
+              "reward_rate": 0.6467,
+              "noise_switch_rate": 1.0
+            },
+            "Q_Slow_020": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6333,
+              "stable_opt": 0.8833,
+              "volatile_opt": 0.4667,
+              "reward_rate": 0.62,
+              "noise_switch_rate": 0.2353
+            },
+            "Q_Mid_035": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.5733,
+              "stable_opt": 0.9667,
+              "volatile_opt": 0.3111,
+              "reward_rate": 0.64,
+              "noise_switch_rate": 0.2143
+            },
+            "Q_Fast_065": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.7067,
+              "stable_opt": 0.9333,
+              "volatile_opt": 0.5556,
+              "reward_rate": 0.6867,
+              "noise_switch_rate": 0.35
+            },
+            "BayesianVolOracle": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6867,
+              "stable_opt": 0.95,
+              "volatile_opt": 0.5111,
+              "reward_rate": 0.6933,
+              "noise_switch_rate": 0.1875
+            }
+          },
+          "dale_violations": 0,
+          "total_plastic_updates": 150
+        }
+      ]
+    },
+    "static_slow": {
+      "summary": {
+        "n_sessions": 2,
+        "total_trials": 300,
+        "FlyBrain": {
+          "optimal_rate": 0.6967,
+          "stable_opt": 0.975,
+          "volatile_opt": 0.5111,
+          "noise_switch_rate": 0.3117,
+          "meta_u_stable": 0.0,
+          "meta_u_volatile": 0.0,
+          "dale_violations": 0
+        },
+        "WSLS": {
+          "optimal_rate": 0.59,
+          "stable_opt": 0.7,
+          "volatile_opt": 0.5167
+        },
+        "Q_Slow_020": {
+          "optimal_rate": 0.6066,
+          "stable_opt": 0.8666,
+          "volatile_opt": 0.4334
+        },
+        "Q_Mid_035": {
+          "optimal_rate": 0.5667,
+          "stable_opt": 0.9,
+          "volatile_opt": 0.3445
+        },
+        "Q_Fast_065": {
+          "optimal_rate": 0.65,
+          "stable_opt": 0.8333,
+          "volatile_opt": 0.5278
+        },
+        "BayesianVolOracle": {
+          "optimal_rate": 0.7133,
+          "stable_opt": 0.9584,
+          "volatile_opt": 0.55
+        }
+      },
+      "sessions": [
+        {
+          "tag": "M1_static_slow",
+          "seed": 11,
+          "mode": "SV",
+          "noise_amp": 0.0,
+          "wall_s": 103.14,
+          "brain_metrics": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6867,
+            "stable_opt": 1.0,
+            "volatile_opt": 0.4778,
+            "reward_rate": 0.6,
+            "noise_switch_rate": 0.3077
+          },
+          "meta_u_stable": 0.0,
+          "meta_u_volatile": 0.0,
+          "baselines": {
+            "WSLS": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.4933,
+              "stable_opt": 0.6,
+              "volatile_opt": 0.4222,
+              "reward_rate": 0.5467,
+              "noise_switch_rate": 1.0
+            },
+            "Q_Slow_020": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.58,
+              "stable_opt": 0.85,
+              "volatile_opt": 0.4,
+              "reward_rate": 0.5333,
+              "noise_switch_rate": 0.35
+            },
+            "Q_Mid_035": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.56,
+              "stable_opt": 0.8333,
+              "volatile_opt": 0.3778,
+              "reward_rate": 0.5133,
+              "noise_switch_rate": 0.5
+            },
+            "Q_Fast_065": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.5933,
+              "stable_opt": 0.7333,
+              "volatile_opt": 0.5,
+              "reward_rate": 0.5267,
+              "noise_switch_rate": 0.3333
+            },
+            "BayesianVolOracle": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.74,
+              "stable_opt": 0.9667,
+              "volatile_opt": 0.5889,
+              "reward_rate": 0.6067,
+              "noise_switch_rate": 0.1071
+            }
+          },
+          "dale_violations": 0,
+          "total_plastic_updates": 150
+        },
+        {
+          "tag": "M1_static_slow",
+          "seed": 22,
+          "mode": "VS",
+          "noise_amp": 0.0,
+          "wall_s": 86.71,
+          "brain_metrics": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.7067,
+            "stable_opt": 0.95,
+            "volatile_opt": 0.5444,
+            "reward_rate": 0.66,
+            "noise_switch_rate": 0.3158
+          },
+          "meta_u_stable": 0.0,
+          "meta_u_volatile": 0.0,
+          "baselines": {
+            "WSLS": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6867,
+              "stable_opt": 0.8,
+              "volatile_opt": 0.6111,
+              "reward_rate": 0.6467,
+              "noise_switch_rate": 1.0
+            },
+            "Q_Slow_020": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6333,
+              "stable_opt": 0.8833,
+              "volatile_opt": 0.4667,
+              "reward_rate": 0.62,
+              "noise_switch_rate": 0.2353
+            },
+            "Q_Mid_035": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.5733,
+              "stable_opt": 0.9667,
+              "volatile_opt": 0.3111,
+              "reward_rate": 0.64,
+              "noise_switch_rate": 0.2143
+            },
+            "Q_Fast_065": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.7067,
+              "stable_opt": 0.9333,
+              "volatile_opt": 0.5556,
+              "reward_rate": 0.6867,
+              "noise_switch_rate": 0.35
+            },
+            "BayesianVolOracle": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6867,
+              "stable_opt": 0.95,
+              "volatile_opt": 0.5111,
+              "reward_rate": 0.6933,
+              "noise_switch_rate": 0.1875
+            }
+          },
+          "dale_violations": 0,
+          "total_plastic_updates": 150
+        }
+      ]
+    },
+    "static_fast": {
+      "summary": {
+        "n_sessions": 2,
+        "total_trials": 300,
+        "FlyBrain": {
+          "optimal_rate": 0.6934,
+          "stable_opt": 0.85,
+          "volatile_opt": 0.5889,
+          "noise_switch_rate": 0.5712,
+          "meta_u_stable": 0.0,
+          "meta_u_volatile": 0.0,
+          "dale_violations": 0
+        },
+        "WSLS": {
+          "optimal_rate": 0.59,
+          "stable_opt": 0.7,
+          "volatile_opt": 0.5167
+        },
+        "Q_Slow_020": {
+          "optimal_rate": 0.6066,
+          "stable_opt": 0.8666,
+          "volatile_opt": 0.4334
+        },
+        "Q_Mid_035": {
+          "optimal_rate": 0.5667,
+          "stable_opt": 0.9,
+          "volatile_opt": 0.3445
+        },
+        "Q_Fast_065": {
+          "optimal_rate": 0.65,
+          "stable_opt": 0.8333,
+          "volatile_opt": 0.5278
+        },
+        "BayesianVolOracle": {
+          "optimal_rate": 0.7133,
+          "stable_opt": 0.9584,
+          "volatile_opt": 0.55
+        }
+      },
+      "sessions": [
+        {
+          "tag": "M1_static_fast",
+          "seed": 11,
+          "mode": "SV",
+          "noise_amp": 0.0,
+          "wall_s": 83.34,
+          "brain_metrics": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6067,
+            "stable_opt": 0.75,
+            "volatile_opt": 0.5111,
+            "reward_rate": 0.54,
+            "noise_switch_rate": 0.6923
+          },
+          "meta_u_stable": 0.0,
+          "meta_u_volatile": 0.0,
+          "baselines": {
+            "WSLS": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.4933,
+              "stable_opt": 0.6,
+              "volatile_opt": 0.4222,
+              "reward_rate": 0.5467,
+              "noise_switch_rate": 1.0
+            },
+            "Q_Slow_020": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.58,
+              "stable_opt": 0.85,
+              "volatile_opt": 0.4,
+              "reward_rate": 0.5333,
+              "noise_switch_rate": 0.35
+            },
+            "Q_Mid_035": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.56,
+              "stable_opt": 0.8333,
+              "volatile_opt": 0.3778,
+              "reward_rate": 0.5133,
+              "noise_switch_rate": 0.5
+            },
+            "Q_Fast_065": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.5933,
+              "stable_opt": 0.7333,
+              "volatile_opt": 0.5,
+              "reward_rate": 0.5267,
+              "noise_switch_rate": 0.3333
+            },
+            "BayesianVolOracle": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.74,
+              "stable_opt": 0.9667,
+              "volatile_opt": 0.5889,
+              "reward_rate": 0.6067,
+              "noise_switch_rate": 0.1071
+            }
+          },
+          "dale_violations": 0,
+          "total_plastic_updates": 150
+        },
+        {
+          "tag": "M1_static_fast",
+          "seed": 22,
+          "mode": "VS",
+          "noise_amp": 0.0,
+          "wall_s": 77.98,
+          "brain_metrics": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.78,
+            "stable_opt": 0.95,
+            "volatile_opt": 0.6667,
+            "reward_rate": 0.7267,
+            "noise_switch_rate": 0.45
+          },
+          "meta_u_stable": 0.0,
+          "meta_u_volatile": 0.0,
+          "baselines": {
+            "WSLS": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6867,
+              "stable_opt": 0.8,
+              "volatile_opt": 0.6111,
+              "reward_rate": 0.6467,
+              "noise_switch_rate": 1.0
+            },
+            "Q_Slow_020": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6333,
+              "stable_opt": 0.8833,
+              "volatile_opt": 0.4667,
+              "reward_rate": 0.62,
+              "noise_switch_rate": 0.2353
+            },
+            "Q_Mid_035": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.5733,
+              "stable_opt": 0.9667,
+              "volatile_opt": 0.3111,
+              "reward_rate": 0.64,
+              "noise_switch_rate": 0.2143
+            },
+            "Q_Fast_065": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.7067,
+              "stable_opt": 0.9333,
+              "volatile_opt": 0.5556,
+              "reward_rate": 0.6867,
+              "noise_switch_rate": 0.35
+            },
+            "BayesianVolOracle": {
+              "completed_trials": 150,
+              "target_trials": 150,
+              "optimal_rate": 0.6867,
+              "stable_opt": 0.95,
+              "volatile_opt": 0.5111,
+              "reward_rate": 0.6933,
+              "noise_switch_rate": 0.1875
+            }
+          },
+          "dale_violations": 0,
+          "total_plastic_updates": 150
+        }
+      ]
+    }
+  },
+  "M2_blind_unseen_amp004": {
+    "summary": {
+      "n_sessions": 4,
+      "total_trials": 600,
+      "FlyBrain": {
+        "optimal_rate": 0.7217,
+        "stable_opt": 0.7958,
+        "volatile_opt": 0.6722,
+        "noise_switch_rate": 0.2275,
+        "meta_u_stable": 0.501,
+        "meta_u_volatile": 0.5553,
+        "dale_violations": 0
+      },
+      "WSLS": {
+        "optimal_rate": 0.5834,
+        "stable_opt": 0.6209,
+        "volatile_opt": 0.5583
+      },
+      "Q_Slow_020": {
+        "optimal_rate": 0.5716,
+        "stable_opt": 0.7125,
+        "volatile_opt": 0.4778
+      },
+      "Q_Mid_035": {
+        "optimal_rate": 0.6,
+        "stable_opt": 0.6917,
+        "volatile_opt": 0.5389
+      },
+      "Q_Fast_065": {
+        "optimal_rate": 0.615,
+        "stable_opt": 0.6083,
+        "volatile_opt": 0.6195
+      },
+      "BayesianVolOracle": {
+        "optimal_rate": 0.7416,
+        "stable_opt": 0.8333,
+        "volatile_opt": 0.6805
+      }
+    },
+    "sessions": [
+      {
+        "tag": "M2_unseen_amp004",
+        "seed": 44,
+        "mode": "SV",
+        "noise_amp": 0.04,
+        "wall_s": 77.99,
+        "brain_metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.78,
+          "stable_opt": 0.7333,
+          "volatile_opt": 0.8111,
+          "reward_rate": 0.5533,
+          "noise_switch_rate": 0.2286
+        },
+        "meta_u_stable": 0.6724,
+        "meta_u_volatile": 0.4886,
+        "baselines": {
+          "WSLS": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5067,
+            "stable_opt": 0.4,
+            "volatile_opt": 0.5778,
+            "reward_rate": 0.4533,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5333,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.4889,
+            "reward_rate": 0.4933,
+            "noise_switch_rate": 0.3478
+          },
+          "Q_Mid_035": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5267,
+            "stable_opt": 0.5,
+            "volatile_opt": 0.5444,
+            "reward_rate": 0.4867,
+            "noise_switch_rate": 0.4167
+          },
+          "Q_Fast_065": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.4833,
+            "volatile_opt": 0.6667,
+            "reward_rate": 0.4933,
+            "noise_switch_rate": 0.4231
+          },
+          "BayesianVolOracle": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.7933,
+            "stable_opt": 0.7833,
+            "volatile_opt": 0.8,
+            "reward_rate": 0.6,
+            "noise_switch_rate": 0.1765
+          }
+        },
+        "dale_violations": 0,
+        "total_plastic_updates": 145
+      },
+      {
+        "tag": "M2_unseen_amp004",
+        "seed": 55,
+        "mode": "VS",
+        "noise_amp": 0.04,
+        "wall_s": 76.8,
+        "brain_metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.7067,
+          "stable_opt": 0.9833,
+          "volatile_opt": 0.5222,
+          "reward_rate": 0.6333,
+          "noise_switch_rate": 0.2381
+        },
+        "meta_u_stable": 0.2595,
+        "meta_u_volatile": 0.5825,
+        "baselines": {
+          "WSLS": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.8167,
+            "volatile_opt": 0.5,
+            "reward_rate": 0.6,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.5333,
+            "reward_rate": 0.5933,
+            "noise_switch_rate": 0.2857
+          },
+          "Q_Mid_035": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6267,
+            "stable_opt": 0.75,
+            "volatile_opt": 0.5444,
+            "reward_rate": 0.6133,
+            "noise_switch_rate": 0.3684
+          },
+          "Q_Fast_065": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.68,
+            "stable_opt": 0.7,
+            "volatile_opt": 0.6667,
+            "reward_rate": 0.6467,
+            "noise_switch_rate": 0.4
+          },
+          "BayesianVolOracle": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.7333,
+            "stable_opt": 0.8833,
+            "volatile_opt": 0.6333,
+            "reward_rate": 0.6467,
+            "noise_switch_rate": 0.2273
+          }
+        },
+        "dale_violations": 0,
+        "total_plastic_updates": 145
+      },
+      {
+        "tag": "M2_unseen_amp004",
+        "seed": 66,
+        "mode": "SV",
+        "noise_amp": 0.04,
+        "wall_s": 77.22,
+        "brain_metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.6667,
+          "stable_opt": 0.5833,
+          "volatile_opt": 0.7222,
+          "reward_rate": 0.56,
+          "noise_switch_rate": 0.2174
+        },
+        "meta_u_stable": 0.6556,
+        "meta_u_volatile": 0.517,
+        "baselines": {
+          "WSLS": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.66,
+            "stable_opt": 0.6667,
+            "volatile_opt": 0.6556,
+            "reward_rate": 0.56,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5133,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.3444,
+            "reward_rate": 0.5067,
+            "noise_switch_rate": 0.4211
+          },
+          "Q_Mid_035": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6,
+            "stable_opt": 0.7667,
+            "volatile_opt": 0.4889,
+            "reward_rate": 0.5467,
+            "noise_switch_rate": 0.381
+          },
+          "Q_Fast_065": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.6333,
+            "volatile_opt": 0.5667,
+            "reward_rate": 0.5067,
+            "noise_switch_rate": 0.4583
+          },
+          "BayesianVolOracle": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6867,
+            "stable_opt": 0.75,
+            "volatile_opt": 0.6444,
+            "reward_rate": 0.56,
+            "noise_switch_rate": 0.2069
+          }
+        },
+        "dale_violations": 0,
+        "total_plastic_updates": 144
+      },
+      {
+        "tag": "M2_unseen_amp004",
+        "seed": 77,
+        "mode": "VS",
+        "noise_amp": 0.04,
+        "wall_s": 78.04,
+        "brain_metrics": {
+          "completed_trials": 150,
+          "target_trials": 150,
+          "optimal_rate": 0.7333,
+          "stable_opt": 0.8833,
+          "volatile_opt": 0.6333,
+          "reward_rate": 0.6,
+          "noise_switch_rate": 0.2258
+        },
+        "meta_u_stable": 0.4165,
+        "meta_u_volatile": 0.6329,
+        "baselines": {
+          "WSLS": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.54,
+            "stable_opt": 0.6,
+            "volatile_opt": 0.5,
+            "reward_rate": 0.4467,
+            "noise_switch_rate": 1.0
+          },
+          "Q_Slow_020": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6133,
+            "stable_opt": 0.7167,
+            "volatile_opt": 0.5444,
+            "reward_rate": 0.5467,
+            "noise_switch_rate": 0.4444
+          },
+          "Q_Mid_035": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.6467,
+            "stable_opt": 0.75,
+            "volatile_opt": 0.5778,
+            "reward_rate": 0.52,
+            "noise_switch_rate": 0.3793
+          },
+          "Q_Fast_065": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.5933,
+            "stable_opt": 0.6167,
+            "volatile_opt": 0.5778,
+            "reward_rate": 0.4933,
+            "noise_switch_rate": 0.5
+          },
+          "BayesianVolOracle": {
+            "completed_trials": 150,
+            "target_trials": 150,
+            "optimal_rate": 0.7533,
+            "stable_opt": 0.9167,
+            "volatile_opt": 0.6444,
+            "reward_rate": 0.5533,
+            "noise_switch_rate": 0.2424
+          }
+        },
+        "dale_violations": 0,
+        "total_plastic_updates": 146
+      }
+    ]
+  }
+}

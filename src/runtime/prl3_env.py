@@ -330,3 +330,140 @@ def eval_external_baselines(env_template: PRL3Env, algo_seed: int = 0) -> Dict[s
         "QLearning": e_q.metrics(),
         "BayesianHMMOracle": e_hmm.metrics(),
     }
+
+
+# ────────────────────────────────────────────────────────── v0.11 非平稳波动率切换环境
+class PRL3VolEnv(PRL3Env):
+    """非平稳波动率切换三臂概率反转学习环境（p=0.75/0.25，稳态 60 试次 + 高波动 6×15=90 试次）。"""
+
+    def __init__(
+        self,
+        mode: str = "SV",
+        p_high: float = 0.75,
+        p_low: float = 0.25,
+        seed: int = 0,
+    ):
+        assert mode in ("SV", "VS")
+        self.mode = mode
+        self.n_trials = 150
+        self.block_len = 15
+        self.p_high = float(p_high)
+        self.p_low = float(p_low)
+        self.arm_seq = (0, 1, 2)
+        self.seed = int(seed)
+
+        rng = np.random.default_rng(self.seed)
+        blocks = ([60] + [15] * 6) if mode == "SV" else ([15] * 6 + [60])
+        arms: List[int] = []
+        cur = int(rng.integers(0, 3))
+        for bl in blocks:
+            arms.extend([cur] * bl)
+            others = [a for a in (0, 1, 2) if a != cur]
+            cur = int(others[int(rng.integers(0, 2))])
+        self.best_arms = np.array(arms, dtype=np.int64)
+        self.stable_mask = (
+            (np.arange(self.n_trials) < 60) if mode == "SV" else (np.arange(self.n_trials) >= 90)
+        )
+        probs = np.full((self.n_trials, 3), self.p_low, dtype=np.float64)
+        probs[np.arange(self.n_trials), self.best_arms] = self.p_high
+        self.reward_matrix = (rng.random((self.n_trials, 3)) < probs).astype(np.int64)
+        self.reset()
+
+    def metrics(self) -> Dict[str, Any]:
+        n = len(self.history)
+        if n == 0:
+            return {
+                "completed_trials": 0,
+                "target_trials": self.n_trials,
+                "optimal_rate": 0.0,
+                "stable_opt": 0.0,
+                "volatile_opt": 0.0,
+                "reward_rate": 0.0,
+                "noise_switch_rate": 0.0,
+            }
+        opt = np.array([1.0 if h["is_optimal"] else 0.0 for h in self.history], dtype=np.float64)
+        rew = np.array([float(h["reward"]) for h in self.history], dtype=np.float64)
+        sm = self.stable_mask[:n]
+        vm = ~sm
+        noise_events, noise_switches = 0, 0
+        for i in range(n - 1):
+            if self.history[i]["is_optimal"] and self.history[i]["reward"] == 0:
+                if self.history[i + 1]["best_arm"] == self.history[i]["best_arm"]:
+                    noise_events += 1
+                    if self.history[i + 1]["arm"] != self.history[i]["arm"]:
+                        noise_switches += 1
+        return {
+            "completed_trials": n,
+            "target_trials": self.n_trials,
+            "optimal_rate": round(float(np.mean(opt)), 4),
+            "stable_opt": round(float(np.mean(opt[sm])) if np.any(sm) else 0.0, 4),
+            "volatile_opt": round(float(np.mean(opt[vm])) if np.any(vm) else 0.0, 4),
+            "reward_rate": round(float(np.mean(rew)), 4),
+            "noise_switch_rate": round(float(noise_switches / noise_events) if noise_events > 0 else 0.0, 4),
+        }
+
+
+def eval_vol_external_baselines(env_template: PRL3VolEnv, algo_seed: int = 0) -> Dict[str, Dict[str, Any]]:
+    """在与 166k 大脑完全相同的锁定波动率奖惩矩阵上评估 WSLS / Q(slow/mid/fast) / 分层贝叶斯波动率上界。"""
+    def clone() -> PRL3VolEnv:
+        return PRL3VolEnv(
+            mode=env_template.mode,
+            p_high=env_template.p_high,
+            p_low=env_template.p_low,
+            seed=env_template.seed,
+        )
+
+    out: Dict[str, Dict[str, Any]] = {}
+
+    # 1. WSLS
+    e_w = clone()
+    rng = np.random.default_rng(algo_seed + 101)
+    cur = int(rng.integers(0, 3))
+    for _ in range(e_w.n_trials):
+        rec = e_w.step(cur)
+        if rec["reward"] == 0:
+            others = [a for a in (0, 1, 2) if a != cur]
+            cur = int(others[int(rng.integers(0, 2))])
+    out["WSLS"] = e_w.metrics()
+
+    # 2. Q-Learning (Slow 0.20 / Mid 0.35 / Fast 0.65)
+    for name, alpha in (("Q_Slow_020", 0.20), ("Q_Mid_035", 0.35), ("Q_Fast_065", 0.65)):
+        e_q = clone()
+        rng = np.random.default_rng(algo_seed + 202)
+        q = np.full(3, 0.5, dtype=np.float64)
+        for _ in range(e_q.n_trials):
+            logits = 6.0 * (q - np.max(q))
+            probs = np.exp(logits) / np.sum(np.exp(logits))
+            a = int(rng.choice(3, p=probs))
+            rec = e_q.step(a)
+            q[a] += alpha * (float(rec["reward"]) - q[a])
+        out[name] = e_q.metrics()
+
+    # 3. Hierarchical Volatile Bayesian Oracle (2-state hazard h_low=1/60, h_high=1/15)
+    e_b = clone()
+    rng = np.random.default_rng(algo_seed + 303)
+    bel = np.full((2, 3), 1.0 / 6.0, dtype=np.float64)
+    hs = (1.0 / 60.0, 1.0 / 15.0)
+    p_hi, p_lo = e_b.p_high, e_b.p_low
+    for _ in range(e_b.n_trials):
+        marg = bel.sum(axis=0)
+        m = float(np.max(marg))
+        cands = [i for i in range(3) if abs(marg[i] - m) < 1e-12]
+        a = int(cands[int(rng.integers(0, len(cands)))])
+        rec = e_b.step(a)
+        r = rec["reward"]
+        like = np.array([
+            (p_hi if r == 1 else 1.0 - p_hi) if s == a else (p_lo if r == 1 else 1.0 - p_lo)
+            for s in range(3)
+        ], dtype=np.float64)
+        bel = bel * like[None, :]
+        bel /= np.sum(bel)
+        nb = np.zeros_like(bel)
+        for v in range(2):
+            h = hs[v]
+            row = (1.0 - h) * bel[v] + (h / 2.0) * (np.sum(bel[v]) - bel[v])
+            nb[v] += 0.98 * row
+            nb[1 - v] += 0.02 * row
+        bel = nb / np.sum(nb)
+    out["BayesianVolOracle"] = e_b.metrics()
+    return out

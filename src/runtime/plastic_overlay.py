@@ -73,6 +73,11 @@ class SparsePlasticOverlay:
         w_homeo: float = 0.0,
         syn_noise_std: float = 0.0,
         syn_noise_seed: int = 0,
+        meta_gain: float = 0.0,
+        tau_meta_u: float = 1500.0,
+        meta_u_inc: float = 0.45,
+        meta_u_rew_decay: float = 0.70,
+        meta_u_thresh: float = 0.30,
         e_gate: float = 1.05,
         e_max: float = 3.0,
         pre_trace_gate: float = 0.0,
@@ -122,6 +127,12 @@ class SparsePlasticOverlay:
         self.syn_noise_std = float(syn_noise_std)
         self.syn_noise_seed = int(syn_noise_seed)
         self._syn_rng = np.random.default_rng(self.syn_noise_seed)
+        self.meta_gain = float(meta_gain)
+        self.tau_meta_u = float(tau_meta_u)
+        self.decay_meta_u = math.exp(-1.0 / max(1.0, self.tau_meta_u))
+        self.meta_u_inc = float(meta_u_inc)
+        self.meta_u_rew_decay = float(meta_u_rew_decay)
+        self.meta_u_thresh = float(meta_u_thresh)
         self.e_gate = float(e_gate)
         self.e_max = float(e_max)
         self.pre_trace_gate = float(pre_trace_gate)
@@ -152,6 +163,8 @@ class SparsePlasticOverlay:
         self.surprise_trace: float = 0.0
         self.da_neg_adapt_trace: float = 0.0
         self.da_pos_adapt_trace: float = 0.0
+        self.meta_u: float = 0.0
+        self.meta_u_history: List[Tuple[int, float]] = []
 
         self.w = np.array([max(self.w_min, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
         self.e = np.zeros(self.n_edges, dtype=np.float64)
@@ -196,6 +209,8 @@ class SparsePlasticOverlay:
         self.surprise_trace = 0.0
         self.da_neg_adapt_trace = 0.0
         self.da_pos_adapt_trace = 0.0
+        self.meta_u = 0.0
+        self.meta_u_history = []
         self._syn_rng = np.random.default_rng(self.syn_noise_seed)
 
         self.w = np.array([max(self.w_min, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
@@ -260,6 +275,8 @@ class SparsePlasticOverlay:
         self.surprise_trace *= self.decay_surprise
         self.da_neg_adapt_trace *= self.decay_da_adapt
         self.da_pos_adapt_trace *= self.decay_da_adapt
+        if self.meta_gain > 0.0:
+            self.meta_u *= self.decay_meta_u
 
         if any(iid in fired_set for iid in self.da_inhib_ids):
             self.inhib_trace = 1.0
@@ -349,17 +366,25 @@ class SparsePlasticOverlay:
                 )
                 if active_groups:
                     w_before = self.w.copy()
+                    meta_mult = (
+                        1.0 + self.meta_gain * max(0.0, self.meta_u - self.meta_u_thresh)
+                        if self.meta_gain > 0.0
+                        else 1.0
+                    )
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) not in active_groups:
                             continue
                         if self.e[k] > self.e_gate:
-                            # 尝试且失败的动作通道：厌恶 LTD
-                            self.w[k] = float(np.clip(self.w[k] - self.lr_punish * self.e[k], self.w_min, self.w_max))
+                            # 尝试且失败的动作通道：厌恶 LTD（受章鱼胺不确定性元可塑性调制）
+                            self.w[k] = float(np.clip(self.w[k] - self.lr_punish * meta_mult * self.e[k], self.w_min, self.w_max))
                         elif self.pre_trace[k] > 0.2:
                             # 同语境未尝试竞争通道：拮抗反弹 LTP
-                            self.w[k] = float(np.clip(self.w[k] + self.lr_rebound, self.w_min, self.w_max))
+                            self.w[k] = float(np.clip(self.w[k] + self.lr_rebound * meta_mult, self.w_min, self.w_max))
                     if self.w_decay > 0.0:
                         self.w = np.clip(self.w + self.w_decay * (self.w_homeo - self.w), self.w_min, self.w_max)
+                    if self.meta_gain > 0.0:
+                        self.meta_u_history.append((int(t), round(float(self.meta_u), 4)))
+                        self.meta_u = min(1.0, self.meta_u + self.meta_u_inc)
                     # 相位多巴胺爆发消耗已归因资格迹
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) in active_groups:
@@ -387,13 +412,21 @@ class SparsePlasticOverlay:
                 )
                 if active_groups:
                     w_before = self.w.copy()
+                    meta_mult = (
+                        1.0 + self.meta_gain * max(0.0, self.meta_u - self.meta_u_thresh)
+                        if self.meta_gain > 0.0
+                        else 1.0
+                    )
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) not in active_groups:
                             continue
                         if self.e[k] > self.e_gate:
-                            self.w[k] = float(np.clip(self.w[k] + self.lr_reward * self.e[k], self.w_min, self.w_max))
+                            self.w[k] = float(np.clip(self.w[k] + self.lr_reward * meta_mult * self.e[k], self.w_min, self.w_max))
                     if self.w_decay > 0.0:
                         self.w = np.clip(self.w + self.w_decay * (self.w_homeo - self.w), self.w_min, self.w_max)
+                    if self.meta_gain > 0.0:
+                        self.meta_u_history.append((int(t), round(float(self.meta_u), 4)))
+                        self.meta_u *= self.meta_u_rew_decay
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) in active_groups:
                             self.e[k] = 0.0
@@ -551,6 +584,73 @@ def build_causal_dual_fault_overlay(
         da_adapt_win=da_adapt_win,
         w_max=w_max,
         e_gate=e_gate,
+        e_max=3.0,
+        mode="causal_wta",
+        plasticity_enabled=plasticity_enabled,
+    )
+
+
+def build_prl3_vol_v11_overlay(
+    W_csr: Any,
+    isa: Any,
+    w_init: float = 5.00,
+    w_min: float = 1.50,
+    w_max: float = 8.50,
+    w_decay: float = 0.04,
+    w_homeo: float = 4.50,
+    lr_punish: float = 0.42,
+    lr_rebound: float = 0.08,
+    lr_reward: float = 0.35,
+    lateral_beta: float = 0.90,
+    syn_noise_std: float = 0.65,
+    syn_noise_seed: int = 0,
+    meta_gain: float = 6.0,
+    tau_meta_u: float = 1500.0,
+    meta_u_inc: float = 0.45,
+    meta_u_rew_decay: float = 0.70,
+    meta_u_thresh: float = 0.30,
+    plasticity_enabled: bool = True,
+) -> SparsePlasticOverlay:
+    """构建 v0.11 非平稳波动率自适应章鱼胺（OA）元可塑性 3 边覆盖层（router=None, rules=[]）。"""
+    set_a = _find_unique_set_node(W_csr, isa, "P93.SA")
+    set_b = _find_unique_set_node(W_csr, isa, "P93.SB")
+    set_c = _find_unique_set_node(W_csr, isa, "P93.SC")
+    specs = [
+        PlasticEdgeSpec("P90.S0", set_a, "P93.SetA(PRLV)", w_init=w_init, post_monitor_sym="P93.SA", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_b, "P93.SetB(PRLV)", w_init=w_init, post_monitor_sym="P93.SB", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_c, "P93.SetC(PRLV)", w_init=w_init, post_monitor_sym="P93.SC", group_id=0),
+    ]
+    return SparsePlasticOverlay(
+        edge_specs=specs,
+        da_neg_sym="P95.W",
+        da_gate_sym="P95.S1",
+        da_pos_sym="P92.Fall",
+        da_inhib_syms=("P92.Fall",),
+        inhib_win=22,
+        inject_inhib_syms=("P93.SA", "P93.SB", "P93.SC", "P92.Fall"),
+        inject_inhib_win=34,
+        surprise_win=24,
+        tau_e=45.0,
+        tau_pre=25.0,
+        lr=0.0,
+        lr_ltd=0.0,
+        lr_punish=lr_punish,
+        lr_rebound=lr_rebound,
+        lr_reward=lr_reward,
+        lateral_beta=lateral_beta,
+        da_adapt_win=26,
+        w_min=w_min,
+        w_max=w_max,
+        w_decay=w_decay,
+        w_homeo=w_homeo,
+        syn_noise_std=syn_noise_std,
+        syn_noise_seed=syn_noise_seed,
+        meta_gain=meta_gain,
+        tau_meta_u=tau_meta_u,
+        meta_u_inc=meta_u_inc,
+        meta_u_rew_decay=meta_u_rew_decay,
+        meta_u_thresh=meta_u_thresh,
+        e_gate=0.45,
         e_max=3.0,
         mode="causal_wta",
         plasticity_enabled=plasticity_enabled,
