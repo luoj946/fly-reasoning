@@ -1,0 +1,858 @@
+{
+  "version": "v0.10_prl3_external_benchmark",
+  "elapsed_s": 697.18,
+  "weights_md5_unchanged": true,
+  "P0_integrity": {
+    "weights_md5": "d129b3ed4a3dc4be15bbf8b9888616da",
+    "weights_md5_ok": true,
+    "weights_nnz_ok": true,
+    "n_rules": 0,
+    "n_watchdogs": 0,
+    "n_edges": 3,
+    "symmetric_init": true,
+    "dale_violations": 0,
+    "continuous_traces_only": true,
+    "passed": true
+  },
+  "P1_heldout_clean": {
+    "summary": {
+      "n_sessions": 3,
+      "total_trials": 270,
+      "FlyBrain_v010": {
+        "optimal_rate": 0.8815,
+        "reward_rate": 0.7629,
+        "post_rev_recovery_15": 0.7778,
+        "noise_switch_rate": 0.2474,
+        "dale_violations": 0
+      },
+      "Random": {
+        "optimal_rate": 0.3259,
+        "reward_rate": 0.4074,
+        "post_rev_recovery_15": 0.3333,
+        "noise_switch_rate": 0.7556
+      },
+      "WSLS": {
+        "optimal_rate": 0.6667,
+        "reward_rate": 0.637,
+        "post_rev_recovery_15": 0.6,
+        "noise_switch_rate": 1.0
+      },
+      "QLearning": {
+        "optimal_rate": 0.7185,
+        "reward_rate": 0.6556,
+        "post_rev_recovery_15": 0.5111,
+        "noise_switch_rate": 0.2167
+      },
+      "BayesianHMMOracle": {
+        "optimal_rate": 0.8519,
+        "reward_rate": 0.7444,
+        "post_rev_recovery_15": 0.6444,
+        "noise_switch_rate": 0.0874
+      }
+    },
+    "sessions": [
+      {
+        "tag": "P1_heldout",
+        "seed": 11,
+        "arm_seq": [
+          0,
+          1,
+          2
+        ],
+        "noise_amp": 0.0,
+        "wall_s": 52.68,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.9,
+          "reward_rate": 0.7444,
+          "post_rev_recovery_15": 0.8,
+          "noise_switch_rate": 0.2143,
+          "noise_punish_events": 14
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.3667,
+            "reward_rate": 0.4556,
+            "post_rev_recovery_15": 0.2333,
+            "noise_switch_rate": 0.6,
+            "noise_punish_events": 5
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.6556,
+            "reward_rate": 0.6556,
+            "post_rev_recovery_15": 0.5333,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 10
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7333,
+            "reward_rate": 0.6889,
+            "post_rev_recovery_15": 0.7333,
+            "noise_switch_rate": 0.1,
+            "noise_punish_events": 10
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8889,
+            "reward_rate": 0.7444,
+            "post_rev_recovery_15": 0.7333,
+            "noise_switch_rate": 0.0714,
+            "noise_punish_events": 14
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 90,
+          "total_ltd_updates": 23,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 2.8752,
+            "P90.S0->P93.SetB(PRL)": 3.9104,
+            "P90.S0->P93.SetC(PRL)": 1.62
+          }
+        }
+      },
+      {
+        "tag": "P1_heldout",
+        "seed": 22,
+        "arm_seq": [
+          1,
+          2,
+          0
+        ],
+        "noise_amp": 0.0,
+        "wall_s": 49.97,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8889,
+          "reward_rate": 0.8,
+          "post_rev_recovery_15": 0.8,
+          "noise_switch_rate": 0.1111,
+          "noise_punish_events": 9
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.2444,
+            "reward_rate": 0.3444,
+            "post_rev_recovery_15": 0.3,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 3
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.6556,
+            "reward_rate": 0.6333,
+            "post_rev_recovery_15": 0.7,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 9
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7778,
+            "reward_rate": 0.6667,
+            "post_rev_recovery_15": 0.7,
+            "noise_switch_rate": 0.3,
+            "noise_punish_events": 10
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8556,
+            "reward_rate": 0.7444,
+            "post_rev_recovery_15": 0.7,
+            "noise_switch_rate": 0.1,
+            "noise_punish_events": 10
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 90,
+          "total_ltd_updates": 18,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 4.6065,
+            "P90.S0->P93.SetB(PRL)": 5.0304,
+            "P90.S0->P93.SetC(PRL)": 4.9058
+          }
+        }
+      },
+      {
+        "tag": "P1_heldout",
+        "seed": 33,
+        "arm_seq": [
+          2,
+          0,
+          1
+        ],
+        "noise_amp": 0.0,
+        "wall_s": 57.29,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8556,
+          "reward_rate": 0.7444,
+          "post_rev_recovery_15": 0.7333,
+          "noise_switch_rate": 0.4167,
+          "noise_punish_events": 12
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.3667,
+            "reward_rate": 0.4222,
+            "post_rev_recovery_15": 0.4667,
+            "noise_switch_rate": 0.6667,
+            "noise_punish_events": 6
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.6889,
+            "reward_rate": 0.6222,
+            "post_rev_recovery_15": 0.5667,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 11
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.6444,
+            "reward_rate": 0.6111,
+            "post_rev_recovery_15": 0.1,
+            "noise_switch_rate": 0.25,
+            "noise_punish_events": 8
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8111,
+            "reward_rate": 0.7444,
+            "post_rev_recovery_15": 0.5,
+            "noise_switch_rate": 0.0909,
+            "noise_punish_events": 11
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 90,
+          "total_ltd_updates": 23,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 3.6375,
+            "P90.S0->P93.SetB(PRL)": 8.1649,
+            "P90.S0->P93.SetC(PRL)": 3.0461
+          }
+        }
+      }
+    ]
+  },
+  "P2_causal_ablations": {
+    "full_s22_optimal_rate": 0.8889,
+    "p2a_v09_deterministic": {
+      "tag": "P2a_v09_det_collapse",
+      "seed": 22,
+      "arm_seq": [
+        1,
+        2,
+        0
+      ],
+      "noise_amp": 0.0,
+      "wall_s": 73.53,
+      "brain_metrics": {
+        "completed_trials": 90,
+        "target_trials": 90,
+        "optimal_rate": 0.6222,
+        "reward_rate": 0.5889,
+        "post_rev_recovery_15": 0.6667,
+        "noise_switch_rate": 1.0,
+        "noise_punish_events": 8
+      },
+      "baselines": {
+        "Random": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.2444,
+          "reward_rate": 0.3444,
+          "post_rev_recovery_15": 0.3,
+          "noise_switch_rate": 1.0,
+          "noise_punish_events": 3
+        },
+        "WSLS": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.6556,
+          "reward_rate": 0.6333,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 1.0,
+          "noise_punish_events": 9
+        },
+        "QLearning": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.7778,
+          "reward_rate": 0.6667,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 0.3,
+          "noise_punish_events": 10
+        },
+        "BayesianHMMOracle": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8556,
+          "reward_rate": 0.7444,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 0.1,
+          "noise_punish_events": 10
+        }
+      },
+      "overlay": {
+        "n_edges": 3,
+        "dale_violations": 0,
+        "total_plastic_updates": 37,
+        "total_ltd_updates": 37,
+        "final_weights": {
+          "P90.S0->P93.SetA(PRL)": 3.1,
+          "P90.S0->P93.SetB(PRL)": 1.5,
+          "P90.S0->P93.SetC(PRL)": 6.3
+        }
+      }
+    },
+    "p2b_no_pam_ltp": {
+      "tag": "P2b_no_pam_ltp",
+      "seed": 22,
+      "arm_seq": [
+        1,
+        2,
+        0
+      ],
+      "noise_amp": 0.0,
+      "wall_s": 76.51,
+      "brain_metrics": {
+        "completed_trials": 90,
+        "target_trials": 90,
+        "optimal_rate": 0.3667,
+        "reward_rate": 0.3889,
+        "post_rev_recovery_15": 0.4333,
+        "noise_switch_rate": 0.75,
+        "noise_punish_events": 4
+      },
+      "baselines": {
+        "Random": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.2444,
+          "reward_rate": 0.3444,
+          "post_rev_recovery_15": 0.3,
+          "noise_switch_rate": 1.0,
+          "noise_punish_events": 3
+        },
+        "WSLS": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.6556,
+          "reward_rate": 0.6333,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 1.0,
+          "noise_punish_events": 9
+        },
+        "QLearning": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.7778,
+          "reward_rate": 0.6667,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 0.3,
+          "noise_punish_events": 10
+        },
+        "BayesianHMMOracle": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8556,
+          "reward_rate": 0.7444,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 0.1,
+          "noise_punish_events": 10
+        }
+      },
+      "overlay": {
+        "n_edges": 3,
+        "dale_violations": 0,
+        "total_plastic_updates": 55,
+        "total_ltd_updates": 55,
+        "final_weights": {
+          "P90.S0->P93.SetA(PRL)": 3.1904,
+          "P90.S0->P93.SetB(PRL)": 1.62,
+          "P90.S0->P93.SetC(PRL)": 2.3669
+        }
+      }
+    },
+    "p2c_frozen": {
+      "tag": "P2c_frozen",
+      "seed": 22,
+      "arm_seq": [
+        1,
+        2,
+        0
+      ],
+      "noise_amp": 0.0,
+      "wall_s": 66.26,
+      "brain_metrics": {
+        "completed_trials": 90,
+        "target_trials": 90,
+        "optimal_rate": 0.1556,
+        "reward_rate": 0.2889,
+        "post_rev_recovery_15": 0.2667,
+        "noise_switch_rate": 0.5,
+        "noise_punish_events": 2
+      },
+      "baselines": {
+        "Random": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.2444,
+          "reward_rate": 0.3444,
+          "post_rev_recovery_15": 0.3,
+          "noise_switch_rate": 1.0,
+          "noise_punish_events": 3
+        },
+        "WSLS": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.6556,
+          "reward_rate": 0.6333,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 1.0,
+          "noise_punish_events": 9
+        },
+        "QLearning": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.7778,
+          "reward_rate": 0.6667,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 0.3,
+          "noise_punish_events": 10
+        },
+        "BayesianHMMOracle": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8556,
+          "reward_rate": 0.7444,
+          "post_rev_recovery_15": 0.7,
+          "noise_switch_rate": 0.1,
+          "noise_punish_events": 10
+        }
+      },
+      "overlay": {
+        "n_edges": 3,
+        "dale_violations": 0,
+        "total_plastic_updates": 0,
+        "total_ltd_updates": 0,
+        "final_weights": {
+          "P90.S0->P93.SetA(PRL)": 5.0,
+          "P90.S0->P93.SetB(PRL)": 5.0,
+          "P90.S0->P93.SetC(PRL)": 5.0
+        }
+      }
+    },
+    "all_ablations_degraded": true
+  },
+  "P3_blind_unseen_amp004": {
+    "summary": {
+      "n_sessions": 5,
+      "total_trials": 450,
+      "FlyBrain_v010": {
+        "optimal_rate": 0.8311,
+        "reward_rate": 0.6911,
+        "post_rev_recovery_15": 0.7067,
+        "noise_switch_rate": 0.2385,
+        "dale_violations": 0
+      },
+      "Random": {
+        "optimal_rate": 0.3289,
+        "reward_rate": 0.3978,
+        "post_rev_recovery_15": 0.3133,
+        "noise_switch_rate": 0.7833
+      },
+      "WSLS": {
+        "optimal_rate": 0.6489,
+        "reward_rate": 0.5955,
+        "post_rev_recovery_15": 0.6,
+        "noise_switch_rate": 1.0
+      },
+      "QLearning": {
+        "optimal_rate": 0.7622,
+        "reward_rate": 0.6467,
+        "post_rev_recovery_15": 0.6867,
+        "noise_switch_rate": 0.338
+      },
+      "BayesianHMMOracle": {
+        "optimal_rate": 0.8245,
+        "reward_rate": 0.6867,
+        "post_rev_recovery_15": 0.6867,
+        "noise_switch_rate": 0.1754
+      }
+    },
+    "sessions": [
+      {
+        "tag": "P3_unseen_amp004",
+        "seed": 44,
+        "arm_seq": [
+          0,
+          2,
+          1
+        ],
+        "noise_amp": 0.04,
+        "wall_s": 57.1,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.7889,
+          "reward_rate": 0.6667,
+          "post_rev_recovery_15": 0.6333,
+          "noise_switch_rate": 0.2143,
+          "noise_punish_events": 14
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.4222,
+            "reward_rate": 0.4444,
+            "post_rev_recovery_15": 0.2333,
+            "noise_switch_rate": 0.5,
+            "noise_punish_events": 8
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7222,
+            "reward_rate": 0.6,
+            "post_rev_recovery_15": 0.7667,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 13
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7333,
+            "reward_rate": 0.6444,
+            "post_rev_recovery_15": 0.7,
+            "noise_switch_rate": 0.3636,
+            "noise_punish_events": 11
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8222,
+            "reward_rate": 0.6889,
+            "post_rev_recovery_15": 0.7,
+            "noise_switch_rate": 0.1429,
+            "noise_punish_events": 14
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 84,
+          "total_ltd_updates": 24,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 3.7007,
+            "P90.S0->P93.SetB(PRL)": 8.34,
+            "P90.S0->P93.SetC(PRL)": 3.6536
+          }
+        }
+      },
+      {
+        "tag": "P3_unseen_amp004",
+        "seed": 55,
+        "arm_seq": [
+          1,
+          0,
+          2
+        ],
+        "noise_amp": 0.04,
+        "wall_s": 55.78,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8222,
+          "reward_rate": 0.6556,
+          "post_rev_recovery_15": 0.6667,
+          "noise_switch_rate": 0.4286,
+          "noise_punish_events": 14
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.2222,
+            "reward_rate": 0.3111,
+            "post_rev_recovery_15": 0.2667,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 2
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7111,
+            "reward_rate": 0.6111,
+            "post_rev_recovery_15": 0.7667,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 11
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.6556,
+            "reward_rate": 0.6,
+            "post_rev_recovery_15": 0.4333,
+            "noise_switch_rate": 0.6364,
+            "noise_punish_events": 11
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7667,
+            "reward_rate": 0.6667,
+            "post_rev_recovery_15": 0.7333,
+            "noise_switch_rate": 0.3077,
+            "noise_punish_events": 13
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 90,
+          "total_ltd_updates": 31,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 3.5463,
+            "P90.S0->P93.SetB(PRL)": 3.185,
+            "P90.S0->P93.SetC(PRL)": 6.306
+          }
+        }
+      },
+      {
+        "tag": "P3_unseen_amp004",
+        "seed": 66,
+        "arm_seq": [
+          2,
+          1,
+          0
+        ],
+        "noise_amp": 0.04,
+        "wall_s": 49.32,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.9,
+          "reward_rate": 0.7333,
+          "post_rev_recovery_15": 0.8667,
+          "noise_switch_rate": 0.2143,
+          "noise_punish_events": 14
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.3222,
+            "reward_rate": 0.4111,
+            "post_rev_recovery_15": 0.3,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 4
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.7111,
+            "reward_rate": 0.6333,
+            "post_rev_recovery_15": 0.6,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 11
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8111,
+            "reward_rate": 0.6556,
+            "post_rev_recovery_15": 0.8,
+            "noise_switch_rate": 0.2143,
+            "noise_punish_events": 14
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8667,
+            "reward_rate": 0.7,
+            "post_rev_recovery_15": 0.7,
+            "noise_switch_rate": 0.1333,
+            "noise_punish_events": 15
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 88,
+          "total_ltd_updates": 23,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 6.5841,
+            "P90.S0->P93.SetB(PRL)": 3.0939,
+            "P90.S0->P93.SetC(PRL)": 3.3228
+          }
+        }
+      },
+      {
+        "tag": "P3_unseen_amp004",
+        "seed": 77,
+        "arm_seq": [
+          0,
+          1,
+          2
+        ],
+        "noise_amp": 0.04,
+        "wall_s": 61.81,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8111,
+          "reward_rate": 0.6444,
+          "post_rev_recovery_15": 0.8333,
+          "noise_switch_rate": 0.2353,
+          "noise_punish_events": 17
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.3333,
+            "reward_rate": 0.3667,
+            "post_rev_recovery_15": 0.3333,
+            "noise_switch_rate": 0.6667,
+            "noise_punish_events": 9
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.6222,
+            "reward_rate": 0.6,
+            "post_rev_recovery_15": 0.6,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 12
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8,
+            "reward_rate": 0.6222,
+            "post_rev_recovery_15": 0.8667,
+            "noise_switch_rate": 0.2941,
+            "noise_punish_events": 17
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8556,
+            "reward_rate": 0.6444,
+            "post_rev_recovery_15": 0.8333,
+            "noise_switch_rate": 0.1111,
+            "noise_punish_events": 18
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 87,
+          "total_ltd_updates": 30,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 5.9348,
+            "P90.S0->P93.SetB(PRL)": 4.367,
+            "P90.S0->P93.SetC(PRL)": 5.5612
+          }
+        }
+      },
+      {
+        "tag": "P3_unseen_amp004",
+        "seed": 88,
+        "arm_seq": [
+          2,
+          0,
+          1
+        ],
+        "noise_amp": 0.04,
+        "wall_s": 88.49,
+        "brain_metrics": {
+          "completed_trials": 90,
+          "target_trials": 90,
+          "optimal_rate": 0.8333,
+          "reward_rate": 0.7556,
+          "post_rev_recovery_15": 0.5333,
+          "noise_switch_rate": 0.1,
+          "noise_punish_events": 10
+        },
+        "baselines": {
+          "Random": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.3444,
+            "reward_rate": 0.4556,
+            "post_rev_recovery_15": 0.4333,
+            "noise_switch_rate": 0.75,
+            "noise_punish_events": 4
+          },
+          "WSLS": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.4778,
+            "reward_rate": 0.5333,
+            "post_rev_recovery_15": 0.2667,
+            "noise_switch_rate": 1.0,
+            "noise_punish_events": 8
+          },
+          "QLearning": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8111,
+            "reward_rate": 0.7111,
+            "post_rev_recovery_15": 0.6333,
+            "noise_switch_rate": 0.1818,
+            "noise_punish_events": 11
+          },
+          "BayesianHMMOracle": {
+            "completed_trials": 90,
+            "target_trials": 90,
+            "optimal_rate": 0.8111,
+            "reward_rate": 0.7333,
+            "post_rev_recovery_15": 0.4667,
+            "noise_switch_rate": 0.1818,
+            "noise_punish_events": 11
+          }
+        },
+        "overlay": {
+          "n_edges": 3,
+          "dale_violations": 0,
+          "total_plastic_updates": 86,
+          "total_ltd_updates": 20,
+          "final_weights": {
+            "P90.S0->P93.SetA(PRL)": 4.3741,
+            "P90.S0->P93.SetB(PRL)": 7.1106,
+            "P90.S0->P93.SetC(PRL)": 4.3504
+          }
+        }
+      }
+    ]
+  }
+}

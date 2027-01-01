@@ -67,7 +67,12 @@ class SparsePlasticOverlay:
         lr_reward: float = 0.0,
         lateral_beta: float = 0.0,
         da_adapt_win: int = 36,
+        w_min: float = 0.0,
         w_max: float = 2.4,
+        w_decay: float = 0.0,
+        w_homeo: float = 0.0,
+        syn_noise_std: float = 0.0,
+        syn_noise_seed: int = 0,
         e_gate: float = 1.05,
         e_max: float = 3.0,
         pre_trace_gate: float = 0.0,
@@ -76,7 +81,7 @@ class SparsePlasticOverlay:
     ):
         if len(edge_specs) > self.MAX_EDGES:
             raise ValueError(f"Plastic overlay edge count {len(edge_specs)} exceeds MAX_EDGES={self.MAX_EDGES}")
-        if w_max < 0.0 or lr < 0.0 or lr_ltd < 0.0 or lr_punish < 0.0 or lr_rebound < 0.0 or lr_reward < 0.0:
+        if w_min < 0.0 or w_max < w_min or lr < 0.0 or lr_ltd < 0.0 or lr_punish < 0.0 or lr_rebound < 0.0 or lr_reward < 0.0:
             raise ValueError("Dale-safe E->E overlay requires non-negative weights and learning rates")
         if mode not in ("rpe_ltm", "causal_wta"):
             raise ValueError(f"Unknown overlay mode: {mode}")
@@ -110,7 +115,13 @@ class SparsePlasticOverlay:
         self.lr_rebound = float(lr_rebound)
         self.lr_reward = float(lr_reward)
         self.lateral_beta = float(lateral_beta)
+        self.w_min = float(w_min)
         self.w_max = float(w_max)
+        self.w_decay = float(w_decay)
+        self.w_homeo = float(w_homeo)
+        self.syn_noise_std = float(syn_noise_std)
+        self.syn_noise_seed = int(syn_noise_seed)
+        self._syn_rng = np.random.default_rng(self.syn_noise_seed)
         self.e_gate = float(e_gate)
         self.e_max = float(e_max)
         self.pre_trace_gate = float(pre_trace_gate)
@@ -140,11 +151,16 @@ class SparsePlasticOverlay:
         self.inject_inhib_trace: float = 0.0
         self.surprise_trace: float = 0.0
         self.da_neg_adapt_trace: float = 0.0
+        self.da_pos_adapt_trace: float = 0.0
 
-        self.w = np.array([max(0.0, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
+        self.w = np.array([max(self.w_min, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
         self.e = np.zeros(self.n_edges, dtype=np.float64)
         self.pre_trace = np.zeros(self.n_edges, dtype=np.float64)
         self.prev_pre_fired = np.zeros(self.n_edges, dtype=np.float64)
+        self.ou_noise = np.zeros(self.n_edges, dtype=np.float64)
+        self.ou_noise = np.zeros(self.n_edges, dtype=np.float64)
+        self.ou_decay = math.exp(-1.0 / 20.0)
+        self.ou_scale = math.sqrt(max(0.0, 1.0 - self.ou_decay * self.ou_decay))
         self.total_inject_events = 0
         self.total_plastic_updates = 0
         self.total_ltd_updates = 0
@@ -179,8 +195,10 @@ class SparsePlasticOverlay:
         self.inject_inhib_trace = 0.0
         self.surprise_trace = 0.0
         self.da_neg_adapt_trace = 0.0
+        self.da_pos_adapt_trace = 0.0
+        self._syn_rng = np.random.default_rng(self.syn_noise_seed)
 
-        self.w = np.array([max(0.0, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
+        self.w = np.array([max(self.w_min, min(self.w_max, float(e.w_init))) for e in self.edge_specs], dtype=np.float64)
         self.e = np.zeros(self.n_edges, dtype=np.float64)
         self.pre_trace = np.zeros(self.n_edges, dtype=np.float64)
         self.prev_pre_fired = np.zeros(self.n_edges, dtype=np.float64)
@@ -191,15 +209,22 @@ class SparsePlasticOverlay:
         self.w_history = []
 
     def _effective_weights(self) -> np.ndarray:
-        """若启用侧抑制（lateral_beta > 0），在同一竞争组内施加局域 GABAergic 减法侧抑制。"""
+        """若启用侧抑制（lateral_beta > 0），在突触前连续 OU 电导涨落后于同竞争组内施加局域 GABAergic 减法侧抑制。"""
+        base = self.w.copy()
+        if self.syn_noise_std > 0.0:
+            self.ou_noise = (
+                self.ou_decay * self.ou_noise
+                + self.ou_scale * self._syn_rng.normal(0.0, self.syn_noise_std, size=self.n_edges)
+            )
+            base = np.maximum(0.0, base + self.ou_noise)
         if self.lateral_beta <= 0.0 or self.n_edges <= 1:
-            return self.w
-        w_eff = self.w.copy()
+            return base
+        w_eff = base.copy()
         for k in range(self.n_edges):
             g = self.group_ids[k]
-            others = [self.w[j] for j in range(self.n_edges) if j != k and self.group_ids[j] == g]
+            others = [base[j] for j in range(self.n_edges) if j != k and self.group_ids[j] == g]
             if others:
-                w_eff[k] = max(0.0, self.w[k] - self.lateral_beta * max(others))
+                w_eff[k] = max(0.0, base[k] - self.lateral_beta * max(others))
         return w_eff
 
     def inject_before_step(self, t: int, fb: Any, gain: float) -> None:
@@ -234,6 +259,7 @@ class SparsePlasticOverlay:
         self.inject_inhib_trace *= self.decay_inject_inhib
         self.surprise_trace *= self.decay_surprise
         self.da_neg_adapt_trace *= self.decay_da_adapt
+        self.da_pos_adapt_trace *= self.decay_da_adapt
 
         if any(iid in fired_set for iid in self.da_inhib_ids):
             self.inhib_trace = 1.0
@@ -328,10 +354,12 @@ class SparsePlasticOverlay:
                             continue
                         if self.e[k] > self.e_gate:
                             # 尝试且失败的动作通道：厌恶 LTD
-                            self.w[k] = float(np.clip(self.w[k] - self.lr_punish * self.e[k], 0.0, self.w_max))
+                            self.w[k] = float(np.clip(self.w[k] - self.lr_punish * self.e[k], self.w_min, self.w_max))
                         elif self.pre_trace[k] > 0.2:
                             # 同语境未尝试竞争通道：拮抗反弹 LTP
-                            self.w[k] = float(np.clip(self.w[k] + self.lr_rebound, 0.0, self.w_max))
+                            self.w[k] = float(np.clip(self.w[k] + self.lr_rebound, self.w_min, self.w_max))
+                    if self.w_decay > 0.0:
+                        self.w = np.clip(self.w + self.w_decay * (self.w_homeo - self.w), self.w_min, self.w_max)
                     # 相位多巴胺爆发消耗已归因资格迹
                     for k in range(self.n_edges):
                         if int(self.group_ids[k]) in active_groups:
@@ -343,20 +371,37 @@ class SparsePlasticOverlay:
             if da_neg_active:
                 self.da_neg_adapt_trace = 1.0
 
-            # 可选奖励巩固：当工单无惊讶完成（P92.Fall）且存在残余成功资格迹时巩固胜出通路
-            if (
-                self.lr_reward > 0.0
-                and self.da_pos_id >= 0
+            # 相位 PAM 奖赏 / 惩罚豁免巩固（DA_pos 上升沿触发一次，并消耗已归因资格迹）
+            da_pos_active = (
+                self.da_pos_id >= 0
                 and (self.da_pos_id in fired_set)
                 and self.surprise_trace < _TRACE_THRESH
+            )
+            if (
+                da_pos_active
+                and self.lr_reward > 0.0
+                and self.da_pos_adapt_trace < _TRACE_THRESH
             ):
-                eff_r = np.where(self.e > self.e_gate, self.e, 0.0)
-                if np.any(eff_r > 0.0):
+                active_groups = set(
+                    int(self.group_ids[k]) for k in range(self.n_edges) if self.e[k] > self.e_gate
+                )
+                if active_groups:
                     w_before = self.w.copy()
-                    self.w = np.clip(self.w + self.lr_reward * eff_r, 0.0, self.w_max)
+                    for k in range(self.n_edges):
+                        if int(self.group_ids[k]) not in active_groups:
+                            continue
+                        if self.e[k] > self.e_gate:
+                            self.w[k] = float(np.clip(self.w[k] + self.lr_reward * self.e[k], self.w_min, self.w_max))
+                    if self.w_decay > 0.0:
+                        self.w = np.clip(self.w + self.w_decay * (self.w_homeo - self.w), self.w_min, self.w_max)
+                    for k in range(self.n_edges):
+                        if int(self.group_ids[k]) in active_groups:
+                            self.e[k] = 0.0
                     if not np.allclose(self.w, w_before):
                         self.total_plastic_updates += 1
                         self.w_history.append((int(t), [round(float(x), 4) for x in self.w]))
+            if da_pos_active:
+                self.da_pos_adapt_trace = 1.0
 
     def l1_norm(self) -> float:
         return float(np.sum(np.abs(self.w)))
@@ -739,5 +784,69 @@ def build_zero_rule_v09_overlay(
         ("rpe_ltm", rpe_ltm),
         ("causal_wta", v08.get("causal_wta")),
     ])
+
+
+def build_prl3_v10_overlay(
+    W_csr: Any,
+    isa: Any,
+    w_init: float = 5.00,
+    w_min: float = 1.50,
+    w_max: float = 8.50,
+    w_decay: float = 0.04,
+    w_homeo: float = 4.50,
+    lr_punish: float = 0.65,
+    lr_rebound: float = 0.15,
+    lr_reward: float = 0.45,
+    lateral_beta: float = 0.90,
+    syn_noise_std: float = 0.80,
+    syn_noise_seed: int = 0,
+    plasticity_enabled: bool = True,
+) -> SparsePlasticOverlay:
+    """构建 v0.10 外部三臂概率反转学习（PRL-3）纯神经 3 边覆盖层（router=None, rules=[]）。
+
+    仅 3 条严格 Dale-safe E→E 边（全对称初始权重 w_init）：
+      - `P90.S0 (中性试次启动线索) -> P93.SetA / P93.SetB / P93.SetC`
+    全部竞争由局域减法侧抑制（lateral_beta）+ 生理突触囊泡释放抖动（syn_noise_std）驱动；
+    全部学习由相位 PPL1 温和厌恶 LTD（P95.W & P95.S1）+ 相位 PAM 惩罚豁免奖赏 LTP（P92.Fall）驱动。
+    """
+    set_a = _find_unique_set_node(W_csr, isa, "P93.SA")
+    set_b = _find_unique_set_node(W_csr, isa, "P93.SB")
+    set_c = _find_unique_set_node(W_csr, isa, "P93.SC")
+    specs = [
+        PlasticEdgeSpec("P90.S0", set_a, "P93.SetA(PRL)", w_init=w_init, post_monitor_sym="P93.SA", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_b, "P93.SetB(PRL)", w_init=w_init, post_monitor_sym="P93.SB", group_id=0),
+        PlasticEdgeSpec("P90.S0", set_c, "P93.SetC(PRL)", w_init=w_init, post_monitor_sym="P93.SC", group_id=0),
+    ]
+    return SparsePlasticOverlay(
+        edge_specs=specs,
+        da_neg_sym="P95.W",
+        da_gate_sym="P95.S1",
+        da_pos_sym="P92.Fall",
+        da_inhib_syms=("P92.Fall",),
+        inhib_win=22,
+        inject_inhib_syms=("P93.SA", "P93.SB", "P93.SC", "P92.Fall"),
+        inject_inhib_win=34,
+        surprise_win=24,
+        tau_e=45.0,
+        tau_pre=25.0,
+        lr=0.0,
+        lr_ltd=0.0,
+        lr_punish=lr_punish,
+        lr_rebound=lr_rebound,
+        lr_reward=lr_reward,
+        lateral_beta=lateral_beta,
+        da_adapt_win=26,
+        w_min=w_min,
+        w_max=w_max,
+        w_decay=w_decay,
+        w_homeo=w_homeo,
+        syn_noise_std=syn_noise_std,
+        syn_noise_seed=syn_noise_seed,
+        e_gate=0.45,
+        e_max=3.0,
+        mode="causal_wta",
+        plasticity_enabled=plasticity_enabled,
+    )
+
 
 
