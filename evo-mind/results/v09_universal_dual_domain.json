@@ -1,0 +1,217 @@
+{
+  "version": "evo-mind v0.9 (Universal Single-Weight Dual-Domain HRM+CTM Dale-Safe Brain, Zero Task-ID)",
+  "dale_violations": 0,
+  "zero_task_id": true,
+  "zero_separate_heads": true,
+  "train": {
+    "train_wall_s": 777.13,
+    "cum_sat_steps": 2427335,
+    "cum_lem_steps": 359436,
+    "best_val_joint": 0.875,
+    "history": [
+      {
+        "iter": 1,
+        "train_sat_solve": 0.1016,
+        "train_lemma_prove": 0.1445,
+        "cum_sat_steps": 29311,
+        "cum_lem_steps": 8114,
+        "elapsed_s": 4.36
+      },
+      {
+        "iter": 10,
+        "train_sat_solve": 0.2344,
+        "train_lemma_prove": 0.3477,
+        "cum_sat_steps": 280374,
+        "cum_lem_steps": 73885,
+        "elapsed_s": 43.75
+      },
+      {
+        "iter": 25,
+        "train_sat_solve": 0.293,
+        "train_lemma_prove": 0.8086,
+        "cum_sat_steps": 670280,
+        "cum_lem_steps": 137993,
+        "elapsed_s": 142.79
+      },
+      {
+        "iter": 50,
+        "train_sat_solve": 0.8398,
+        "train_lemma_prove": 0.9609,
+        "cum_sat_steps": 1080104,
+        "cum_lem_steps": 189878,
+        "elapsed_s": 272.36
+      },
+      {
+        "iter": 80,
+        "train_sat_solve": 0.8398,
+        "train_lemma_prove": 0.9609,
+        "cum_sat_steps": 1463196,
+        "cum_lem_steps": 242044,
+        "elapsed_s": 411.61
+      },
+      {
+        "iter": 120,
+        "train_sat_solve": 0.7422,
+        "train_lemma_prove": 0.8828,
+        "cum_sat_steps": 1956450,
+        "cum_lem_steps": 298274,
+        "elapsed_s": 593.41
+      },
+      {
+        "iter": 160,
+        "train_sat_solve": 0.625,
+        "train_lemma_prove": 0.9102,
+        "cum_sat_steps": 2427335,
+        "cum_lem_steps": 359436,
+        "elapsed_s": 777.13
+      }
+    ],
+    "dale_violations": 0
+  },
+  "domain_A_satlib_eval": {
+    "SATLIB_uf50-218": {
+      "brain": {
+        "v09_Universal_Intact": {
+          "solve_rate": 0.7344,
+          "mean_steps_solved": 172.98
+        },
+        "v09_Ablation_NoSlowHRM": {
+          "solve_rate": 0.4336,
+          "mean_steps_solved": 237.52
+        },
+        "v06_SAT_Specialist": {
+          "solve_rate": 0.8242,
+          "mean_steps_solved": 205.64
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 800.0,
+          "mean_final_unsat": 27.438
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0117,
+          "mean_steps_solved": 14.33,
+          "mean_final_unsat": 4.48
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.8008,
+          "mean_steps_solved": 265.71,
+          "mean_final_unsat": 0.785
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.7539,
+          "mean_steps_solved": 263.8,
+          "mean_final_unsat": 1.051
+        }
+      }
+    },
+    "SATLIB_uf100-430": {
+      "brain": {
+        "v09_Universal_Intact": {
+          "solve_rate": 0.6406,
+          "mean_steps_solved": 586.91
+        },
+        "v09_Ablation_NoSlowHRM": {
+          "solve_rate": 0.2734,
+          "mean_steps_solved": 889.34
+        },
+        "v06_SAT_Specialist": {
+          "solve_rate": 0.7969,
+          "mean_steps_solved": 728.87
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 2500.0,
+          "mean_final_unsat": 52.719
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 2500.0,
+          "mean_final_unsat": 9.445
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.6094,
+          "mean_steps_solved": 940.81,
+          "mean_final_unsat": 2.039
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.5781,
+          "mean_steps_solved": 939.57,
+          "mean_final_unsat": 2.516
+        }
+      }
+    }
+  },
+  "domain_B_lemma_eval": {
+    "OOD_Depth4_N28_M72": {
+      "Baseline_DFS_Chrono": {
+        "prove_rate": 0.4492,
+        "mean_steps_proved": 23.33
+      },
+      "Baseline_GreedyMinPrem": {
+        "prove_rate": 0.1797,
+        "mean_steps_proved": 2.63
+      },
+      "v09_Universal_Intact": {
+        "prove_rate": 0.8438,
+        "mean_steps_proved": 4.12
+      },
+      "v09_Ablation_NoSlowHRM": {
+        "prove_rate": 0.8359,
+        "mean_steps_proved": 4.16
+      },
+      "v06_SAT_Only_CrossDomain": {
+        "prove_rate": 0.6602,
+        "mean_steps_proved": 4.33
+      }
+    },
+    "OOD_Depth6_N44_M128": {
+      "Baseline_DFS_Chrono": {
+        "prove_rate": 0.4297,
+        "mean_steps_proved": 30.67
+      },
+      "Baseline_GreedyMinPrem": {
+        "prove_rate": 0.1094,
+        "mean_steps_proved": 2.57
+      },
+      "v09_Universal_Intact": {
+        "prove_rate": 0.7266,
+        "mean_steps_proved": 5.14
+      },
+      "v09_Ablation_NoSlowHRM": {
+        "prove_rate": 0.7266,
+        "mean_steps_proved": 4.7
+      },
+      "v06_SAT_Only_CrossDomain": {
+        "prove_rate": 0.4609,
+        "mean_steps_proved": 5.34
+      }
+    },
+    "OOD_Depth8_N64_M200": {
+      "Baseline_DFS_Chrono": {
+        "prove_rate": 0.2031,
+        "mean_steps_proved": 47.46
+      },
+      "Baseline_GreedyMinPrem": {
+        "prove_rate": 0.0547,
+        "mean_steps_proved": 2.71
+      },
+      "v09_Universal_Intact": {
+        "prove_rate": 0.6562,
+        "mean_steps_proved": 5.86
+      },
+      "v09_Ablation_NoSlowHRM": {
+        "prove_rate": 0.5703,
+        "mean_steps_proved": 5.78
+      },
+      "v06_SAT_Only_CrossDomain": {
+        "prove_rate": 0.375,
+        "mean_steps_proved": 6.79
+      }
+    }
+  }
+}
