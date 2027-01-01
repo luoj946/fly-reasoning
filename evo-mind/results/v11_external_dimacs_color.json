@@ -1,0 +1,822 @@
+{
+  "version": "evo-mind v1.1 (Official External DIMACS COLOR02 Zero-Shot k-Coloring)",
+  "training_steps_on_graph_coloring": 0,
+  "dale_violations": 0,
+  "mutation_injection_audit_passed": true,
+  "restarts_B": 32,
+  "wall_s": 383.77,
+  "solved_graphs_out_of_n": {
+    "v06_SAT_Only": 13,
+    "v09_Universal": 13,
+    "v09_NoSlowHRM": 12,
+    "Gen0": 5,
+    "DSATUR": 10,
+    "MinConf_p020": 9,
+    "ProbColor_cb23": 9
+  },
+  "mean_solve_rate": {
+    "v06_SAT_Only": 0.7,
+    "v09_Universal": 0.6979,
+    "v09_NoSlowHRM": 0.6771,
+    "Gen0": 0.15,
+    "MinConf_p020": 0.6,
+    "ProbColor_cb23": 0.5583
+  },
+  "instances": [
+    {
+      "graph": "myciel3.col",
+      "V": 11,
+      "E": 20,
+      "chi": 4,
+      "max_steps": 300,
+      "DSATUR": {
+        "colors_used": 4,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 5.0
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 5.16
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 4.66
+      },
+      "Gen0": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 12.97
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 5.56
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 5.84
+      }
+    },
+    {
+      "graph": "myciel4.col",
+      "V": 23,
+      "E": 71,
+      "chi": 5,
+      "max_steps": 400,
+      "DSATUR": {
+        "colors_used": 5,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 11.66
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 10.03
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 11.41
+      },
+      "Gen0": {
+        "solve_rate": 0.9062,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.094,
+        "mean_steps_solved": 139.28
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 18.25
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 18.78
+      }
+    },
+    {
+      "graph": "myciel5.col",
+      "V": 47,
+      "E": 236,
+      "chi": 6,
+      "max_steps": 500,
+      "DSATUR": {
+        "colors_used": 6,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 31.28
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 26.41
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 27.31
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 6,
+        "mean_best_conflicts": 11.75,
+        "mean_steps_solved": 500.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 60.22
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 73.72
+      }
+    },
+    {
+      "graph": "queen5_5.col",
+      "V": 25,
+      "E": 160,
+      "chi": 5,
+      "max_steps": 500,
+      "DSATUR": {
+        "colors_used": 5,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 67.88
+      },
+      "v09_Universal": {
+        "solve_rate": 0.9375,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.25,
+        "mean_steps_solved": 52.43
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 0.9062,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.375,
+        "mean_steps_solved": 51.86
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 14,
+        "mean_best_conflicts": 17.062,
+        "mean_steps_solved": 500.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 3,
+        "mean_best_conflicts": 7.844,
+        "mean_steps_solved": 500.0
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 6,
+        "mean_best_conflicts": 11.094,
+        "mean_steps_solved": 500.0
+      }
+    },
+    {
+      "graph": "queen6_6.col",
+      "V": 36,
+      "E": 290,
+      "chi": 7,
+      "max_steps": 600,
+      "DSATUR": {
+        "colors_used": 9,
+        "solved_at_chi": false
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 0.2812,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.875,
+        "mean_steps_solved": 431.0
+      },
+      "v09_Universal": {
+        "solve_rate": 0.25,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.75,
+        "mean_steps_solved": 334.25
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 0.1875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.094,
+        "mean_steps_solved": 312.33
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 16,
+        "mean_best_conflicts": 20.344,
+        "mean_steps_solved": 600.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 2,
+        "mean_best_conflicts": 4.25,
+        "mean_steps_solved": 600.0
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 5,
+        "mean_best_conflicts": 9.844,
+        "mean_steps_solved": 600.0
+      }
+    },
+    {
+      "graph": "queen7_7.col",
+      "V": 49,
+      "E": 476,
+      "chi": 7,
+      "max_steps": 800,
+      "DSATUR": {
+        "colors_used": 11,
+        "solved_at_chi": false
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 0.1562,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 5.469,
+        "mean_steps_solved": 529.4
+      },
+      "v09_Universal": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 5.375,
+        "mean_steps_solved": 440.5
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 0.0625,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 6.312,
+        "mean_steps_solved": 152.5
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 36,
+        "mean_best_conflicts": 42.469,
+        "mean_steps_solved": 800.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 16,
+        "mean_best_conflicts": 21.5,
+        "mean_steps_solved": 800.0
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 24,
+        "mean_best_conflicts": 28.062,
+        "mean_steps_solved": 800.0
+      }
+    },
+    {
+      "graph": "queen8_8.col",
+      "V": 64,
+      "E": 728,
+      "chi": 9,
+      "max_steps": 1000,
+      "DSATUR": {
+        "colors_used": 12,
+        "solved_at_chi": false
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 0.0625,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 2.062,
+        "mean_steps_solved": 809.5
+      },
+      "v09_Universal": {
+        "solve_rate": 0.1562,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.125,
+        "mean_steps_solved": 691.4
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 1,
+        "mean_best_conflicts": 2.062,
+        "mean_steps_solved": 1000.0
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 39,
+        "mean_best_conflicts": 48.5,
+        "mean_steps_solved": 1000.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 10,
+        "mean_best_conflicts": 14.812,
+        "mean_steps_solved": 1000.0
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 20,
+        "mean_best_conflicts": 25.312,
+        "mean_steps_solved": 1000.0
+      }
+    },
+    {
+      "graph": "jean.col",
+      "V": 80,
+      "E": 254,
+      "chi": 10,
+      "max_steps": 500,
+      "DSATUR": {
+        "colors_used": 10,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 49.72
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 40.12
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 41.09
+      },
+      "Gen0": {
+        "solve_rate": 0.0312,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 1.906,
+        "mean_steps_solved": 445.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 45.84
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 88.31
+      }
+    },
+    {
+      "graph": "huck.col",
+      "V": 74,
+      "E": 301,
+      "chi": 11,
+      "max_steps": 500,
+      "DSATUR": {
+        "colors_used": 11,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 38.97
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 32.44
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 34.88
+      },
+      "Gen0": {
+        "solve_rate": 0.1875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 2.281,
+        "mean_steps_solved": 352.5
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 37.34
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 54.81
+      }
+    },
+    {
+      "graph": "david.col",
+      "V": 87,
+      "E": 406,
+      "chi": 11,
+      "max_steps": 500,
+      "DSATUR": {
+        "colors_used": 11,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 87.69
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 76.5
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 174.62
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 4,
+        "mean_best_conflicts": 8.781,
+        "mean_steps_solved": 500.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 164.78
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.75,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.25,
+        "mean_steps_solved": 237.96
+      }
+    },
+    {
+      "graph": "anna.col",
+      "V": 138,
+      "E": 493,
+      "chi": 11,
+      "max_steps": 600,
+      "DSATUR": {
+        "colors_used": 11,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 84.41
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 102.12
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 153.31
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 7,
+        "mean_best_conflicts": 11.875,
+        "mean_steps_solved": 600.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 194.19
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.875,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.125,
+        "mean_steps_solved": 252.21
+      }
+    },
+    {
+      "graph": "games120.col",
+      "V": 120,
+      "E": 638,
+      "chi": 9,
+      "max_steps": 600,
+      "DSATUR": {
+        "colors_used": 9,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 82.22
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 73.78
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 74.97
+      },
+      "Gen0": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 5.469,
+        "mean_steps_solved": 403.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 72.22
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 100.19
+      }
+    },
+    {
+      "graph": "miles250.col",
+      "V": 128,
+      "E": 387,
+      "chi": 8,
+      "max_steps": 600,
+      "DSATUR": {
+        "colors_used": 8,
+        "solved_at_chi": true
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 114.91
+      },
+      "v09_Universal": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 86.75
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 86.69
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 2,
+        "mean_best_conflicts": 4.469,
+        "mean_steps_solved": 600.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.0,
+        "mean_steps_solved": 136.31
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.75,
+        "any_solved": true,
+        "min_conflicts": 0,
+        "mean_best_conflicts": 0.25,
+        "mean_steps_solved": 294.92
+      }
+    },
+    {
+      "graph": "le450_5a.col",
+      "V": 450,
+      "E": 5714,
+      "chi": 5,
+      "max_steps": 1000,
+      "DSATUR": {
+        "colors_used": 10,
+        "solved_at_chi": false
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 34,
+        "mean_best_conflicts": 211.031,
+        "mean_steps_solved": 1000.0
+      },
+      "v09_Universal": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 53,
+        "mean_best_conflicts": 250.156,
+        "mean_steps_solved": 1000.0
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 250,
+        "mean_best_conflicts": 363.281,
+        "mean_steps_solved": 1000.0
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 964,
+        "mean_best_conflicts": 1015.219,
+        "mean_steps_solved": 1000.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 724,
+        "mean_best_conflicts": 789.812,
+        "mean_steps_solved": 1000.0
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 824,
+        "mean_best_conflicts": 874.562,
+        "mean_steps_solved": 1000.0
+      }
+    },
+    {
+      "graph": "le450_5b.col",
+      "V": 450,
+      "E": 5734,
+      "chi": 5,
+      "max_steps": 1000,
+      "DSATUR": {
+        "colors_used": 9,
+        "solved_at_chi": false
+      },
+      "v06_SAT_Only": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 48,
+        "mean_best_conflicts": 217.656,
+        "mean_steps_solved": 1000.0
+      },
+      "v09_Universal": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 46,
+        "mean_best_conflicts": 257.812,
+        "mean_steps_solved": 1000.0
+      },
+      "v09_NoSlowHRM": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 342,
+        "mean_best_conflicts": 381.906,
+        "mean_steps_solved": 1000.0
+      },
+      "Gen0": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 971,
+        "mean_best_conflicts": 1018.719,
+        "mean_steps_solved": 1000.0
+      },
+      "MinConf_p020": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 761,
+        "mean_best_conflicts": 794.438,
+        "mean_steps_solved": 1000.0
+      },
+      "ProbColor_cb23": {
+        "solve_rate": 0.0,
+        "any_solved": false,
+        "min_conflicts": 856,
+        "mean_best_conflicts": 883.438,
+        "mean_steps_solved": 1000.0
+      }
+    }
+  ]
+}
