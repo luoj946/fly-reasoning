@@ -1,0 +1,327 @@
+{
+  "version": "evo-mind v2.0 Grand Finale (100% Frozen <= 256 KB Cross-Domain Stress Benchmark)",
+  "device": "cuda",
+  "checkpoint_bytes": {
+    "v09_Universal_48": 23304,
+    "v13b_ActiveCortical_96": 95552,
+    "v15_DendriticDual_128": 214641
+  },
+  "dale_violations": {
+    "v09_Universal_48": 0,
+    "v13b_ActiveCortical_96": 0,
+    "v15_DendriticDual_128": 0
+  },
+  "mutation_audits_passed": {
+    "sat": true,
+    "magma": true
+  },
+  "arena1_satlib_uf250": {
+    "v15_DendriticDual_128": {
+      "solve_rate": 0.0625,
+      "solved_count": 4,
+      "total": 64,
+      "mean_best_unsat": 2.44,
+      "min_best_unsat": 0,
+      "mean_steps_solved": 996.2,
+      "wall_s": 48.78
+    },
+    "v13b_ActiveCortical_96": {
+      "solve_rate": 0.0312,
+      "solved_count": 2,
+      "total": 64,
+      "mean_best_unsat": 2.95,
+      "min_best_unsat": 0,
+      "mean_steps_solved": 893.0,
+      "wall_s": 37.21
+    },
+    "v09_Universal_48": {
+      "solve_rate": 0.1094,
+      "solved_count": 7,
+      "total": 64,
+      "mean_best_unsat": 2.28,
+      "min_best_unsat": 0,
+      "mean_steps_solved": 895.3,
+      "wall_s": 19.61
+    },
+    "ProbSAT_cb23": {
+      "solve_rate": 0.0781,
+      "solved_count": 5,
+      "total": 64,
+      "mean_best_unsat": 3.89,
+      "min_best_unsat": 0,
+      "mean_steps_solved": 1141.4,
+      "wall_s": 7.07
+    },
+    "WalkSAT_p040": {
+      "solve_rate": 0.0156,
+      "solved_count": 1,
+      "total": 64,
+      "mean_best_unsat": 4.36,
+      "min_best_unsat": 0,
+      "mean_steps_solved": 1498.0,
+      "wall_s": 6.87
+    }
+  },
+  "arena2_fem_unsat_uf100_uuf100": {
+    "v15_DendriticDual_128": {
+      "cert_sat_on_sat": 0.8906,
+      "false_sat_on_unsat": 0,
+      "raw_acc": 0.9453,
+      "fem_auroc": 0.9841,
+      "best_f1": 0.9481,
+      "best_acc": 0.9453,
+      "unsat_recall_at_best_f1": 1.0,
+      "false_unsat_rate_at_best_f1": 0.1094,
+      "unsat_recall_at_5pct_fpr": 0.9062,
+      "sat_mean_e_min": 0.109,
+      "unsat_mean_e_min": 1.25,
+      "sat_mean_s_mf": 0.5794,
+      "unsat_mean_s_mf": 0.6569,
+      "wall_s": 106.39
+    },
+    "v13b_ActiveCortical_96": {
+      "cert_sat_on_sat": 0.8594,
+      "false_sat_on_unsat": 0,
+      "raw_acc": 0.9297,
+      "fem_auroc": 0.9683,
+      "best_f1": 0.9545,
+      "best_acc": 0.9531,
+      "unsat_recall_at_best_f1": 0.9844,
+      "false_unsat_rate_at_best_f1": 0.0781,
+      "unsat_recall_at_5pct_fpr": 0.7188,
+      "sat_mean_e_min": 0.141,
+      "unsat_mean_e_min": 1.234,
+      "sat_mean_s_mf": 0.6204,
+      "unsat_mean_s_mf": 0.6626,
+      "wall_s": 78.59
+    },
+    "v09_Universal_48": {
+      "cert_sat_on_sat": 0.875,
+      "false_sat_on_unsat": 0,
+      "raw_acc": 0.9375,
+      "fem_auroc": 0.9756,
+      "best_f1": 0.9412,
+      "best_acc": 0.9375,
+      "unsat_recall_at_best_f1": 1.0,
+      "false_unsat_rate_at_best_f1": 0.125,
+      "unsat_recall_at_5pct_fpr": 0.8906,
+      "sat_mean_e_min": 0.125,
+      "unsat_mean_e_min": 1.203,
+      "sat_mean_s_mf": 0.5862,
+      "unsat_mean_s_mf": 0.6518,
+      "wall_s": 40.91
+    },
+    "WalkSAT_p040": {
+      "cert_sat_on_sat": 0.7812,
+      "false_sat_on_unsat": 0,
+      "raw_acc": 0.8906,
+      "fem_auroc": 0.96,
+      "best_f1": 0.9173,
+      "best_acc": 0.9141,
+      "unsat_recall_at_best_f1": 0.9531,
+      "false_unsat_rate_at_best_f1": 0.125,
+      "unsat_recall_at_5pct_fpr": 0.7188,
+      "sat_mean_e_min": 0.219,
+      "unsat_mean_e_min": 1.328,
+      "sat_mean_s_mf": 0.59,
+      "unsat_mean_s_mf": 0.6578,
+      "wall_s": 14.49
+    }
+  },
+  "arena3_tao_magma_n5": {
+    "Eq14_not_Eq4512_n5": {
+      "n": 5,
+      "search_space": 298023223876953125,
+      "eq_premise": 14,
+      "eq_conclusion": 4512,
+      "v15_DendriticDual_128": {
+        "solve_rate": 0.3438,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 1.12,
+        "mean_steps_solved": 119.0
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 108.8
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 184.4
+      },
+      "SimAnnealing": {
+        "solve_rate": 0.8125,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.28,
+        "mean_steps_solved": 249.5
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 0.5312,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.72,
+        "mean_steps_solved": 48.2
+      }
+    },
+    "Eq387_not_Eq46_n5": {
+      "n": 5,
+      "search_space": 298023223876953125,
+      "eq_premise": 387,
+      "eq_conclusion": 46,
+      "v15_DendriticDual_128": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 36.1
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 36.2
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 65.0
+      },
+      "SimAnnealing": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 155.4
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 39.5
+      }
+    },
+    "Eq381_not_Eq43_n5": {
+      "n": 5,
+      "search_space": 298023223876953125,
+      "eq_premise": 381,
+      "eq_conclusion": 43,
+      "v15_DendriticDual_128": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 14.8
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 15.6
+      },
+      "v09_Universal_48": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 14.9
+      },
+      "SimAnnealing": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 29.6
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 1.0,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 0.0,
+        "mean_steps_solved": 19.5
+      }
+    },
+    "Eq543_not_Eq43_n5": {
+      "n": 5,
+      "search_space": 298023223876953125,
+      "eq_premise": 543,
+      "eq_conclusion": 43,
+      "v15_DendriticDual_128": {
+        "solve_rate": 0.2188,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 19.34,
+        "mean_steps_solved": 92.1
+      },
+      "v13b_ActiveCortical_96": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 23.31,
+        "mean_steps_solved": 71.8
+      },
+      "v09_Universal_48": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 23.91,
+        "mean_steps_solved": 23.2
+      },
+      "SimAnnealing": {
+        "solve_rate": 0.1562,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 22.06,
+        "mean_steps_solved": 37.4
+      },
+      "MinConflicts_p020": {
+        "solve_rate": 0.125,
+        "any_solved": true,
+        "min_energy": 0,
+        "mean_best_energy": 24.62,
+        "mean_steps_solved": 30.5
+      }
+    }
+  },
+  "arena3_tao_magma_n5_summary": {
+    "v15_DendriticDual_128": {
+      "tasks_solved": 4,
+      "total_tasks": 4,
+      "mean_solve_rate": 0.6406
+    },
+    "v13b_ActiveCortical_96": {
+      "tasks_solved": 4,
+      "total_tasks": 4,
+      "mean_solve_rate": 0.7812
+    },
+    "v09_Universal_48": {
+      "tasks_solved": 4,
+      "total_tasks": 4,
+      "mean_solve_rate": 0.7812
+    },
+    "SimAnnealing": {
+      "tasks_solved": 4,
+      "total_tasks": 4,
+      "mean_solve_rate": 0.7422
+    },
+    "MinConflicts_p020": {
+      "tasks_solved": 4,
+      "total_tasks": 4,
+      "mean_solve_rate": 0.6641
+    }
+  },
+  "lean4_n5_witnesses_exported": 4,
+  "lean4_n5_path": "results/v20_tao_magma_n5_lean4.lean",
+  "total_wall_s": 437.37
+}
