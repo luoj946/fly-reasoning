@@ -1,0 +1,249 @@
+{
+  "version": "evo_mind_v0.5_rlvr_sat",
+  "device": "cuda",
+  "architecture": {
+    "n_in": 7,
+    "n_e": 24,
+    "n_i": 8,
+    "dale_violations": 0
+  },
+  "training": {
+    "train_wall_s": 227.42,
+    "total_verifier_steps": 6278771,
+    "best_val_solve_rate": 0.7969,
+    "history": [
+      {
+        "iter": 1,
+        "train_solve_rate": 0.1777,
+        "mean_steps": 62.54,
+        "mean_backtracks": 36.86,
+        "verifier_steps_cum": 56211,
+        "elapsed_s": 1.39
+      },
+      {
+        "iter": 10,
+        "train_solve_rate": 0.166,
+        "mean_steps": 61.28,
+        "mean_backtracks": 37.46,
+        "verifier_steps_cum": 568225,
+        "elapsed_s": 12.57
+      },
+      {
+        "iter": 25,
+        "train_solve_rate": 0.2598,
+        "mean_steps": 59.86,
+        "mean_backtracks": 36.38,
+        "verifier_steps_cum": 1401384,
+        "elapsed_s": 32.07
+      },
+      {
+        "iter": 50,
+        "train_solve_rate": 0.6289,
+        "mean_steps": 46.82,
+        "mean_backtracks": 22.4,
+        "verifier_steps_cum": 2704695,
+        "elapsed_s": 64.02
+      },
+      {
+        "iter": 80,
+        "train_solve_rate": 0.7793,
+        "mean_steps": 27.82,
+        "mean_backtracks": 10.64,
+        "verifier_steps_cum": 3628287,
+        "elapsed_s": 102.38
+      },
+      {
+        "iter": 120,
+        "train_solve_rate": 0.6973,
+        "mean_steps": 25.12,
+        "mean_backtracks": 10.95,
+        "verifier_steps_cum": 4706600,
+        "elapsed_s": 152.58
+      },
+      {
+        "iter": 150,
+        "train_solve_rate": 0.7676,
+        "mean_steps": 29.26,
+        "mean_backtracks": 9.25,
+        "verifier_steps_cum": 5486156,
+        "elapsed_s": 189.56
+      },
+      {
+        "iter": 180,
+        "train_solve_rate": 0.8008,
+        "mean_steps": 25.75,
+        "mean_backtracks": 8.05,
+        "verifier_steps_cum": 6278771,
+        "elapsed_s": 227.42
+      }
+    ],
+    "dale_violations": 0
+  },
+  "evaluation": {
+    "Unseen_N20_M85": {
+      "n_instances": 256,
+      "n_vars": 20,
+      "n_clauses": 85,
+      "alpha": 4.25,
+      "max_steps": 200,
+      "brain": {
+        "RLVR_DaleBrain_Intact": {
+          "solve_rate": 0.8086,
+          "mean_steps_solved": 34.26,
+          "mean_final_unsat": 0.34,
+          "mean_backtracks": 14.86
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.5352,
+          "mean_steps_solved": 49.97,
+          "mean_final_unsat": 0.941,
+          "mean_backtracks": 39.84
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.6016,
+          "mean_steps_solved": 41.45,
+          "mean_final_unsat": 0.625,
+          "mean_backtracks": 17.94
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.2773,
+          "mean_steps_solved": 112.27,
+          "mean_final_unsat": 5.48,
+          "mean_backtracks": 59.65
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0039,
+          "mean_steps_solved": 25.0,
+          "mean_final_unsat": 10.727
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.1875,
+          "mean_steps_solved": 6.1,
+          "mean_final_unsat": 1.734
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.8203,
+          "mean_steps_solved": 48.55,
+          "mean_final_unsat": 0.453
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.8242,
+          "mean_steps_solved": 46.38,
+          "mean_final_unsat": 0.48
+        }
+      }
+    },
+    "OOD_ZeroShot_N30_M128": {
+      "n_instances": 256,
+      "n_vars": 30,
+      "n_clauses": 128,
+      "alpha": 4.27,
+      "max_steps": 350,
+      "brain": {
+        "RLVR_DaleBrain_Intact": {
+          "solve_rate": 0.6836,
+          "mean_steps_solved": 81.37,
+          "mean_final_unsat": 0.719,
+          "mean_backtracks": 36.82
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.3516,
+          "mean_steps_solved": 111.82,
+          "mean_final_unsat": 1.461,
+          "mean_backtracks": 91.79
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.4492,
+          "mean_steps_solved": 81.36,
+          "mean_final_unsat": 0.852,
+          "mean_backtracks": 37.93
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0703,
+          "mean_steps_solved": 173.78,
+          "mean_final_unsat": 10.023,
+          "mean_backtracks": 115.42
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 350.0,
+          "mean_final_unsat": 15.781
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0781,
+          "mean_steps_solved": 9.75,
+          "mean_final_unsat": 2.465
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.7227,
+          "mean_steps_solved": 94.42,
+          "mean_final_unsat": 0.871
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.6953,
+          "mean_steps_solved": 104.71,
+          "mean_final_unsat": 1.012
+        }
+      }
+    },
+    "OOD_ZeroShot_N50_M213": {
+      "n_instances": 128,
+      "n_vars": 50,
+      "n_clauses": 213,
+      "alpha": 4.26,
+      "max_steps": 600,
+      "brain": {
+        "RLVR_DaleBrain_Intact": {
+          "solve_rate": 0.6094,
+          "mean_steps_solved": 165.14,
+          "mean_final_unsat": 0.906,
+          "mean_backtracks": 70.43
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.2266,
+          "mean_steps_solved": 270.59,
+          "mean_final_unsat": 1.828,
+          "mean_backtracks": 184.62
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.3125,
+          "mean_steps_solved": 159.65,
+          "mean_final_unsat": 1.148,
+          "mean_backtracks": 67.2
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0078,
+          "mean_steps_solved": 385.0,
+          "mean_final_unsat": 17.109,
+          "mean_backtracks": 205.35
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 600.0,
+          "mean_final_unsat": 26.945
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0078,
+          "mean_steps_solved": 18.0,
+          "mean_final_unsat": 4.602
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.5234,
+          "mean_steps_solved": 230.03,
+          "mean_final_unsat": 1.727
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.4766,
+          "mean_steps_solved": 207.79,
+          "mean_final_unsat": 2.289
+        }
+      }
+    }
+  }
+}
