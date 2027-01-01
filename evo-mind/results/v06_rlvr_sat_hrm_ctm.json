@@ -1,0 +1,377 @@
+{
+  "version": "evo-mind v0.6 (HRM Fast/Slow Hierarchy + CTM Multi-Tick & Sync, Strict Dale-Safe)",
+  "architecture": {
+    "n_in": 7,
+    "fast_L": {
+      "n_e": 24,
+      "n_i": 8,
+      "alpha_e": 0.5,
+      "alpha_i": 0.85
+    },
+    "slow_H": {
+      "n_e": 12,
+      "n_i": 4,
+      "alpha_e": 0.08,
+      "alpha_i": 0.18
+    },
+    "ctm_internal_ticks": 3,
+    "ctm_sync_pairs": {
+      "e_e": 12,
+      "i_i": 4
+    },
+    "dale_violations": 0,
+    "zero_supervised_teacher": true,
+    "zero_solver_calls": true,
+    "zero_discrete_timers": true
+  },
+  "train": {
+    "train_wall_s": 561.97,
+    "total_verifier_steps": 5119978,
+    "best_val_solve_rate": 0.8047,
+    "history": [
+      {
+        "iter": 1,
+        "train_solve_rate": 0.1074,
+        "mean_steps": 60.73,
+        "mean_backtracks": 40.7,
+        "verifier_steps_cum": 58180,
+        "elapsed_s": 3.31
+      },
+      {
+        "iter": 5,
+        "train_solve_rate": 0.1895,
+        "mean_steps": 68.07,
+        "mean_backtracks": 39.68,
+        "verifier_steps_cum": 285555,
+        "elapsed_s": 15.78
+      },
+      {
+        "iter": 10,
+        "train_solve_rate": 0.2734,
+        "mean_steps": 54.1,
+        "mean_backtracks": 36.15,
+        "verifier_steps_cum": 559812,
+        "elapsed_s": 31.51
+      },
+      {
+        "iter": 25,
+        "train_solve_rate": 0.6484,
+        "mean_steps": 37.94,
+        "mean_backtracks": 20.0,
+        "verifier_steps_cum": 1225157,
+        "elapsed_s": 78.66
+      },
+      {
+        "iter": 50,
+        "train_solve_rate": 0.7812,
+        "mean_steps": 27.22,
+        "mean_backtracks": 11.74,
+        "verifier_steps_cum": 1874637,
+        "elapsed_s": 155.62
+      },
+      {
+        "iter": 80,
+        "train_solve_rate": 0.7715,
+        "mean_steps": 20.87,
+        "mean_backtracks": 9.0,
+        "verifier_steps_cum": 2567631,
+        "elapsed_s": 251.55
+      },
+      {
+        "iter": 120,
+        "train_solve_rate": 0.6816,
+        "mean_steps": 22.3,
+        "mean_backtracks": 9.85,
+        "verifier_steps_cum": 3566816,
+        "elapsed_s": 377.09
+      },
+      {
+        "iter": 150,
+        "train_solve_rate": 0.7266,
+        "mean_steps": 22.7,
+        "mean_backtracks": 8.83,
+        "verifier_steps_cum": 4329596,
+        "elapsed_s": 468.24
+      },
+      {
+        "iter": 180,
+        "train_solve_rate": 0.7363,
+        "mean_steps": 21.0,
+        "mean_backtracks": 8.18,
+        "verifier_steps_cum": 5119978,
+        "elapsed_s": 561.96
+      }
+    ],
+    "dale_violations": 0
+  },
+  "blind_eval": {
+    "Unseen_N20_M85": {
+      "n_instances": 256,
+      "n_vars": 20,
+      "n_clauses": 85,
+      "alpha": 4.25,
+      "max_steps": 200,
+      "brain": {
+        "RLVR_v06_HRM_CTM_Intact": {
+          "solve_rate": 0.8828,
+          "mean_steps_solved": 33.38,
+          "mean_final_unsat": 0.203,
+          "mean_backtracks": 13.0
+        },
+        "Ablation_NoSlowHRM": {
+          "solve_rate": 0.6875,
+          "mean_steps_solved": 37.4,
+          "mean_final_unsat": 0.637,
+          "mean_backtracks": 29.21
+        },
+        "Ablation_NoCTM_SingleTick": {
+          "solve_rate": 0.8594,
+          "mean_steps_solved": 47.42,
+          "mean_final_unsat": 0.387,
+          "mean_backtracks": 18.07
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.7266,
+          "mean_steps_solved": 55.31,
+          "mean_final_unsat": 0.504,
+          "mean_backtracks": 23.13
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.7812,
+          "mean_steps_solved": 45.49,
+          "mean_final_unsat": 0.465,
+          "mean_backtracks": 23.14
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.1758,
+          "mean_steps_solved": 104.18,
+          "mean_final_unsat": 5.711,
+          "mean_backtracks": 65.82
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0039,
+          "mean_steps_solved": 25.0,
+          "mean_final_unsat": 10.727
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.1875,
+          "mean_steps_solved": 6.1,
+          "mean_final_unsat": 1.734
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.8203,
+          "mean_steps_solved": 48.55,
+          "mean_final_unsat": 0.453
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.8242,
+          "mean_steps_solved": 46.38,
+          "mean_final_unsat": 0.48
+        }
+      }
+    },
+    "OOD_ZeroShot_N30_M128": {
+      "n_instances": 256,
+      "n_vars": 30,
+      "n_clauses": 128,
+      "alpha": 4.27,
+      "max_steps": 350,
+      "brain": {
+        "RLVR_v06_HRM_CTM_Intact": {
+          "solve_rate": 0.7617,
+          "mean_steps_solved": 74.38,
+          "mean_final_unsat": 0.547,
+          "mean_backtracks": 37.31
+        },
+        "Ablation_NoSlowHRM": {
+          "solve_rate": 0.5859,
+          "mean_steps_solved": 78.65,
+          "mean_final_unsat": 0.844,
+          "mean_backtracks": 65.25
+        },
+        "Ablation_NoCTM_SingleTick": {
+          "solve_rate": 0.7695,
+          "mean_steps_solved": 93.65,
+          "mean_final_unsat": 0.621,
+          "mean_backtracks": 40.4
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.6172,
+          "mean_steps_solved": 101.28,
+          "mean_final_unsat": 0.734,
+          "mean_backtracks": 48.15
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.6484,
+          "mean_steps_solved": 102.18,
+          "mean_final_unsat": 0.867,
+          "mean_backtracks": 58.66
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0664,
+          "mean_steps_solved": 212.29,
+          "mean_final_unsat": 9.586,
+          "mean_backtracks": 124.23
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 350.0,
+          "mean_final_unsat": 15.781
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0781,
+          "mean_steps_solved": 9.75,
+          "mean_final_unsat": 2.465
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.7227,
+          "mean_steps_solved": 94.42,
+          "mean_final_unsat": 0.871
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.7383,
+          "mean_steps_solved": 106.4,
+          "mean_final_unsat": 0.859
+        }
+      }
+    },
+    "OOD_ZeroShot_N50_M213": {
+      "n_instances": 128,
+      "n_vars": 50,
+      "n_clauses": 213,
+      "alpha": 4.26,
+      "max_steps": 600,
+      "brain": {
+        "RLVR_v06_HRM_CTM_Intact": {
+          "solve_rate": 0.6172,
+          "mean_steps_solved": 179.13,
+          "mean_final_unsat": 0.914,
+          "mean_backtracks": 91.11
+        },
+        "Ablation_NoSlowHRM": {
+          "solve_rate": 0.4609,
+          "mean_steps_solved": 188.63,
+          "mean_final_unsat": 1.156,
+          "mean_backtracks": 136.78
+        },
+        "Ablation_NoCTM_SingleTick": {
+          "solve_rate": 0.5469,
+          "mean_steps_solved": 186.56,
+          "mean_final_unsat": 1.453,
+          "mean_backtracks": 97.91
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.4297,
+          "mean_steps_solved": 191.62,
+          "mean_final_unsat": 1.375,
+          "mean_backtracks": 104.33
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.5156,
+          "mean_steps_solved": 180.38,
+          "mean_final_unsat": 1.391,
+          "mean_backtracks": 118.69
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 600.0,
+          "mean_final_unsat": 16.445,
+          "mean_backtracks": 220.55
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 600.0,
+          "mean_final_unsat": 26.945
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0078,
+          "mean_steps_solved": 18.0,
+          "mean_final_unsat": 4.602
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.5234,
+          "mean_steps_solved": 230.03,
+          "mean_final_unsat": 1.727
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.5469,
+          "mean_steps_solved": 272.99,
+          "mean_final_unsat": 2.148
+        }
+      }
+    },
+    "OOD_ZeroShot_N100_M426": {
+      "n_instances": 128,
+      "n_vars": 100,
+      "n_clauses": 426,
+      "alpha": 4.26,
+      "max_steps": 1200,
+      "brain": {
+        "RLVR_v06_HRM_CTM_Intact": {
+          "solve_rate": 0.3438,
+          "mean_steps_solved": 475.59,
+          "mean_final_unsat": 1.969,
+          "mean_backtracks": 238.65
+        },
+        "Ablation_NoSlowHRM": {
+          "solve_rate": 0.1641,
+          "mean_steps_solved": 500.48,
+          "mean_final_unsat": 2.492,
+          "mean_backtracks": 370.21
+        },
+        "Ablation_NoCTM_SingleTick": {
+          "solve_rate": 0.3203,
+          "mean_steps_solved": 495.51,
+          "mean_final_unsat": 3.031,
+          "mean_backtracks": 248.15
+        },
+        "Ablation_NoTabuTrace": {
+          "solve_rate": 0.1562,
+          "mean_steps_solved": 670.2,
+          "mean_final_unsat": 2.609,
+          "mean_backtracks": 274.61
+        },
+        "Ablation_NoRecurrent": {
+          "solve_rate": 0.2109,
+          "mean_steps_solved": 385.56,
+          "mean_final_unsat": 2.711,
+          "mean_backtracks": 323.29
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 1200.0,
+          "mean_final_unsat": 33.711,
+          "mean_backtracks": 438.7
+        }
+      },
+      "baselines": {
+        "RandomFlip": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 1200.0,
+          "mean_final_unsat": 53.383
+        },
+        "GreedyHillClimb": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 1200.0,
+          "mean_final_unsat": 10.211
+        },
+        "WalkSAT_p040": {
+          "solve_rate": 0.2422,
+          "mean_steps_solved": 579.58,
+          "mean_final_unsat": 4.133
+        },
+        "ProbSAT_cb23": {
+          "solve_rate": 0.1953,
+          "mean_steps_solved": 632.6,
+          "mean_final_unsat": 5.531
+        }
+      }
+    }
+  }
+}
