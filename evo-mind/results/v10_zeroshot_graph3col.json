@@ -1,0 +1,173 @@
+{
+  "version": "evo-mind v1.0 (PURE ZERO-SHOT 3rd-Domain NP-Complete Graph 3-Coloring Test)",
+  "training_steps_on_graph_coloring": 0,
+  "dale_violations": 0,
+  "wall_s": 157.13,
+  "results": {
+    "ZeroShot_Graph3Col_N30_E70": {
+      "n_instances": 256,
+      "n_nodes": 30,
+      "n_edges": 70,
+      "avg_degree": 4.67,
+      "max_steps": 300,
+      "brain": {
+        "v09_Universal_ZeroShot": {
+          "solve_rate": 0.9258,
+          "mean_steps_solved": 65.65,
+          "mean_final_conflicts": 0.16,
+          "mean_backtracks": 18.2
+        },
+        "v09_Ablation_NoSlowHRM": {
+          "solve_rate": 0.6875,
+          "mean_steps_solved": 67.42,
+          "mean_final_conflicts": 0.734,
+          "mean_backtracks": 45.68
+        },
+        "v06_SAT_Only_ZeroShot": {
+          "solve_rate": 0.9336,
+          "mean_steps_solved": 69.73,
+          "mean_final_conflicts": 0.152,
+          "mean_backtracks": 21.03
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 300.0,
+          "mean_final_conflicts": 17.672,
+          "mean_backtracks": 113.97
+        }
+      },
+      "baselines": {
+        "GreedyColor": {
+          "solve_rate": 0.4727,
+          "mean_steps_solved": 32.68,
+          "mean_final_conflicts": 0.984
+        },
+        "MinConflicts_p020": {
+          "solve_rate": 0.793,
+          "mean_steps_solved": 98.41,
+          "mean_final_conflicts": 0.578
+        },
+        "MinConflicts_p040": {
+          "solve_rate": 0.8242,
+          "mean_steps_solved": 120.39,
+          "mean_final_conflicts": 0.797
+        },
+        "ProbColor_cb23": {
+          "solve_rate": 0.7148,
+          "mean_steps_solved": 129.58,
+          "mean_final_conflicts": 1.551
+        }
+      }
+    },
+    "ZeroShot_Graph3Col_N60_E140": {
+      "n_instances": 128,
+      "n_nodes": 60,
+      "n_edges": 140,
+      "avg_degree": 4.67,
+      "max_steps": 800,
+      "brain": {
+        "v09_Universal_ZeroShot": {
+          "solve_rate": 0.625,
+          "mean_steps_solved": 235.34,
+          "mean_final_conflicts": 0.82,
+          "mean_backtracks": 105.58
+        },
+        "v09_Ablation_NoSlowHRM": {
+          "solve_rate": 0.375,
+          "mean_steps_solved": 249.77,
+          "mean_final_conflicts": 1.852,
+          "mean_backtracks": 202.34
+        },
+        "v06_SAT_Only_ZeroShot": {
+          "solve_rate": 0.7344,
+          "mean_steps_solved": 235.36,
+          "mean_final_conflicts": 0.68,
+          "mean_backtracks": 103.36
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 800.0,
+          "mean_final_conflicts": 34.031,
+          "mean_backtracks": 304.94
+        }
+      },
+      "baselines": {
+        "GreedyColor": {
+          "solve_rate": 0.0625,
+          "mean_steps_solved": 64.5,
+          "mean_final_conflicts": 2.867
+        },
+        "MinConflicts_p020": {
+          "solve_rate": 0.4766,
+          "mean_steps_solved": 394.64,
+          "mean_final_conflicts": 2.844
+        },
+        "MinConflicts_p040": {
+          "solve_rate": 0.3672,
+          "mean_steps_solved": 398.19,
+          "mean_final_conflicts": 5.133
+        },
+        "ProbColor_cb23": {
+          "solve_rate": 0.4062,
+          "mean_steps_solved": 400.85,
+          "mean_final_conflicts": 5.234
+        }
+      }
+    },
+    "ZeroShot_Graph3Col_N100_E233": {
+      "n_instances": 128,
+      "n_nodes": 100,
+      "n_edges": 233,
+      "avg_degree": 4.66,
+      "max_steps": 1500,
+      "brain": {
+        "v09_Universal_ZeroShot": {
+          "solve_rate": 0.3281,
+          "mean_steps_solved": 555.48,
+          "mean_final_conflicts": 1.898,
+          "mean_backtracks": 271.18
+        },
+        "v09_Ablation_NoSlowHRM": {
+          "solve_rate": 0.1797,
+          "mean_steps_solved": 495.91,
+          "mean_final_conflicts": 3.062,
+          "mean_backtracks": 454.52
+        },
+        "v06_SAT_Only_ZeroShot": {
+          "solve_rate": 0.4297,
+          "mean_steps_solved": 698.91,
+          "mean_final_conflicts": 1.719,
+          "mean_backtracks": 322.34
+        },
+        "Negative_Gen0_Untrained": {
+          "solve_rate": 0.0,
+          "mean_steps_solved": 1500.0,
+          "mean_final_conflicts": 54.773,
+          "mean_backtracks": 569.77
+        }
+      },
+      "baselines": {
+        "GreedyColor": {
+          "solve_rate": 0.0078,
+          "mean_steps_solved": 153.0,
+          "mean_final_conflicts": 5.508
+        },
+        "MinConflicts_p020": {
+          "solve_rate": 0.25,
+          "mean_steps_solved": 790.44,
+          "mean_final_conflicts": 5.773
+        },
+        "MinConflicts_p040": {
+          "solve_rate": 0.1797,
+          "mean_steps_solved": 727.83,
+          "mean_final_conflicts": 9.242
+        },
+        "ProbColor_cb23": {
+          "solve_rate": 0.1953,
+          "mean_steps_solved": 949.32,
+          "mean_final_conflicts": 10.0
+        }
+      }
+    }
+  }
+}
