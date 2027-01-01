@@ -1,0 +1,268 @@
+{
+  "version": "evo-mind v0.8 (Multi-Step AND-OR Lemma-Decomposition Prover RLVR on HRM+CTM Dale-Safe Brain)",
+  "dale_violations": 0,
+  "zero_supervised_proofs": true,
+  "zero_discrete_timers": true,
+  "train": {
+    "train_wall_s": 228.34,
+    "total_kernel_steps": 474077,
+    "best_val_prove_rate": 0.9297,
+    "history": [
+      {
+        "iter": 1,
+        "train_prove_rate": 0.1875,
+        "mean_steps": 8.5,
+        "mean_backtracks": 13.7,
+        "kernel_steps_cum": 11532,
+        "elapsed_s": 1.69
+      },
+      {
+        "iter": 10,
+        "train_prove_rate": 0.6276,
+        "mean_steps": 5.39,
+        "mean_backtracks": 6.44,
+        "kernel_steps_cum": 88491,
+        "elapsed_s": 14.36
+      },
+      {
+        "iter": 25,
+        "train_prove_rate": 0.849,
+        "mean_steps": 3.53,
+        "mean_backtracks": 2.32,
+        "kernel_steps_cum": 145394,
+        "elapsed_s": 36.3
+      },
+      {
+        "iter": 50,
+        "train_prove_rate": 0.9036,
+        "mean_steps": 3.49,
+        "mean_backtracks": 1.54,
+        "kernel_steps_cum": 216433,
+        "elapsed_s": 71.57
+      },
+      {
+        "iter": 80,
+        "train_prove_rate": 0.9245,
+        "mean_steps": 3.29,
+        "mean_backtracks": 1.18,
+        "kernel_steps_cum": 293871,
+        "elapsed_s": 115.53
+      },
+      {
+        "iter": 120,
+        "train_prove_rate": 0.8672,
+        "mean_steps": 3.29,
+        "mean_backtracks": 2.09,
+        "kernel_steps_cum": 383176,
+        "elapsed_s": 171.96
+      },
+      {
+        "iter": 160,
+        "train_prove_rate": 0.9349,
+        "mean_steps": 3.03,
+        "mean_backtracks": 1.01,
+        "kernel_steps_cum": 474077,
+        "elapsed_s": 228.34
+      }
+    ],
+    "dale_violations": 0
+  },
+  "blind_eval": {
+    "Unseen_Depth3_N20_M48": {
+      "n_instances": 256,
+      "n_nodes": 20,
+      "n_lemmas": 48,
+      "proof_depth": 3,
+      "max_steps": 35,
+      "results": {
+        "Baseline_RandomTactic": {
+          "prove_rate": 0.0977,
+          "mean_steps_proved": 5.4,
+          "mean_backtracks": 14.89
+        },
+        "Baseline_GreedyMinPremise": {
+          "prove_rate": 0.2891,
+          "mean_steps_proved": 2.55,
+          "mean_backtracks": 11.91
+        },
+        "Baseline_DFS_Chronological": {
+          "prove_rate": 0.5703,
+          "mean_steps_proved": 16.17,
+          "mean_backtracks": 10.46
+        },
+        "RLVR_v08_HRM_CTM_Intact": {
+          "prove_rate": 0.9375,
+          "mean_steps_proved": 3.2,
+          "mean_backtracks": 0.98
+        },
+        "Ablation_NoSlowHRM": {
+          "prove_rate": 0.9297,
+          "mean_steps_proved": 3.21,
+          "mean_backtracks": 1.09
+        },
+        "Ablation_NoCTM_1Tick": {
+          "prove_rate": 0.8594,
+          "mean_steps_proved": 3.36,
+          "mean_backtracks": 2.31
+        },
+        "Ablation_NoTabuTrace": {
+          "prove_rate": 0.9375,
+          "mean_steps_proved": 3.2,
+          "mean_backtracks": 0.97
+        },
+        "Negative_Gen0_Untrained": {
+          "prove_rate": 0.1602,
+          "mean_steps_proved": 6.66,
+          "mean_backtracks": 13.94
+        }
+      }
+    },
+    "OOD_Depth4_N28_M72": {
+      "n_instances": 256,
+      "n_nodes": 28,
+      "n_lemmas": 72,
+      "proof_depth": 4,
+      "max_steps": 55,
+      "results": {
+        "Baseline_RandomTactic": {
+          "prove_rate": 0.0508,
+          "mean_steps_proved": 6.23,
+          "mean_backtracks": 25.12
+        },
+        "Baseline_GreedyMinPremise": {
+          "prove_rate": 0.1797,
+          "mean_steps_proved": 2.63,
+          "mean_backtracks": 21.89
+        },
+        "Baseline_DFS_Chronological": {
+          "prove_rate": 0.4492,
+          "mean_steps_proved": 23.33,
+          "mean_backtracks": 18.16
+        },
+        "RLVR_v08_HRM_CTM_Intact": {
+          "prove_rate": 0.8711,
+          "mean_steps_proved": 4.19,
+          "mean_backtracks": 3.21
+        },
+        "Ablation_NoSlowHRM": {
+          "prove_rate": 0.8125,
+          "mean_steps_proved": 4.23,
+          "mean_backtracks": 4.61
+        },
+        "Ablation_NoCTM_1Tick": {
+          "prove_rate": 0.8047,
+          "mean_steps_proved": 4.33,
+          "mean_backtracks": 5.04
+        },
+        "Ablation_NoTabuTrace": {
+          "prove_rate": 0.8359,
+          "mean_steps_proved": 4.07,
+          "mean_backtracks": 4.07
+        },
+        "Negative_Gen0_Untrained": {
+          "prove_rate": 0.0859,
+          "mean_steps_proved": 5.14,
+          "mean_backtracks": 23.88
+        }
+      }
+    },
+    "OOD_Depth6_N44_M128": {
+      "n_instances": 128,
+      "n_nodes": 44,
+      "n_lemmas": 128,
+      "proof_depth": 6,
+      "max_steps": 90,
+      "results": {
+        "Baseline_RandomTactic": {
+          "prove_rate": 0.0312,
+          "mean_steps_proved": 3.5,
+          "mean_backtracks": 42.2
+        },
+        "Baseline_GreedyMinPremise": {
+          "prove_rate": 0.1094,
+          "mean_steps_proved": 2.57,
+          "mean_backtracks": 39.12
+        },
+        "Baseline_DFS_Chronological": {
+          "prove_rate": 0.4297,
+          "mean_steps_proved": 30.67,
+          "mean_backtracks": 28.91
+        },
+        "RLVR_v08_HRM_CTM_Intact": {
+          "prove_rate": 0.7266,
+          "mean_steps_proved": 5.49,
+          "mean_backtracks": 11.06
+        },
+        "Ablation_NoSlowHRM": {
+          "prove_rate": 0.6172,
+          "mean_steps_proved": 5.22,
+          "mean_backtracks": 15.5
+        },
+        "Ablation_NoCTM_1Tick": {
+          "prove_rate": 0.625,
+          "mean_steps_proved": 4.83,
+          "mean_backtracks": 15.34
+        },
+        "Ablation_NoTabuTrace": {
+          "prove_rate": 0.625,
+          "mean_steps_proved": 5.21,
+          "mean_backtracks": 15.34
+        },
+        "Negative_Gen0_Untrained": {
+          "prove_rate": 0.0547,
+          "mean_steps_proved": 7.14,
+          "mean_backtracks": 41.03
+        }
+      }
+    },
+    "OOD_Depth8_N64_M200": {
+      "n_instances": 128,
+      "n_nodes": 64,
+      "n_lemmas": 200,
+      "proof_depth": 8,
+      "max_steps": 140,
+      "results": {
+        "Baseline_RandomTactic": {
+          "prove_rate": 0.0234,
+          "mean_steps_proved": 7.33,
+          "mean_backtracks": 66.87
+        },
+        "Baseline_GreedyMinPremise": {
+          "prove_rate": 0.0547,
+          "mean_steps_proved": 2.71,
+          "mean_backtracks": 65.08
+        },
+        "Baseline_DFS_Chronological": {
+          "prove_rate": 0.2031,
+          "mean_steps_proved": 47.46,
+          "mean_backtracks": 55.18
+        },
+        "RLVR_v08_HRM_CTM_Intact": {
+          "prove_rate": 0.5547,
+          "mean_steps_proved": 7.06,
+          "mean_backtracks": 28.76
+        },
+        "Ablation_NoSlowHRM": {
+          "prove_rate": 0.5156,
+          "mean_steps_proved": 6.58,
+          "mean_backtracks": 31.14
+        },
+        "Ablation_NoCTM_1Tick": {
+          "prove_rate": 0.5469,
+          "mean_steps_proved": 6.5,
+          "mean_backtracks": 29.34
+        },
+        "Ablation_NoTabuTrace": {
+          "prove_rate": 0.5078,
+          "mean_steps_proved": 6.38,
+          "mean_backtracks": 31.7
+        },
+        "Negative_Gen0_Untrained": {
+          "prove_rate": 0.0312,
+          "mean_steps_proved": 9.5,
+          "mean_backtracks": 65.67
+        }
+      }
+    }
+  }
+}
