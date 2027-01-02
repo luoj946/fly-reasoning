@@ -1,0 +1,118 @@
+{
+  "version": "evo-mind v2.1 (NM-DualBrain-192: Frozen v09 + Frozen v15 + 16-Neuron Dale-Safe LC-NE Gate)",
+  "device": "cuda",
+  "neurons": {
+    "system1_v09": 48,
+    "system2_v15": 128,
+    "lcne_gate": 16,
+    "total": 192
+  },
+  "checkpoint_bytes": 242421,
+  "dale_violations": 0,
+  "train_wall_s": 295.44,
+  "arenas": {
+    "satlib_uf250_64_T1500": {
+      "NM_DualBrain_192": {
+        "solve_rate": 0.0156,
+        "solved_count": 1,
+        "mean_best_unsat": 2.53,
+        "mean_gate_g": 0.3469,
+        "mean_tau": 1.927
+      },
+      "Abl_Static5050": {
+        "solve_rate": 0.0938,
+        "solved_count": 6,
+        "mean_best_unsat": 2.36
+      }
+    },
+    "satlib_uf100_100_T800": {
+      "NM_DualBrain_192": {
+        "solve_rate": 0.36,
+        "mean_best_unsat": 0.88,
+        "mean_gate_g": 0.354,
+        "mean_tau": 1.938
+      },
+      "Abl_Static5050": {
+        "solve_rate": 0.4,
+        "mean_best_unsat": 0.85
+      }
+    },
+    "xorsat_N20_N30": {
+      "N20": {
+        "NM_DualBrain_192": {
+          "solve_rate": 0.3906,
+          "mean_best_unsat": 0.703,
+          "mean_gate_g": 0.3634,
+          "mean_tau": 1.965
+        },
+        "Abl_Static5050": {
+          "solve_rate": 0.5312,
+          "mean_best_unsat": 0.531
+        }
+      },
+      "N30": {
+        "NM_DualBrain_192": {
+          "solve_rate": 0.2656,
+          "mean_best_unsat": 1.297,
+          "mean_gate_g": 0.3597,
+          "mean_tau": 1.957
+        },
+        "Abl_Static5050": {
+          "solve_rate": 0.2812,
+          "mean_best_unsat": 1.078
+        }
+      }
+    },
+    "tao_magma_bosses": {
+      "Eq543_not_Eq43_n4": {
+        "NM_DualBrain_192": {
+          "solve_rate": 0.5,
+          "min_energy": 0,
+          "mean_gate_g": 0.3805,
+          "mean_tau": 2.009
+        },
+        "Abl_Static5050": {
+          "solve_rate": 0.5938,
+          "min_energy": 0
+        }
+      },
+      "Eq1571_not_Eq46_n4": {
+        "NM_DualBrain_192": {
+          "solve_rate": 0.5312,
+          "min_energy": 0,
+          "mean_gate_g": 0.3849,
+          "mean_tau": 2.021
+        },
+        "Abl_Static5050": {
+          "solve_rate": 0.4375,
+          "min_energy": 0
+        }
+      },
+      "Eq14_not_Eq4512_n5": {
+        "NM_DualBrain_192": {
+          "solve_rate": 1.0,
+          "min_energy": 0,
+          "mean_gate_g": 0.3597,
+          "mean_tau": 1.95
+        },
+        "Abl_Static5050": {
+          "solve_rate": 1.0,
+          "min_energy": 0
+        }
+      },
+      "Eq543_not_Eq43_n5": {
+        "NM_DualBrain_192": {
+          "solve_rate": 0.2188,
+          "min_energy": 0,
+          "mean_gate_g": 0.3487,
+          "mean_tau": 1.944
+        },
+        "Abl_Static5050": {
+          "solve_rate": 0.2188,
+          "min_energy": 0
+        }
+      }
+    }
+  },
+  "total_wall_s": 709.81
+}

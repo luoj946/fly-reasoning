@@ -1,0 +1,88 @@
+{
+  "version": "evo-mind v2.3 (Zero-Bias Entropy-Centered Dopamine-RPE + Bistable BG-Switch, 176 Neurons, 232.4 KB)",
+  "device": "cuda",
+  "total_bytes": 237945,
+  "dale_violations": 0,
+  "arenas": {
+    "satlib_uf250_64_T1500": {
+      "solve_rate": 0.1719,
+      "solved_count": 11,
+      "total": 64,
+      "mean_best_unsat": 2.109,
+      "mean_steps_solved": 934.5,
+      "mean_gate_g": 0.4871,
+      "mean_tau": 0.868
+    },
+    "satlib_uf100_100_T800": {
+      "solve_rate": 0.41,
+      "solved_count": 41,
+      "total": 100,
+      "mean_best_unsat": 0.74,
+      "mean_steps_solved": 347.0,
+      "mean_gate_g": 0.5505,
+      "mean_tau": 0.878
+    },
+    "xorsat_N20_N30": {
+      "N20": {
+        "solve_rate": 0.375,
+        "solved_count": 24,
+        "total": 64,
+        "mean_best_unsat": 0.672,
+        "mean_steps_solved": 101.2,
+        "mean_gate_g": 0.5627,
+        "mean_tau": 0.877
+      },
+      "N30": {
+        "solve_rate": 0.1719,
+        "solved_count": 11,
+        "total": 64,
+        "mean_best_unsat": 1.375,
+        "mean_steps_solved": 158.7,
+        "mean_gate_g": 0.5561,
+        "mean_tau": 0.867
+      }
+    },
+    "tao_magma_bosses": {
+      "Eq543_not_Eq43_n4": {
+        "solve_rate": 0.625,
+        "min_energy": 0,
+        "mean_best_energy": 3.62,
+        "mean_steps_solved": 36.9,
+        "mean_gate_g": 0.7093,
+        "mean_tau": 0.929
+      },
+      "Eq1571_not_Eq46_n4": {
+        "solve_rate": 0.5312,
+        "min_energy": 0,
+        "mean_best_energy": 8.91,
+        "mean_steps_solved": 16.3,
+        "mean_gate_g": 0.6671,
+        "mean_tau": 0.926
+      },
+      "Eq14_not_Eq4512_n5": {
+        "solve_rate": 0.9688,
+        "min_energy": 0,
+        "mean_best_energy": 0.03,
+        "mean_steps_solved": 137.8,
+        "mean_gate_g": 0.7046,
+        "mean_tau": 0.926
+      },
+      "Eq543_not_Eq43_n5": {
+        "solve_rate": 0.25,
+        "min_energy": 0,
+        "mean_best_energy": 18.66,
+        "mean_steps_solved": 53.4,
+        "mean_gate_g": 0.5919,
+        "mean_tau": 0.88
+      }
+    }
+  },
+  "macro_8task_comparison": {
+    "v22_DopamineRPE_176": 0.4201,
+    "Abl_NativeStatic5050": 0.4074,
+    "v09_Universal_48": 0.3968,
+    "v15_DendriticDual_128": 0.4243,
+    "v23_ZeroBias_BGSwitch_176": 0.438
+  },
+  "total_wall_s": 200.88
+}
