@@ -1,0 +1,110 @@
+{
+  "version": "evo-mind v2.6 (K=4 Shared-Weight Laterally Coupled Cortical Columns + Fast-Weight STD, 232.4 KB)",
+  "device": "cuda",
+  "total_bytes": 237945,
+  "dale_violations": 0,
+  "frontiers": {
+    "satlib_uf250_64_K4_T1000": {
+      "v26_Coupled4Col": {
+        "solve_rate": 0.2812,
+        "solved_count": 18,
+        "total": 64,
+        "mean_best_unsat": 1.203,
+        "mean_steps_solved": 677.4
+      },
+      "Abl_Indep4Col": {
+        "solve_rate": 0.25,
+        "solved_count": 16,
+        "total": 64,
+        "mean_best_unsat": 1.188,
+        "mean_steps_solved": 612.9
+      },
+      "ProbSAT_cb23_4Col": {
+        "solve_rate": 0.0312,
+        "solved_count": 2,
+        "total": 64,
+        "mean_best_unsat": 3.266
+      }
+    },
+    "fem_unsat_uf100_uuf100_K4_T800": {
+      "cert_sat_on_sat": 0.8906,
+      "false_sat_on_unsat": 0,
+      "raw_acc": 0.9453,
+      "fem_auroc": 0.9763,
+      "best_f1": 0.9481,
+      "best_acc": 0.9453,
+      "unsat_recall_at_best_f1": 1.0,
+      "false_unsat_rate_at_best_f1": 0.1094,
+      "unsat_recall_at_5pct_fpr": 0.8125
+    },
+    "xorsat_32_K4_T400": {
+      "N20": {
+        "v26_Coupled4Col": {
+          "solve_rate": 0.9688,
+          "solved_count": 31,
+          "total": 32,
+          "mean_best_unsat": 0.031,
+          "mean_steps_solved": 54.6
+        },
+        "Abl_Indep4Col": {
+          "solve_rate": 0.9688,
+          "solved_count": 31,
+          "total": 32,
+          "mean_best_unsat": 0.031,
+          "mean_steps_solved": 51.5
+        }
+      },
+      "N30": {
+        "v26_Coupled4Col": {
+          "solve_rate": 0.7188,
+          "solved_count": 23,
+          "total": 32,
+          "mean_best_unsat": 0.312,
+          "mean_steps_solved": 124.3
+        },
+        "Abl_Indep4Col": {
+          "solve_rate": 0.6875,
+          "solved_count": 22,
+          "total": 32,
+          "mean_best_unsat": 0.344,
+          "mean_steps_solved": 122.0
+        }
+      }
+    },
+    "tao_magma_n5_K4_T400": {
+      "Eq14_not_Eq4512_n5": {
+        "v26_Coupled4Col": {
+          "group_solve_rate": 1.0,
+          "groups_solved": 16,
+          "total_groups": 16,
+          "col_solve_rate": 0.8438,
+          "mean_best_energy": 0.0
+        },
+        "Abl_Indep4Col": {
+          "group_solve_rate": 1.0,
+          "groups_solved": 16,
+          "total_groups": 16,
+          "col_solve_rate": 0.8906,
+          "mean_best_energy": 0.0
+        }
+      },
+      "Eq543_not_Eq43_n5": {
+        "v26_Coupled4Col": {
+          "group_solve_rate": 0.75,
+          "groups_solved": 12,
+          "total_groups": 16,
+          "col_solve_rate": 0.2656,
+          "mean_best_energy": 5.25
+        },
+        "Abl_Indep4Col": {
+          "group_solve_rate": 0.6875,
+          "groups_solved": 11,
+          "total_groups": 16,
+          "col_solve_rate": 0.25,
+          "mean_best_energy": 6.94
+        }
+      }
+    }
+  },
+  "total_wall_s": 443.49
+}
